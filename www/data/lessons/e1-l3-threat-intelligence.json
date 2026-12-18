@@ -1,0 +1,223 @@
+{
+  "id": "e1-l3-threat-intelligence",
+  "title": "Cyber Threat Intelligence",
+  "level": "expert",
+  "minutes": 11,
+  "objectives": [
+    "Distinguish strategic, operational, tactical and technical intelligence",
+    "Apply the intelligence lifecycle",
+    "Use the Pyramid of Pain to value indicators",
+    "Share intelligence with STIX/TAXII and TLP"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Threat intelligence** is evidence-based knowledge about adversaries that helps decision-making. Raw data (a list of IPs) is not intelligence until it is analyzed and relevant to *your* organization."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Audience",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Strategic",
+          "Executives, board",
+          "Ransomware groups increasingly target our sector"
+        ],
+        [
+          "Operational",
+          "Security leaders, IR",
+          "Campaign targeting our VPN product this month"
+        ],
+        [
+          "Tactical",
+          "SOC, engineers",
+          "TTPs mapped to ATT&CK"
+        ],
+        [
+          "Technical",
+          "Tools",
+          "IOCs: hashes, domains, IPs"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Direction",
+          "text": "Define intelligence requirements: what decisions must it support?"
+        },
+        {
+          "title": "Collection",
+          "text": "OSINT, vendor feeds, ISACs, internal telemetry."
+        },
+        {
+          "title": "Processing",
+          "text": "Normalize, deduplicate, translate."
+        },
+        {
+          "title": "Analysis",
+          "text": "Assess relevance, confidence and implications."
+        },
+        {
+          "title": "Dissemination",
+          "text": "Deliver in the right format to the right people."
+        },
+        {
+          "title": "Feedback",
+          "text": "Was it useful? Refine requirements."
+        }
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "kill-chain",
+      "caption": "Intelligence about adversary TTPs maps onto each stage of an intrusion."
+    },
+    {
+      "type": "heading",
+      "text": "Pyramid of Pain"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Indicator (bottom → top)",
+        "Pain to attacker when blocked"
+      ],
+      "rows": [
+        [
+          "Hash values",
+          "Trivial — recompile"
+        ],
+        [
+          "IP addresses",
+          "Easy — new server"
+        ],
+        [
+          "Domain names",
+          "Simple — register another"
+        ],
+        [
+          "Network/host artifacts",
+          "Annoying"
+        ],
+        [
+          "Tools",
+          "Challenging"
+        ],
+        [
+          "TTPs",
+          "Tough — must change behavior"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Aim high",
+      "text": "Detections built on behaviors (TTPs) last far longer than IOC blocklists. Use IOCs for quick wins and hunting, but invest in behavior-based detection."
+    },
+    {
+      "type": "heading",
+      "text": "Sharing"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**STIX** — standard language for describing threat intel objects",
+        "**TAXII** — transport protocol to share STIX",
+        "**TLP** (Traffic Light Protocol 2.0): RED, AMBER(+STRICT), GREEN, CLEAR define sharing limits",
+        "**ISACs/ISAOs** — sector communities that share intel",
+        "**MISP / OpenCTI** — open-source threat intel platforms"
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "CTI",
+      "definition": "Cyber Threat Intelligence."
+    },
+    {
+      "term": "IOC",
+      "definition": "Indicator of Compromise, e.g. malicious hash or domain."
+    },
+    {
+      "term": "Pyramid of Pain",
+      "definition": "Model ranking indicators by how costly they are for attackers to change."
+    },
+    {
+      "term": "STIX/TAXII",
+      "definition": "Standards for representing and sharing threat intelligence."
+    },
+    {
+      "term": "TLP",
+      "definition": "Traffic Light Protocol for sharing restrictions."
+    },
+    {
+      "term": "ISAC",
+      "definition": "Information Sharing and Analysis Center."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which indicator is hardest for attackers to change?",
+      "options": [
+        "Hash",
+        "IP address",
+        "TTPs",
+        "Domain"
+      ],
+      "answer": 2,
+      "explain": "Behavior is costly to change."
+    },
+    {
+      "q": "Strategic intelligence is aimed at…",
+      "options": [
+        "Firewalls",
+        "Malware sandboxes",
+        "Executives and decision makers",
+        "Interns only"
+      ],
+      "answer": 2,
+      "explain": "Big-picture risk trends."
+    },
+    {
+      "q": "TLP:RED means…",
+      "options": [
+        "Share publicly",
+        "For named recipients only, no further sharing",
+        "Share within the community",
+        "Urgent patch"
+      ],
+      "answer": 1,
+      "explain": "Most restrictive level."
+    },
+    {
+      "q": "First phase of the intelligence lifecycle?",
+      "options": [
+        "Collection",
+        "Feedback",
+        "Analysis",
+        "Direction / requirements"
+      ],
+      "answer": 3,
+      "explain": "Define what you need to know."
+    },
+    {
+      "q": "TAXII is used to…",
+      "options": [
+        "Describe malware",
+        "Transport and share STIX data",
+        "Encrypt disks",
+        "Scan ports"
+      ],
+      "answer": 1,
+      "explain": "Transport protocol for CTI."
+    }
+  ]
+}

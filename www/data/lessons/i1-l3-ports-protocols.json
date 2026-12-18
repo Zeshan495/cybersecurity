@@ -1,0 +1,223 @@
+{
+  "id": "i1-l3-ports-protocols",
+  "title": "Common Ports & Protocols",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Memorize the most common ports",
+    "Identify insecure legacy protocols and their secure replacements",
+    "Understand why exposed services are risky",
+    "Map ports to typical attacks"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Security analysts see port numbers all day in firewall rules, scans and alerts. Knowing the common ones by heart speeds everything up."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Port",
+        "Protocol",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "20/21",
+          "FTP",
+          "Plaintext — replace with SFTP/FTPS"
+        ],
+        [
+          "22",
+          "SSH / SFTP",
+          "Secure remote admin; brute-force target"
+        ],
+        [
+          "23",
+          "Telnet",
+          "Plaintext — never use"
+        ],
+        [
+          "25 / 587",
+          "SMTP",
+          "Email sending; 587 for authenticated submission"
+        ],
+        [
+          "53",
+          "DNS",
+          "UDP & TCP; tunneling and amplification abuse"
+        ],
+        [
+          "80 / 443",
+          "HTTP / HTTPS",
+          "Web; 443 is TLS"
+        ],
+        [
+          "110/143 → 995/993",
+          "POP3/IMAP → secure variants",
+          "Use TLS versions"
+        ],
+        [
+          "135/139/445",
+          "RPC / NetBIOS / SMB",
+          "Windows file sharing; worm favorite (WannaCry)"
+        ],
+        [
+          "389 / 636",
+          "LDAP / LDAPS",
+          "Directory services"
+        ],
+        [
+          "1433 / 3306 / 5432",
+          "MSSQL / MySQL / PostgreSQL",
+          "Databases — never expose to internet"
+        ],
+        [
+          "3389",
+          "RDP",
+          "Remote desktop; top ransomware entry point"
+        ],
+        [
+          "6379 / 27017",
+          "Redis / MongoDB",
+          "Often exposed without auth"
+        ],
+        [
+          "161/162",
+          "SNMP",
+          "Use v3; v1/v2c community strings are weak"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Insecure legacy",
+        "items": [
+          "Telnet",
+          "FTP",
+          "HTTP",
+          "SNMPv1/v2c",
+          "LDAP (plain)"
+        ]
+      },
+      "right": {
+        "title": "Secure replacement",
+        "items": [
+          "SSH",
+          "SFTP / FTPS",
+          "HTTPS",
+          "SNMPv3",
+          "LDAPS / StartTLS"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Exposed RDP and databases",
+      "text": "Internet search engines continuously index exposed services. Unprotected RDP, SMB and databases are found within hours and attacked automatically."
+    },
+    {
+      "type": "animation",
+      "id": "firewall-filter",
+      "caption": "Only ports that must be public should pass the firewall; everything else is dropped."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Rule",
+      "text": "Only expose what must be public (usually 443). Put admin protocols (SSH, RDP) behind a VPN or zero-trust access with MFA, and keep databases on private networks."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Check what YOUR OWN machine exposes (Linux)\nsudo ss -tulpn\n# Check a host you own or are authorized to test\nnmap -sV 192.168.56.10   # lab VM on host-only network"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Well-known ports",
+      "definition": "Ports 0–1023 assigned to common services."
+    },
+    {
+      "term": "SMB",
+      "definition": "Server Message Block, Windows file sharing (445)."
+    },
+    {
+      "term": "RDP",
+      "definition": "Remote Desktop Protocol (3389)."
+    },
+    {
+      "term": "SNMP",
+      "definition": "Simple Network Management Protocol for device monitoring."
+    },
+    {
+      "term": "Plaintext protocol",
+      "definition": "Sends data, including passwords, unencrypted."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which port is HTTPS by default?",
+      "options": [
+        "443",
+        "80",
+        "22",
+        "3389"
+      ],
+      "answer": 0,
+      "explain": "HTTPS uses 443."
+    },
+    {
+      "q": "Secure replacement for Telnet?",
+      "options": [
+        "FTP",
+        "HTTP",
+        "SMB",
+        "SSH"
+      ],
+      "answer": 3,
+      "explain": "SSH encrypts remote sessions."
+    },
+    {
+      "q": "Port 3389 is…",
+      "options": [
+        "RDP",
+        "DNS",
+        "MySQL",
+        "SMTP"
+      ],
+      "answer": 0,
+      "explain": "RDP — never expose it directly to the internet."
+    },
+    {
+      "q": "WannaCry spread using which service?",
+      "options": [
+        "DNS (53)",
+        "SMB (445)",
+        "SSH (22)",
+        "HTTP (80)"
+      ],
+      "answer": 1,
+      "explain": "It exploited an SMBv1 vulnerability."
+    },
+    {
+      "q": "Where should a production database port be reachable from?",
+      "options": [
+        "The whole internet",
+        "Social media",
+        "Any Wi-Fi",
+        "Only trusted application servers on a private network"
+      ],
+      "answer": 3,
+      "explain": "Databases belong on private networks with strict access."
+    }
+  ]
+}

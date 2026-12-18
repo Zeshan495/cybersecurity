@@ -1,0 +1,210 @@
+{
+  "id": "i2-l3-hashing-salting",
+  "title": "Hashing, Salting & Password Storage",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Explain properties of cryptographic hash functions",
+    "Distinguish hashing from encryption",
+    "Explain salts, rainbow tables and slow hashes",
+    "Store passwords correctly"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **hash function** turns any input into a fixed-size fingerprint. It is **one-way**: you cannot reverse it. Change one bit of input and the output changes completely (the avalanche effect)."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Property",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "Deterministic",
+          "Same input → same hash"
+        ],
+        [
+          "Pre-image resistant",
+          "Cannot find input from hash"
+        ],
+        [
+          "Collision resistant",
+          "Hard to find two inputs with the same hash"
+        ],
+        [
+          "Avalanche",
+          "Small change → totally different hash"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Hashing",
+        "items": [
+          "One-way",
+          "No key",
+          "Fixed-size output",
+          "Integrity checks, password storage"
+        ]
+      },
+      "right": {
+        "title": "Encryption",
+        "items": [
+          "Two-way (reversible with key)",
+          "Uses a key",
+          "Output size ~ input size",
+          "Confidentiality"
+        ]
+      }
+    },
+    {
+      "type": "animation",
+      "id": "hashing-salting",
+      "caption": "A random salt is added to each password before hashing, so identical passwords produce different hashes and precomputed rainbow tables become useless."
+    },
+    {
+      "type": "heading",
+      "text": "Storing passwords"
+    },
+    {
+      "type": "text",
+      "md": "Never store passwords in plain text or with reversible encryption. Use a **slow, salted, purpose-built password hash** so each guess is expensive for an attacker who steals the database."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Choice",
+        "Verdict"
+      ],
+      "rows": [
+        [
+          "Plaintext / encrypted",
+          "Never"
+        ],
+        [
+          "MD5 / SHA-1 / plain SHA-256",
+          "Too fast — GPUs try billions per second"
+        ],
+        [
+          "bcrypt",
+          "Good"
+        ],
+        [
+          "scrypt",
+          "Good (memory-hard)"
+        ],
+        [
+          "Argon2id",
+          "Recommended (memory-hard)"
+        ],
+        [
+          "PBKDF2 (high iterations)",
+          "Acceptable, common for compliance"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# Vulnerable: fast unsalted hash\nimport hashlib\nstored = hashlib.md5(password.encode()).hexdigest()   # DON'T\n\n# Secure: Argon2id with automatic salt (argon2-cffi)\nfrom argon2 import PasswordHasher\nph = PasswordHasher()\nstored = ph.hash(password)          # includes random salt + parameters\nph.verify(stored, login_attempt)     # raises on mismatch"
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Pepper",
+      "text": "A **pepper** is an extra secret added to all hashes and stored separately from the database (e.g. in an HSM). If only the database leaks, cracking becomes much harder."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Other uses of hashes",
+      "text": "File integrity (sha256sum), digital signatures (sign the hash), Git commits, malware identification (IOC hashes), and blockchain."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Hash function",
+      "definition": "One-way function producing a fixed-size digest."
+    },
+    {
+      "term": "Salt",
+      "definition": "Random unique value added to each password before hashing."
+    },
+    {
+      "term": "Rainbow table",
+      "definition": "Precomputed table of hashes for common passwords."
+    },
+    {
+      "term": "Collision",
+      "definition": "Two different inputs producing the same hash."
+    },
+    {
+      "term": "Argon2id",
+      "definition": "Modern memory-hard password hashing algorithm."
+    },
+    {
+      "term": "Pepper",
+      "definition": "Secret value added to hashes, stored apart from the database."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which is true of hashing?",
+      "options": [
+        "It is reversible with a key",
+        "It is one-way",
+        "It needs a public key",
+        "Output size varies with input"
+      ],
+      "answer": 1,
+      "explain": "Hashes cannot be reversed."
+    },
+    {
+      "q": "What defeats rainbow tables?",
+      "options": [
+        "Unique salts per password",
+        "Longer usernames",
+        "Encrypting the hash with ECB",
+        "Using MD5"
+      ],
+      "answer": 0,
+      "explain": "Salts make precomputation impractical."
+    },
+    {
+      "q": "Best choice for password storage?",
+      "options": [
+        "SHA-1",
+        "MD5",
+        "AES encryption",
+        "Argon2id"
+      ],
+      "answer": 3,
+      "explain": "Argon2id is slow and memory-hard by design."
+    },
+    {
+      "q": "Why is plain SHA-256 a poor password hash?",
+      "options": [
+        "It is broken",
+        "It is too fast for attackers with GPUs",
+        "It is too long",
+        "It is reversible"
+      ],
+      "answer": 1,
+      "explain": "Speed helps attackers; password hashes must be slow."
+    },
+    {
+      "q": "Two users with the same password and proper salting will have…",
+      "options": [
+        "The same hash",
+        "Encrypted passwords",
+        "No hash",
+        "Different hashes"
+      ],
+      "answer": 3,
+      "explain": "Unique salts produce unique hashes."
+    }
+  ]
+}

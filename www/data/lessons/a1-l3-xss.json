@@ -1,0 +1,182 @@
+{
+  "id": "a1-l3-xss",
+  "title": "Cross-Site Scripting (XSS)",
+  "level": "advanced",
+  "minutes": 11,
+  "objectives": [
+    "Explain reflected, stored and DOM-based XSS",
+    "Understand impact on users and sessions",
+    "Apply context-aware output encoding and safe DOM APIs",
+    "Use Content Security Policy as defense in depth"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**XSS** lets an attacker run their JavaScript in another user’s browser, inside a trusted site. It is a form of injection where the \"interpreter\" is the victim’s browser."
+    },
+    {
+      "type": "animation",
+      "id": "xss-attack",
+      "caption": "Unencoded user content becomes executable script in the victim’s browser; output encoding and CSP keep it as harmless text."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Where the payload lives"
+      ],
+      "rows": [
+        [
+          "Reflected",
+          "In the request (e.g. URL parameter) and reflected in the response"
+        ],
+        [
+          "Stored",
+          "Saved on the server (comments, profiles) and shown to many users"
+        ],
+        [
+          "DOM-based",
+          "Client-side JavaScript writes untrusted data into the page unsafely"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Impact"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Act as the victim within the site (change email, make purchases)",
+        "Steal data shown on the page",
+        "Show fake login forms inside the real site",
+        "Steal session tokens not protected by HttpOnly"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Vulnerable vs secure"
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "code": "// VULNERABLE: untrusted data inserted as HTML\ncomment.innerHTML = userInput;\n\n// SECURE: insert as text\ncomment.textContent = userInput;\n\n// If you truly need rich HTML, sanitize with a vetted library\ncomment.innerHTML = DOMPurify.sanitize(userInput);"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "<!-- Server templates: rely on auto-escaping -->\n<p>{{ username }}</p>           <!-- escaped by default (Jinja2, React JSX, etc.) -->\n<p>{{ username | safe }}</p>    <!-- DANGEROUS: turns escaping off -->"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Content Security Policy",
+      "text": "A strict CSP such as `script-src 'self' 'nonce-…'; object-src 'none'; base-uri 'none'` blocks inline scripts that the developer did not explicitly allow. Combine with HttpOnly cookies and Trusted Types."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Risky patterns",
+        "items": [
+          "innerHTML, document.write with user data",
+          "dangerouslySetInnerHTML in React",
+          "Disabling template auto-escaping",
+          "Building URLs with javascript: schemes"
+        ]
+      },
+      "right": {
+        "title": "Safe patterns",
+        "items": [
+          "textContent / framework escaping",
+          "Context-aware encoding (HTML, attribute, JS, URL)",
+          "Sanitizer for rich text",
+          "Strict CSP + Trusted Types"
+        ]
+      }
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "XSS",
+      "definition": "Cross-Site Scripting: injecting scripts into pages viewed by others."
+    },
+    {
+      "term": "Stored XSS",
+      "definition": "Malicious script saved on the server and served to users."
+    },
+    {
+      "term": "DOM XSS",
+      "definition": "XSS caused by unsafe client-side JavaScript."
+    },
+    {
+      "term": "Output encoding",
+      "definition": "Converting special characters so they display as text."
+    },
+    {
+      "term": "CSP",
+      "definition": "Content Security Policy restricting which scripts can run."
+    },
+    {
+      "term": "Trusted Types",
+      "definition": "Browser API forcing safe handling of DOM injection sinks."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which XSS type affects every visitor of a comment page?",
+      "options": [
+        "Reflected",
+        "Blind SQL",
+        "DOM-based",
+        "Stored"
+      ],
+      "answer": 3,
+      "explain": "Stored XSS persists on the server."
+    },
+    {
+      "q": "Safest way to display user text in the DOM?",
+      "options": [
+        "innerHTML",
+        "textContent",
+        "eval()",
+        "document.write"
+      ],
+      "answer": 1,
+      "explain": "textContent never parses HTML."
+    },
+    {
+      "q": "What does CSP mainly do against XSS?",
+      "options": [
+        "Restricts which scripts are allowed to execute",
+        "Encrypts cookies",
+        "Hashes passwords",
+        "Blocks DDoS"
+      ],
+      "answer": 0,
+      "explain": "It is a defense-in-depth layer."
+    },
+    {
+      "q": "HttpOnly cookies help because…",
+      "options": [
+        "They stop all XSS",
+        "They are encrypted",
+        "JavaScript (including injected scripts) cannot read them",
+        "They expire faster"
+      ],
+      "answer": 2,
+      "explain": "Reduces session theft impact."
+    },
+    {
+      "q": "In React, which is risky?",
+      "options": [
+        "dangerouslySetInnerHTML with user input",
+        "Rendering {name} in JSX",
+        "Using state",
+        "Using props"
+      ],
+      "answer": 0,
+      "explain": "It bypasses React’s escaping."
+    }
+  ]
+}

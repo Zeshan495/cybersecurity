@@ -1,0 +1,217 @@
+{
+  "id": "e1-l1-threat-modeling",
+  "title": "Threat Modeling with STRIDE",
+  "level": "expert",
+  "minutes": 12,
+  "objectives": [
+    "Explain why threat modeling happens at design time",
+    "Apply the four key questions of threat modeling",
+    "Use STRIDE to find threats in a data-flow diagram",
+    "Prioritize and track mitigations"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Threat modeling** is structured thinking about what could go wrong in a system *before* attackers find it. It is the main tool against OWASP’s \"Insecure Design\" category, and it is far cheaper than fixing flaws after release."
+    },
+    {
+      "type": "animation",
+      "id": "threat-landscape",
+      "caption": "Threat modeling asks which actors and vectors could reach each asset in your design."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "What are we working on?",
+          "text": "Draw a data-flow diagram: users, processes, data stores, external systems, and trust boundaries."
+        },
+        {
+          "title": "What can go wrong?",
+          "text": "Walk each element and data flow with STRIDE."
+        },
+        {
+          "title": "What are we going to do about it?",
+          "text": "Mitigate, eliminate, transfer or accept each threat."
+        },
+        {
+          "title": "Did we do a good job?",
+          "text": "Review, test the mitigations, and update the model when the design changes."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "STRIDE",
+        "Threat",
+        "Property violated",
+        "Example mitigation"
+      ],
+      "rows": [
+        [
+          "S",
+          "Spoofing",
+          "Authentication",
+          "MFA, mutual TLS, signed tokens"
+        ],
+        [
+          "T",
+          "Tampering",
+          "Integrity",
+          "Signatures, hashes, input validation"
+        ],
+        [
+          "R",
+          "Repudiation",
+          "Non-repudiation",
+          "Tamper-evident audit logs"
+        ],
+        [
+          "I",
+          "Information disclosure",
+          "Confidentiality",
+          "Encryption, access control"
+        ],
+        [
+          "D",
+          "Denial of service",
+          "Availability",
+          "Rate limits, quotas, autoscaling"
+        ],
+        [
+          "E",
+          "Elevation of privilege",
+          "Authorization",
+          "Least privilege, sandboxing"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Worked example: a password-reset feature"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**S**: attacker requests reset for someone else → send link only to verified email; do not reveal whether the account exists",
+        "**T**: token modified in URL → random 128-bit single-use token stored server-side",
+        "**R**: user denies changing password → log resets with IP and notify the user",
+        "**I**: token leaks via Referer header → set Referrer-Policy, short expiry",
+        "**D**: mass reset emails → rate limit per account and IP",
+        "**E**: reset flow lets you set another user’s password → bind token to one account"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Other methods",
+        "Focus"
+      ],
+      "rows": [
+        [
+          "PASTA",
+          "Risk-centric, attacker simulation, business impact"
+        ],
+        [
+          "LINDDUN",
+          "Privacy threats"
+        ],
+        [
+          "Attack trees",
+          "Goal decomposition from the attacker’s view"
+        ],
+        [
+          "MAESTRO / AI-specific",
+          "Threats to agentic and ML systems"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Keep it lightweight",
+      "text": "A whiteboard, a diagram and 45 minutes with developers beats a 60-page document nobody reads. Revisit models whenever the architecture changes."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Threat modeling",
+      "definition": "Structured identification and mitigation of threats in a design."
+    },
+    {
+      "term": "STRIDE",
+      "definition": "Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege."
+    },
+    {
+      "term": "Data-flow diagram",
+      "definition": "Diagram of processes, stores, flows and trust boundaries."
+    },
+    {
+      "term": "Trust boundary",
+      "definition": "Place where data crosses between different privilege levels."
+    },
+    {
+      "term": "PASTA",
+      "definition": "Process for Attack Simulation and Threat Analysis."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When is threat modeling most valuable?",
+      "options": [
+        "After a breach only",
+        "During design, before building",
+        "Never",
+        "Only for audits"
+      ],
+      "answer": 1,
+      "explain": "Design-time fixes are cheapest."
+    },
+    {
+      "q": "In STRIDE, \"R\" stands for…",
+      "options": [
+        "Ransomware",
+        "Reconnaissance",
+        "Repudiation",
+        "Rootkit"
+      ],
+      "answer": 2,
+      "explain": "Denying an action; countered by audit logs."
+    },
+    {
+      "q": "Which STRIDE threat violates confidentiality?",
+      "options": [
+        "Spoofing",
+        "Tampering",
+        "Information disclosure",
+        "Denial of service"
+      ],
+      "answer": 2,
+      "explain": "Disclosure exposes data."
+    },
+    {
+      "q": "Mitigation for Elevation of privilege?",
+      "options": [
+        "Least privilege and sandboxing",
+        "Rate limiting",
+        "Backups",
+        "CDN"
+      ],
+      "answer": 0,
+      "explain": "Restrict what each component can do."
+    },
+    {
+      "q": "First step in threat modeling?",
+      "options": [
+        "Buy tools",
+        "Write the report",
+        "Run Nmap",
+        "Understand and diagram what you are building"
+      ],
+      "answer": 3,
+      "explain": "You must know the system first."
+    }
+  ]
+}

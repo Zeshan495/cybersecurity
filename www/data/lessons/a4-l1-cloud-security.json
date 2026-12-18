@@ -1,0 +1,197 @@
+{
+  "id": "a4-l1-cloud-security",
+  "title": "Cloud Security & Shared Responsibility",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Explain the shared responsibility model for IaaS, PaaS and SaaS",
+    "Identify the most common cloud misconfigurations",
+    "Apply cloud IAM best practices",
+    "Use CSPM, logging and guardrails"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In the cloud, the provider secures the infrastructure, but **you** secure what you put in it and how you configure it. Most cloud breaches come from customer-side misconfiguration and stolen credentials, not provider hacks."
+    },
+    {
+      "type": "animation",
+      "id": "cloud-shared-responsibility",
+      "caption": "The responsibility line moves up the stack from IaaS to PaaS to SaaS — but data, identities and access are always yours."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Layer",
+        "IaaS",
+        "PaaS",
+        "SaaS"
+      ],
+      "rows": [
+        [
+          "Data & access",
+          "Customer",
+          "Customer",
+          "Customer"
+        ],
+        [
+          "Application",
+          "Customer",
+          "Customer",
+          "Provider"
+        ],
+        [
+          "OS / runtime",
+          "Customer",
+          "Provider",
+          "Provider"
+        ],
+        [
+          "Virtualization, network, hardware, facilities",
+          "Provider",
+          "Provider",
+          "Provider"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Top cloud risks"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Public storage buckets and snapshots",
+        "Over-privileged IAM roles and long-lived access keys",
+        "Secrets in code repositories",
+        "Exposed management ports and databases",
+        "Missing logging (CloudTrail, Activity Logs, Audit Logs)",
+        "Unmonitored third-party integrations and SaaS OAuth apps"
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "// Least-privilege AWS IAM policy (read one bucket only)\n{\n  \"Version\": \"2012-10-17\",\n  \"Statement\": [{\n    \"Effect\": \"Allow\",\n    \"Action\": [\"s3:GetObject\"],\n    \"Resource\": \"arn:aws:s3:::reports-prod/*\"\n  }]\n}"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Identity first",
+          "text": "SSO + MFA for humans, roles with short-lived credentials for workloads, no root key usage."
+        },
+        {
+          "title": "Guardrails",
+          "text": "Organization policies (SCPs, Azure Policy) that block public buckets and risky regions."
+        },
+        {
+          "title": "Encrypt",
+          "text": "KMS-managed keys, encryption at rest and in transit by default."
+        },
+        {
+          "title": "Log & detect",
+          "text": "Enable audit logs in all accounts, send to a central account, use GuardDuty / Defender for Cloud."
+        },
+        {
+          "title": "Posture management",
+          "text": "CSPM/CNAPP to continuously detect misconfigurations."
+        },
+        {
+          "title": "Infrastructure as Code",
+          "text": "Review and scan Terraform/CloudFormation before deploy."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Leaked keys are found in minutes",
+      "text": "Bots scan public code repositories for cloud keys constantly. Use secret scanning and push protection, and rotate any exposed key immediately."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Shared responsibility model",
+      "definition": "Division of security duties between cloud provider and customer."
+    },
+    {
+      "term": "IaaS / PaaS / SaaS",
+      "definition": "Infrastructure, Platform and Software as a Service."
+    },
+    {
+      "term": "CSPM",
+      "definition": "Cloud Security Posture Management."
+    },
+    {
+      "term": "CNAPP",
+      "definition": "Cloud-Native Application Protection Platform."
+    },
+    {
+      "term": "KMS",
+      "definition": "Key Management Service."
+    },
+    {
+      "term": "IaC",
+      "definition": "Infrastructure as Code."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In SaaS, who is responsible for user access and data classification?",
+      "options": [
+        "Provider only",
+        "Customer",
+        "Nobody",
+        "The ISP"
+      ],
+      "answer": 1,
+      "explain": "Data and access are always the customer’s."
+    },
+    {
+      "q": "Most common cause of cloud breaches?",
+      "options": [
+        "Provider data center break-ins",
+        "Solar flares",
+        "Quantum computers",
+        "Customer misconfiguration and stolen credentials"
+      ],
+      "answer": 3,
+      "explain": "Configuration and identity are the weak points."
+    },
+    {
+      "q": "Best practice for workload credentials?",
+      "options": [
+        "Short-lived role-based credentials",
+        "Long-lived access keys in code",
+        "Shared root account",
+        "Email the keys"
+      ],
+      "answer": 0,
+      "explain": "Temporary credentials reduce exposure."
+    },
+    {
+      "q": "What does CSPM do?",
+      "options": [
+        "Continuously detects cloud misconfigurations",
+        "Writes code",
+        "Stops phishing",
+        "Encrypts email"
+      ],
+      "answer": 0,
+      "explain": "Posture management finds risky settings."
+    },
+    {
+      "q": "You accidentally pushed a cloud key to a public repo. First step?",
+      "options": [
+        "Delete the commit and hope",
+        "Wait",
+        "Revoke/rotate the key immediately and review activity",
+        "Make the repo private only"
+      ],
+      "answer": 2,
+      "explain": "Assume it was already harvested."
+    }
+  ]
+}

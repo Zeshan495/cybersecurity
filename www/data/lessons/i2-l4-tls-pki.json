@@ -1,0 +1,207 @@
+{
+  "id": "i2-l4-tls-pki",
+  "title": "TLS, Certificates & PKI",
+  "level": "intermediate",
+  "minutes": 12,
+  "objectives": [
+    "Walk through a TLS 1.3 handshake",
+    "Explain X.509 certificates and the chain of trust",
+    "Describe certificate validation and revocation",
+    "Identify TLS misconfigurations"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**TLS** (Transport Layer Security) is what puts the S in HTTPS. It combines everything you have learned: asymmetric crypto to authenticate and agree on keys, symmetric crypto for speed, and hashes/MACs for integrity."
+    },
+    {
+      "type": "animation",
+      "id": "tls-handshake",
+      "caption": "ClientHello, ServerHello with certificate, key exchange, then an encrypted channel."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "ClientHello",
+          "text": "Client sends supported versions, cipher suites and its key share."
+        },
+        {
+          "title": "ServerHello",
+          "text": "Server picks parameters and sends its key share."
+        },
+        {
+          "title": "Certificate + proof",
+          "text": "Server sends its certificate and signs the handshake with its private key."
+        },
+        {
+          "title": "Verify",
+          "text": "Client validates the certificate chain, name and dates."
+        },
+        {
+          "title": "Finished",
+          "text": "Both derive session keys; all further data is encrypted (TLS 1.3 does this in one round trip)."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Certificates and PKI"
+    },
+    {
+      "type": "text",
+      "md": "A **certificate** binds a public key to a name (like `bank.example`) and is signed by a **Certificate Authority (CA)**. Your device ships with a list of trusted root CAs. **PKI** (Public Key Infrastructure) is the whole system of CAs, policies and revocation."
+    },
+    {
+      "type": "animation",
+      "id": "pki-chain",
+      "caption": "Trust flows from a root CA to an intermediate CA to the leaf certificate for the website."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Check",
+        "Fails when"
+      ],
+      "rows": [
+        [
+          "Signature chain",
+          "Not chaining to a trusted root"
+        ],
+        [
+          "Hostname",
+          "Name does not match the site"
+        ],
+        [
+          "Validity dates",
+          "Expired or not yet valid"
+        ],
+        [
+          "Revocation",
+          "Revoked via CRL/OCSP"
+        ],
+        [
+          "Key usage",
+          "Certificate not meant for server auth"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Misconfigurations",
+        "items": [
+          "TLS 1.0/1.1 or SSLv3 enabled",
+          "Weak ciphers (RC4, 3DES, export)",
+          "Expired certificates",
+          "Missing HSTS",
+          "Apps that skip certificate validation"
+        ]
+      },
+      "right": {
+        "title": "Good configuration",
+        "items": [
+          "TLS 1.2 + 1.3 only",
+          "AEAD ciphers with forward secrecy",
+          "Automated renewal (ACME / Let’s Encrypt)",
+          "HSTS enabled",
+          "Strict validation; pinning only where justified"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Inspect a certificate (safe)\nopenssl s_client -connect example.com:443 -servername example.com </dev/null \\\n  | openssl x509 -noout -subject -issuer -dates"
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Certificate Transparency",
+      "text": "Every publicly trusted certificate is logged in public CT logs. Defenders monitor them to spot certificates issued for look-alike or their own domains unexpectedly."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "TLS",
+      "definition": "Protocol securing data in transit."
+    },
+    {
+      "term": "Certificate (X.509)",
+      "definition": "Signed document binding a public key to an identity."
+    },
+    {
+      "term": "Certificate Authority",
+      "definition": "Trusted entity that issues certificates."
+    },
+    {
+      "term": "Chain of trust",
+      "definition": "Path of signatures from leaf certificate to trusted root."
+    },
+    {
+      "term": "OCSP / CRL",
+      "definition": "Mechanisms to check if a certificate was revoked."
+    },
+    {
+      "term": "Certificate Transparency",
+      "definition": "Public logs of issued certificates."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "During TLS, what proves the server owns its certificate?",
+      "options": [
+        "The URL",
+        "A cookie",
+        "Signing handshake data with the private key",
+        "The IP address"
+      ],
+      "answer": 2,
+      "explain": "Only the key owner can produce a valid signature."
+    },
+    {
+      "q": "Which TLS versions should be enabled today?",
+      "options": [
+        "SSLv3 and TLS 1.0",
+        "Only TLS 1.1",
+        "TLS 1.2 and 1.3",
+        "All of them"
+      ],
+      "answer": 2,
+      "explain": "Older versions have known weaknesses."
+    },
+    {
+      "q": "A browser warning says the name does not match. This means…",
+      "options": [
+        "TLS 1.3 is used",
+        "The site is fast",
+        "The certificate is for a different hostname",
+        "Cookies are disabled"
+      ],
+      "answer": 2,
+      "explain": "Hostname mismatch could indicate MITM or misconfiguration."
+    },
+    {
+      "q": "What does an intermediate CA do?",
+      "options": [
+        "Hosts websites",
+        "Issues leaf certificates on behalf of the root",
+        "Encrypts traffic",
+        "Blocks malware"
+      ],
+      "answer": 1,
+      "explain": "Roots are kept offline; intermediates do daily signing."
+    },
+    {
+      "q": "Certificate Transparency logs help defenders…",
+      "options": [
+        "Speed up TLS",
+        "Block DDoS",
+        "Store passwords",
+        "Detect unexpected certificates for their domains"
+      ],
+      "answer": 3,
+      "explain": "Monitoring CT reveals mis-issued or phishing certificates."
+    }
+  ]
+}

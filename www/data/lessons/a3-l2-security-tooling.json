@@ -1,0 +1,195 @@
+{
+  "id": "a3-l2-security-tooling",
+  "title": "Security Tooling Overview: Nmap, Wireshark, Burp & More",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Know what core security tools do and when defenders and testers use them",
+    "Interpret basic Nmap and Wireshark output",
+    "Understand intercepting proxies like Burp Suite and ZAP",
+    "Use tools only in authorized environments"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Professionals use a standard toolkit. Understanding these tools helps both testers *and* defenders, because defenders must recognize what scanning and exploitation activity looks like in their logs."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Tool",
+        "Category",
+        "Defensive use"
+      ],
+      "rows": [
+        [
+          "Nmap",
+          "Network discovery & port scanning",
+          "Audit your own exposure; verify firewall rules"
+        ],
+        [
+          "Wireshark / tcpdump",
+          "Packet capture & analysis",
+          "Troubleshoot, investigate incidents, learn protocols"
+        ],
+        [
+          "Burp Suite / OWASP ZAP",
+          "Intercepting web proxy & scanner",
+          "Test your web apps; DAST in CI (ZAP)"
+        ],
+        [
+          "Metasploit Framework",
+          "Exploitation framework with modules",
+          "Validate patching, build detections, train defenders in labs"
+        ],
+        [
+          "Nessus / OpenVAS",
+          "Vulnerability scanning",
+          "Vulnerability management programs"
+        ],
+        [
+          "Hashcat / John",
+          "Password auditing",
+          "Audit password policy strength (authorized only)"
+        ],
+        [
+          "BloodHound",
+          "AD attack path mapping",
+          "Find and remove risky privilege paths"
+        ],
+        [
+          "Nuclei / Trivy / Semgrep",
+          "Templates, container & code scanning",
+          "Shift-left security checks"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# In YOUR lab (host-only network)\nnmap -sn 192.168.56.0/24          # which lab hosts are up\nnmap -sV -p 1-1000 192.168.56.10   # service versions on a lab VM\n\n# Example output\nPORT   STATE SERVICE VERSION\n22/tcp open  ssh     OpenSSH 9.6\n80/tcp open  http    nginx 1.24"
+    },
+    {
+      "type": "animation",
+      "id": "packet-journey",
+      "caption": "Wireshark lets you see each layer of a packet, exactly as in this encapsulation view."
+    },
+    {
+      "type": "heading",
+      "text": "Wireshark basics"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Capture filter vs display filter (e.g. `http`, `dns`, `tcp.port == 443`, `ip.addr == 10.0.0.5`)",
+        "Follow TCP stream to read a conversation",
+        "Statistics → Conversations to spot heavy talkers",
+        "You will see TLS handshakes but encrypted application data"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Intercepting proxies"
+    },
+    {
+      "type": "text",
+      "md": "Burp Suite and ZAP sit between your browser and a test web app so you can view and modify requests. This is how testers find access-control and input-handling flaws — and how developers can verify their own fixes."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Detecting tool activity",
+      "text": "Port scans, scanner user agents, bursts of 404s, and Metasploit-style payloads leave traces. SOC teams tune IDS and SIEM rules to catch them — another reason defenders should know the tools."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Nmap",
+      "definition": "Network mapper for host discovery and port scanning."
+    },
+    {
+      "term": "Wireshark",
+      "definition": "Graphical packet analyzer."
+    },
+    {
+      "term": "Burp Suite",
+      "definition": "Web security testing platform with intercepting proxy."
+    },
+    {
+      "term": "OWASP ZAP",
+      "definition": "Open-source web app scanner and proxy."
+    },
+    {
+      "term": "Metasploit",
+      "definition": "Framework for developing and executing exploit modules in authorized tests."
+    },
+    {
+      "term": "DAST",
+      "definition": "Dynamic Application Security Testing of running apps."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which tool is primarily a packet analyzer?",
+      "options": [
+        "Nmap",
+        "Burp Suite",
+        "Wireshark",
+        "Hashcat"
+      ],
+      "answer": 2,
+      "explain": "Wireshark captures and decodes packets."
+    },
+    {
+      "q": "An intercepting proxy like Burp lets you…",
+      "options": [
+        "Crack Wi-Fi",
+        "Scan ports only",
+        "View and modify HTTP requests to a test app",
+        "Encrypt disks"
+      ],
+      "answer": 2,
+      "explain": "It sits between browser and app."
+    },
+    {
+      "q": "Defenders benefit from knowing offensive tools because…",
+      "options": [
+        "They can attack competitors",
+        "It is required by law",
+        "They can recognize and detect such activity",
+        "Tools are free"
+      ],
+      "answer": 2,
+      "explain": "Know what attacks look like."
+    },
+    {
+      "q": "Which Wireshark display filter shows DNS traffic?",
+      "options": [
+        "show dns",
+        "port80",
+        "dns",
+        "filter:dns"
+      ],
+      "answer": 2,
+      "explain": "Display filters use protocol names."
+    },
+    {
+      "q": "Where may you run Nmap scans?",
+      "options": [
+        "Any IP on the internet",
+        "Systems you own or are authorized to test",
+        "Your school network without asking",
+        "Neighbors’ Wi-Fi"
+      ],
+      "answer": 1,
+      "explain": "Unauthorized scanning can be illegal."
+    }
+  ]
+}

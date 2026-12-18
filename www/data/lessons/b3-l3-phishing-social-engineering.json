@@ -1,0 +1,215 @@
+{
+  "id": "b3-l3-phishing-social-engineering",
+  "title": "Phishing & Social Engineering",
+  "level": "beginner",
+  "minutes": 10,
+  "objectives": [
+    "Explain how phishing campaigns work end to end",
+    "Spot red flags in emails, texts and calls",
+    "Know the main social engineering techniques",
+    "Respond correctly when you click something suspicious"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Social engineering** attacks people instead of machines. It is often easier to trick someone into giving a password than to break encryption. **Phishing** is the most common form."
+    },
+    {
+      "type": "animation",
+      "id": "phishing-flow",
+      "caption": "A fake email leads to a look-alike site that harvests credentials. Step through to see each warning sign."
+    },
+    {
+      "type": "heading",
+      "text": "Flavors of phishing"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Channel / target"
+      ],
+      "rows": [
+        [
+          "Phishing",
+          "Mass emails to many people"
+        ],
+        [
+          "Spear phishing",
+          "Tailored to one person or team using research"
+        ],
+        [
+          "Whaling",
+          "Targets executives"
+        ],
+        [
+          "Smishing",
+          "SMS / messaging apps"
+        ],
+        [
+          "Vishing",
+          "Phone calls, now often with AI-cloned voices"
+        ],
+        [
+          "Quishing",
+          "Malicious QR codes"
+        ],
+        [
+          "BEC",
+          "Business Email Compromise: fake CEO/vendor asks for payment"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Red flags"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Urgency or fear: \"Your account will be closed in 1 hour\"",
+        "Sender domain slightly off: `micros0ft-support.com`",
+        "Unexpected attachments (.zip, .html, .iso, macro documents)",
+        "Links whose real destination differs from the text — hover first",
+        "Requests to bypass normal process: gift cards, new bank details, secrecy",
+        "Generic greetings or unusual tone from a known contact"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Psychological levers"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Authority (boss, police, IT)",
+        "Urgency and scarcity",
+        "Fear and curiosity",
+        "Helpfulness and reciprocity",
+        "Social proof (\"everyone has done this\")"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Stop",
+          "text": "Do not enter anything else."
+        },
+        {
+          "title": "Disconnect if malware is suspected",
+          "text": "Take the device off the network."
+        },
+        {
+          "title": "Report",
+          "text": "Use the Report Phishing button or tell IT/security immediately."
+        },
+        {
+          "title": "Change passwords",
+          "text": "From a known-good device, and check MFA settings."
+        },
+        {
+          "title": "Watch accounts",
+          "text": "Look for unusual logins, forwarding rules or payments."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Verify out of band",
+      "text": "If a message asks for money, credentials or changes, contact the person through a channel you already trust (known phone number, in person) — never the contact details in the message."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "AI makes phishing look better",
+      "text": "Generative AI removes spelling mistakes and enables cloned voices. Rely on process checks and phishing-resistant MFA, not just on spotting typos. See the AI track for more."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Phishing",
+      "definition": "Fraudulent messages tricking people into revealing data or running malware."
+    },
+    {
+      "term": "Spear phishing",
+      "definition": "Targeted phishing using personal details."
+    },
+    {
+      "term": "BEC",
+      "definition": "Business Email Compromise: fraud using real or spoofed business emails to redirect payments."
+    },
+    {
+      "term": "Pretexting",
+      "definition": "Inventing a believable scenario to manipulate someone."
+    },
+    {
+      "term": "Smishing / Vishing",
+      "definition": "Phishing via SMS / voice calls."
+    },
+    {
+      "term": "Out-of-band verification",
+      "definition": "Confirming a request through a separate trusted channel."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "An email from your \"CEO\" urgently asks you to buy gift cards. Best response?",
+      "options": [
+        "Buy them quickly",
+        "Reply asking if it is real",
+        "Verify via a known phone number or in person",
+        "Forward to friends"
+      ],
+      "answer": 2,
+      "explain": "Verify out of band; replying goes to the attacker."
+    },
+    {
+      "q": "Spear phishing differs from phishing because it is…",
+      "options": [
+        "Sent by SMS",
+        "Only for executives",
+        "Always harmless",
+        "Targeted and personalized"
+      ],
+      "answer": 3,
+      "explain": "Spear phishing is tailored to specific people."
+    },
+    {
+      "q": "Which is the biggest red flag?",
+      "options": [
+        "Company logo present",
+        "Link text says bank.com but points to bank-secure-login.xyz",
+        "Email sent on Monday",
+        "Polite tone"
+      ],
+      "answer": 1,
+      "explain": "Mismatched link destinations are classic phishing."
+    },
+    {
+      "q": "You entered your password on a phishing page. First steps?",
+      "options": [
+        "Ignore it",
+        "Restart the router",
+        "Delete the email only",
+        "Change the password from a trusted device and report it"
+      ],
+      "answer": 3,
+      "explain": "Change credentials and report so the team can respond."
+    },
+    {
+      "q": "Why are typos no longer a reliable phishing indicator?",
+      "options": [
+        "Phishing is extinct",
+        "Spell checkers block phishing",
+        "Attackers now use AI to write fluent messages",
+        "Typos were never present"
+      ],
+      "answer": 2,
+      "explain": "Generative AI produces polished text; focus on context and verification."
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "id": "b1-l1-what-is-cybersecurity",
+  "title": "What Is Cybersecurity?",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": [
+    "Define cybersecurity in plain language",
+    "Explain why security matters for people, companies and governments",
+    "Name the main areas (domains) of the field",
+    "Recognize common cybersecurity career paths"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Cybersecurity** is the practice of protecting computers, networks, data and the people who use them from damage, theft and misuse. It covers everything from a strong password on your phone to a team defending a national power grid."
+    },
+    {
+      "type": "heading",
+      "text": "Why it matters"
+    },
+    {
+      "type": "text",
+      "md": "Almost everything now runs on software: banking, hospitals, schools, cars, elections and your social life. When that software is attacked, the harm is real: stolen savings, leaked medical records, cancelled surgeries, or a factory that stops working. Security is about keeping these systems **trustworthy**."
+    },
+    {
+      "type": "animation",
+      "id": "threat-landscape",
+      "caption": "Attackers use many different paths (vectors) to reach valuable assets. Security puts defenses along each path."
+    },
+    {
+      "type": "heading",
+      "text": "The big domains"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Domain",
+        "What it protects",
+        "Example task"
+      ],
+      "rows": [
+        [
+          "Network security",
+          "Traffic moving between systems",
+          "Configuring a firewall"
+        ],
+        [
+          "Application security",
+          "Websites, apps and APIs",
+          "Reviewing code for injection bugs"
+        ],
+        [
+          "Endpoint security",
+          "Laptops, phones, servers",
+          "Deploying antivirus/EDR"
+        ],
+        [
+          "Identity & access",
+          "Who can log in and do what",
+          "Enforcing multi-factor authentication"
+        ],
+        [
+          "Cloud security",
+          "Services in AWS, Azure, GCP",
+          "Locking down storage buckets"
+        ],
+        [
+          "Security operations",
+          "Detection & response 24/7",
+          "Investigating an alert"
+        ],
+        [
+          "Governance, risk, compliance",
+          "Policy, law, business risk",
+          "Running a risk assessment"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Defenders and attackers"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Defensive (Blue team)",
+        "items": [
+          "Monitor systems and logs",
+          "Harden configurations",
+          "Respond to incidents",
+          "Teach users to spot scams"
+        ]
+      },
+      "right": {
+        "title": "Offensive (Red team / ethical hackers)",
+        "items": [
+          "Simulate real attackers with permission",
+          "Find weaknesses before criminals do",
+          "Write reports with fixes",
+          "Always work under a signed scope"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Careers you can grow into"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "SOC analyst — watches alerts and investigates suspicious activity",
+        "Penetration tester — legally hacks systems to find weaknesses",
+        "Security engineer — builds and automates defenses",
+        "Incident responder / forensic analyst — handles breaches",
+        "Cloud security engineer",
+        "Application security engineer",
+        "GRC analyst — policy, risk and compliance",
+        "AI security specialist — protects AI systems and uses AI for defense"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "How to use this app",
+      "text": "Go level by level. Each lesson ends with a quiz; aim for 100% before moving on. Watch each animation step by step with the Step button — that is where the \"aha\" moments happen."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Cybersecurity",
+      "definition": "Protecting systems, networks, data and people from digital attacks and misuse."
+    },
+    {
+      "term": "Asset",
+      "definition": "Anything of value that needs protecting: data, devices, accounts, reputation."
+    },
+    {
+      "term": "Threat",
+      "definition": "Anything that could cause harm to an asset, such as a criminal group or a flood."
+    },
+    {
+      "term": "Vulnerability",
+      "definition": "A weakness that a threat could exploit."
+    },
+    {
+      "term": "Risk",
+      "definition": "The chance that a threat exploits a vulnerability, combined with the impact if it does."
+    },
+    {
+      "term": "Blue team",
+      "definition": "Defenders who protect, detect and respond."
+    },
+    {
+      "term": "Red team",
+      "definition": "Authorized testers who emulate attackers to find weaknesses."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which best describes cybersecurity?",
+      "options": [
+        "Making computers run faster",
+        "Repairing hardware",
+        "Building websites",
+        "Protecting systems, data and people from digital harm"
+      ],
+      "answer": 3,
+      "explain": "Cybersecurity is about protection of systems, networks, data and the people using them."
+    },
+    {
+      "q": "A weakness that could be exploited is called a…",
+      "options": [
+        "Threat",
+        "Asset",
+        "Control",
+        "Vulnerability"
+      ],
+      "answer": 3,
+      "explain": "A vulnerability is a weakness; a threat is what might exploit it."
+    },
+    {
+      "q": "Which role legally simulates attackers to find weaknesses?",
+      "options": [
+        "Penetration tester",
+        "SOC analyst",
+        "GRC analyst",
+        "Help desk"
+      ],
+      "answer": 0,
+      "explain": "Penetration testers (red team) attack systems with written permission to find problems first."
+    },
+    {
+      "q": "Risk is best described as…",
+      "options": [
+        "Any piece of malware",
+        "A firewall rule",
+        "Likelihood of a threat exploiting a weakness, times the impact",
+        "A strong password"
+      ],
+      "answer": 2,
+      "explain": "Risk combines how likely something is to happen with how bad it would be."
+    },
+    {
+      "q": "Before testing a system for weaknesses you must…",
+      "options": [
+        "Ask on a forum",
+        "Have explicit written authorization",
+        "Use a VPN",
+        "Do it at night"
+      ],
+      "answer": 1,
+      "explain": "Testing without permission is illegal in most countries. Always get written authorization."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "id": "e3-l4-devsecops-supply-chain",
+  "title": "DevSecOps & Software Supply Chain Security",
+  "level": "expert",
+  "minutes": 13,
+  "objectives": [
+    "Integrate security into CI/CD (shift left and shield right)",
+    "Use SAST, DAST, SCA, secret scanning and IaC scanning",
+    "Explain supply chain attacks and defenses: SBOM, signing, SLSA",
+    "Secure build pipelines themselves"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**DevSecOps** makes security part of everyday development instead of a final gate. Meanwhile, **software supply chain** attacks — compromising dependencies, build systems or update channels — have become one of the most impactful threats, now #3 in the OWASP Top 10:2025."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Pipeline stage",
+        "Security activity",
+        "Tools (examples)"
+      ],
+      "rows": [
+        [
+          "Plan/design",
+          "Threat modeling, security requirements",
+          "OWASP Threat Dragon"
+        ],
+        [
+          "Code",
+          "IDE linting, pre-commit secret scanning",
+          "Semgrep, gitleaks"
+        ],
+        [
+          "Build",
+          "SAST, SCA, SBOM generation, signing",
+          "CodeQL, OSV-Scanner, Syft, cosign"
+        ],
+        [
+          "Test",
+          "DAST, API testing, fuzzing",
+          "OWASP ZAP, Schemathesis"
+        ],
+        [
+          "Deploy",
+          "IaC & container scanning, admission policies",
+          "Checkov, Trivy, Kyverno"
+        ],
+        [
+          "Run",
+          "Runtime protection, monitoring, bug bounty",
+          "Falco, WAF, SIEM"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Supply chain attacks (well-known patterns)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Compromised build system inserting a backdoor into signed updates (SolarWinds, 2020)",
+        "Long-term social engineering of an open-source maintainer to plant a backdoor (xz-utils, 2024)",
+        "Typosquatted and malicious packages in npm/PyPI",
+        "Dependency confusion: public package with the same name as an internal one",
+        "Self-propagating worms stealing tokens from npm package maintainers",
+        "Hijacked CI actions or tokens leaking secrets"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Defenses"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Control",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "SBOM (SPDX, CycloneDX)",
+          "Ingredient list of components to find affected software fast"
+        ],
+        [
+          "SLSA levels",
+          "Framework for build integrity and provenance"
+        ],
+        [
+          "Signing & provenance (Sigstore)",
+          "Verify who built what, from which source"
+        ],
+        [
+          "Lockfiles + pinned versions/hashes",
+          "Prevent unexpected dependency changes"
+        ],
+        [
+          "Private registries / scoped packages",
+          "Stop dependency confusion"
+        ],
+        [
+          "Least-privilege CI tokens, OIDC to cloud",
+          "Limit impact of pipeline compromise"
+        ],
+        [
+          "OpenSSF Scorecard",
+          "Assess health of open-source projects"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Generate an SBOM and scan it (run on your own project)\nsyft dir:. -o cyclonedx-json > sbom.json\ngrype sbom:sbom.json\n# Lock dependencies exactly\nnpm ci            # installs exactly what package-lock.json specifies\npip install --require-hashes -r requirements.txt"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Protect the pipeline",
+      "text": "CI/CD systems hold secrets and can ship code to production — they are crown jewels. Require code review, protected branches, MFA, ephemeral runners, and pin third-party actions to commit SHAs."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "DevSecOps",
+      "definition": "Integrating security into development and operations workflows."
+    },
+    {
+      "term": "SAST / DAST",
+      "definition": "Static / Dynamic Application Security Testing."
+    },
+    {
+      "term": "SCA",
+      "definition": "Software Composition Analysis of third-party dependencies."
+    },
+    {
+      "term": "SBOM",
+      "definition": "Software Bill of Materials."
+    },
+    {
+      "term": "SLSA",
+      "definition": "Supply-chain Levels for Software Artifacts."
+    },
+    {
+      "term": "Dependency confusion",
+      "definition": "Tricking build tools into installing a malicious public package instead of an internal one."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "An SBOM is…",
+      "options": [
+        "An inventory of software components",
+        "A firewall rule",
+        "A malware type",
+        "A pentest report"
+      ],
+      "answer": 0,
+      "explain": "Like an ingredients label."
+    },
+    {
+      "q": "SCA tools find…",
+      "options": [
+        "Weak Wi-Fi",
+        "Vulnerable third-party dependencies",
+        "Phishing emails",
+        "Physical intrusions"
+      ],
+      "answer": 1,
+      "explain": "Composition analysis of libraries."
+    },
+    {
+      "q": "Pinning CI actions to a commit SHA prevents…",
+      "options": [
+        "A tag being moved to malicious code",
+        "Slow builds",
+        "Code reviews",
+        "Logging"
+      ],
+      "answer": 0,
+      "explain": "Tags can be changed; SHAs cannot."
+    },
+    {
+      "q": "The xz-utils incident illustrated…",
+      "options": [
+        "A DDoS",
+        "An SQL injection",
+        "A long-term social engineering attack on an open-source maintainer",
+        "A Wi-Fi attack"
+      ],
+      "answer": 2,
+      "explain": "Trust in maintainers was abused."
+    },
+    {
+      "q": "SLSA focuses on…",
+      "options": [
+        "Build integrity and provenance",
+        "Password policy",
+        "Physical security",
+        "Email filtering"
+      ],
+      "answer": 0,
+      "explain": "Levels for supply-chain integrity."
+    }
+  ]
+}

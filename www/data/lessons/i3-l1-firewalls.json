@@ -1,0 +1,175 @@
+{
+  "id": "i3-l1-firewalls",
+  "title": "Firewalls & Network Segmentation",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Explain packet filtering, stateful and next-gen firewalls",
+    "Read and write simple firewall rules",
+    "Apply default-deny and least privilege to networks",
+    "Design segmentation with DMZs and VLANs"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **firewall** enforces rules about which traffic may pass between networks or into a host. It is like a guard checking every packet against a list."
+    },
+    {
+      "type": "animation",
+      "id": "firewall-filter",
+      "caption": "Packets hit the rule list top to bottom; the first matching rule allows or blocks them."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Looks at",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "Packet filter",
+          "IP, port, protocol",
+          "Simple, stateless"
+        ],
+        [
+          "Stateful",
+          "Connection state too",
+          "Allows return traffic automatically"
+        ],
+        [
+          "Next-gen (NGFW)",
+          "Applications, users, threats",
+          "Deep inspection, IPS, URL filtering"
+        ],
+        [
+          "WAF",
+          "HTTP requests",
+          "Protects web apps (layer 7)"
+        ],
+        [
+          "Host firewall",
+          "Traffic on one machine",
+          "Windows Defender Firewall, pf, nftables/ufw"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Host firewall on Ubuntu with ufw (default deny inbound)\nsudo ufw default deny incoming\nsudo ufw default allow outgoing\nsudo ufw allow from 10.0.5.0/24 to any port 22 proto tcp   # SSH only from admin subnet\nsudo ufw allow 443/tcp\nsudo ufw enable\nsudo ufw status verbose"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Default deny",
+      "text": "Block everything, then allow only what is needed. Also filter **outbound (egress)** traffic: it can stop malware calling home and data exfiltration."
+    },
+    {
+      "type": "heading",
+      "text": "Segmentation"
+    },
+    {
+      "type": "text",
+      "md": "A flat network lets an attacker who compromises one laptop reach everything. **Segmentation** splits the network into zones (VLANs/subnets) with firewalls between them, limiting **lateral movement**."
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**DMZ** for public-facing servers",
+        "Separate zones for users, servers, databases, management, OT/IoT, guests",
+        "**Micro-segmentation** for workload-to-workload rules in data centers and cloud"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Rule sprawl",
+      "text": "Old \"any-any\" rules and forgotten exceptions accumulate. Review rule sets regularly and remove unused rules."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Firewall",
+      "definition": "Device or software that filters traffic by rules."
+    },
+    {
+      "term": "Stateful inspection",
+      "definition": "Tracking connection state to allow legitimate return traffic."
+    },
+    {
+      "term": "NGFW",
+      "definition": "Next-generation firewall with application awareness and threat prevention."
+    },
+    {
+      "term": "DMZ",
+      "definition": "Network zone for public-facing services, isolated from internal networks."
+    },
+    {
+      "term": "Egress filtering",
+      "definition": "Restricting outbound traffic."
+    },
+    {
+      "term": "Lateral movement",
+      "definition": "Attacker moving from one compromised system to others."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Best default policy for inbound traffic?",
+      "options": [
+        "Allow all",
+        "Random",
+        "Allow from any private IP",
+        "Deny all, allow only what is required"
+      ],
+      "answer": 3,
+      "explain": "Default deny minimizes exposure."
+    },
+    {
+      "q": "Why filter outbound traffic?",
+      "options": [
+        "Faster downloads",
+        "To save IP addresses",
+        "To limit malware command-and-control and exfiltration",
+        "Not needed"
+      ],
+      "answer": 2,
+      "explain": "Egress control catches compromised hosts calling out."
+    },
+    {
+      "q": "A DMZ is used for…",
+      "options": [
+        "Public-facing servers isolated from the internal network",
+        "Internal databases",
+        "Backups",
+        "Guest Wi-Fi only"
+      ],
+      "answer": 0,
+      "explain": "DMZ separates internet-facing systems."
+    },
+    {
+      "q": "Segmentation mainly limits…",
+      "options": [
+        "Bandwidth",
+        "Encryption",
+        "Lateral movement",
+        "DNS"
+      ],
+      "answer": 2,
+      "explain": "Zones contain breaches."
+    },
+    {
+      "q": "A WAF primarily protects…",
+      "options": [
+        "Wi-Fi",
+        "Hard drives",
+        "Web applications at layer 7",
+        "Email clients"
+      ],
+      "answer": 2,
+      "explain": "WAFs inspect HTTP traffic."
+    }
+  ]
+}

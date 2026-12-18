@@ -1,0 +1,236 @@
+{
+  "id": "ai1-l1-ai-ml-fundamentals",
+  "title": "AI & ML Fundamentals for Security People",
+  "level": "ai-security",
+  "minutes": 11,
+  "objectives": [
+    "Distinguish AI, machine learning, deep learning and generative AI",
+    "Explain supervised, unsupervised and reinforcement learning",
+    "Understand training, inference, features and evaluation metrics",
+    "Describe how LLMs, embeddings and RAG work at a high level"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You do not need a PhD to secure AI or use it for defense, but you do need a clear mental model of how it works."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Term",
+        "Plain meaning"
+      ],
+      "rows": [
+        [
+          "Artificial intelligence",
+          "Systems performing tasks that normally need human intelligence"
+        ],
+        [
+          "Machine learning (ML)",
+          "Systems that learn patterns from data instead of hand-written rules"
+        ],
+        [
+          "Deep learning",
+          "ML using multi-layer neural networks"
+        ],
+        [
+          "Generative AI",
+          "Models that create text, images, audio or code"
+        ],
+        [
+          "LLM",
+          "Large Language Model trained on huge text corpora to predict the next token"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Learning type",
+        "Security example"
+      ],
+      "rows": [
+        [
+          "Supervised (labeled data)",
+          "Classify emails as phishing / legitimate"
+        ],
+        [
+          "Unsupervised (no labels)",
+          "Cluster network behavior and find anomalies"
+        ],
+        [
+          "Reinforcement",
+          "Agents learning strategies by reward, e.g. automated defense research"
+        ]
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "ai-threat-detection",
+      "caption": "A model learns patterns from training data, then applies them to new data at inference time."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Data",
+          "text": "Collect and label examples."
+        },
+        {
+          "title": "Features",
+          "text": "Turn raw data into numbers the model can use (e.g. URL length, sender reputation)."
+        },
+        {
+          "title": "Training",
+          "text": "The model adjusts its parameters to reduce errors."
+        },
+        {
+          "title": "Evaluation",
+          "text": "Measure on unseen test data."
+        },
+        {
+          "title": "Inference",
+          "text": "The trained model makes predictions on new data."
+        },
+        {
+          "title": "Monitoring",
+          "text": "Watch for drift as attackers and data change."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Metric",
+        "Meaning for security"
+      ],
+      "rows": [
+        [
+          "Precision",
+          "Of the alerts raised, how many were real attacks?"
+        ],
+        [
+          "Recall",
+          "Of all real attacks, how many did we catch?"
+        ],
+        [
+          "False positive rate",
+          "Noise that wastes analyst time"
+        ],
+        [
+          "F1 score",
+          "Balance of precision and recall"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How LLM applications are built"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Tokens**: pieces of words the model reads and writes",
+        "**Context window**: everything the model sees at once — system prompt, user input, retrieved documents, tool results",
+        "**Embeddings**: vectors representing meaning, stored in vector databases",
+        "**RAG** (Retrieval-Augmented Generation): retrieve relevant documents and add them to the prompt",
+        "**Agents**: LLMs that plan and call tools (search, code, email, APIs) in loops",
+        "**Fine-tuning**: further training on specific data"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "The key security insight",
+      "text": "An LLM processes instructions and data in the **same channel** — the context window. It cannot reliably tell trusted instructions from untrusted text. This is the root of prompt injection, which you will study soon."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Machine learning",
+      "definition": "Algorithms that learn patterns from data."
+    },
+    {
+      "term": "LLM",
+      "definition": "Large Language Model."
+    },
+    {
+      "term": "Inference",
+      "definition": "Using a trained model to make predictions."
+    },
+    {
+      "term": "Embedding",
+      "definition": "Numeric vector representing meaning."
+    },
+    {
+      "term": "RAG",
+      "definition": "Retrieval-Augmented Generation."
+    },
+    {
+      "term": "AI agent",
+      "definition": "AI system that plans and takes actions via tools."
+    },
+    {
+      "term": "Model drift",
+      "definition": "Degradation as real-world data changes."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Training a phishing classifier on labeled emails is…",
+      "options": [
+        "Unsupervised learning",
+        "Supervised learning",
+        "Reinforcement learning",
+        "Not ML"
+      ],
+      "answer": 1,
+      "explain": "Labels make it supervised."
+    },
+    {
+      "q": "High recall in a malware detector means…",
+      "options": [
+        "Few alerts",
+        "Fewer false positives",
+        "Most real malware is caught",
+        "Faster training"
+      ],
+      "answer": 2,
+      "explain": "Recall = detected / all actual positives."
+    },
+    {
+      "q": "RAG adds what to an LLM prompt?",
+      "options": [
+        "Retrieved documents relevant to the question",
+        "Random noise",
+        "Passwords",
+        "Firewall rules"
+      ],
+      "answer": 0,
+      "explain": "Retrieval grounds answers in data."
+    },
+    {
+      "q": "Why are LLMs prone to prompt injection?",
+      "options": [
+        "They are slow",
+        "Instructions and data share the same context and cannot be reliably separated",
+        "They lack GPUs",
+        "They use HTTP"
+      ],
+      "answer": 1,
+      "explain": "Same-channel problem."
+    },
+    {
+      "q": "Model drift means…",
+      "options": [
+        "Model weights are stolen",
+        "Model gets faster",
+        "Performance degrades as data changes over time",
+        "A type of malware"
+      ],
+      "answer": 2,
+      "explain": "Retrain and monitor."
+    }
+  ]
+}

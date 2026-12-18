@@ -1,0 +1,194 @@
+{
+  "id": "i3-l2-ids-ips",
+  "title": "Intrusion Detection & Prevention (IDS/IPS)",
+  "level": "intermediate",
+  "minutes": 9,
+  "objectives": [
+    "Differentiate IDS and IPS",
+    "Compare signature-based and anomaly-based detection",
+    "Understand false positives and negatives",
+    "Read a basic detection rule"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Firewalls decide based on rules about *where* traffic goes. **IDS/IPS** look *inside* traffic or host activity for signs of attacks."
+    },
+    {
+      "type": "animation",
+      "id": "ids-ips",
+      "caption": "An IDS watches a copy of traffic and raises alerts; an IPS sits inline and can block malicious packets."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "IDS (detection)",
+        "items": [
+          "Passive — monitors a copy (SPAN/TAP)",
+          "Raises alerts",
+          "No risk of blocking legit traffic",
+          "Analyst must respond"
+        ]
+      },
+      "right": {
+        "title": "IPS (prevention)",
+        "items": [
+          "Inline in the traffic path",
+          "Can drop/block automatically",
+          "False positive can break business",
+          "Faster containment"
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Method",
+        "Strength",
+        "Weakness"
+      ],
+      "rows": [
+        [
+          "Signature-based",
+          "Precise for known attacks",
+          "Misses new / modified attacks"
+        ],
+        [
+          "Anomaly-based",
+          "Can catch novel attacks",
+          "More false positives; needs baselining"
+        ],
+        [
+          "Behavior/heuristic",
+          "Detects suspicious sequences",
+          "Needs tuning"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Illustrative Suricata-style rule (detection only)\nalert http any any -> $HOME_NET any (msg:\"Possible SQLi keyword in URI\"; \\\n  http.uri; content:\"UNION\"; nocase; content:\"SELECT\"; nocase; distance:0; \\\n  classtype:web-application-attack; sid:1000001; rev:1;)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Outcome",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "True positive",
+          "Real attack, alert fired"
+        ],
+        [
+          "False positive",
+          "Alert on benign activity"
+        ],
+        [
+          "True negative",
+          "Benign, no alert"
+        ],
+        [
+          "False negative",
+          "Real attack missed — the most dangerous"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Network vs host",
+      "text": "**NIDS** (Snort, Suricata, Zeek) watch the network. **HIDS/EDR** (Wazuh, OSSEC, commercial EDR) watch processes, files and logs on endpoints. Encrypted traffic pushes more detection to endpoints."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Tuning",
+      "text": "Too many false positives cause alert fatigue, and real attacks get ignored. Tune rules to your environment and measure precision."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "IDS",
+      "definition": "Intrusion Detection System: monitors and alerts."
+    },
+    {
+      "term": "IPS",
+      "definition": "Intrusion Prevention System: inline and can block."
+    },
+    {
+      "term": "Signature",
+      "definition": "Pattern matching a known attack."
+    },
+    {
+      "term": "False positive",
+      "definition": "Alert on harmless activity."
+    },
+    {
+      "term": "False negative",
+      "definition": "Missed real attack."
+    },
+    {
+      "term": "Zeek",
+      "definition": "Open-source network monitoring framework that produces rich logs."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Key difference between IDS and IPS?",
+      "options": [
+        "IDS blocks, IPS alerts",
+        "No difference",
+        "IPS is inline and can block; IDS alerts",
+        "IDS encrypts traffic"
+      ],
+      "answer": 2,
+      "explain": "IPS sits in the path; IDS observes."
+    },
+    {
+      "q": "Signature-based detection struggles with…",
+      "options": [
+        "Known malware",
+        "New or modified attacks",
+        "Port scans it knows",
+        "Logs"
+      ],
+      "answer": 1,
+      "explain": "No signature exists for novel attacks."
+    },
+    {
+      "q": "Which outcome is most dangerous?",
+      "options": [
+        "True positive",
+        "False negative",
+        "False positive",
+        "True negative"
+      ],
+      "answer": 1,
+      "explain": "A missed attack goes unhandled."
+    },
+    {
+      "q": "Why can an IPS false positive be costly?",
+      "options": [
+        "It wastes disk",
+        "It is illegal",
+        "It deletes logs",
+        "It can block legitimate business traffic"
+      ],
+      "answer": 3,
+      "explain": "Blocking real users disrupts operations."
+    },
+    {
+      "q": "Anomaly-based detection requires…",
+      "options": [
+        "Only signatures",
+        "No data",
+        "A baseline of normal behavior",
+        "Physical access"
+      ],
+      "answer": 2,
+      "explain": "It flags deviations from normal."
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "b1-l2-cia-triad",
+  "title": "The CIA Triad",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": [
+    "Explain confidentiality, integrity and availability",
+    "Match attacks to the property they break",
+    "Match defenses to the property they protect",
+    "Understand trade-offs between the three"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Almost every security decision protects one of three properties. Together they are called the **CIA triad** (nothing to do with the intelligence agency)."
+    },
+    {
+      "type": "animation",
+      "id": "cia-triad",
+      "caption": "Watch each side of the triangle light up with real-world examples of attacks and defenses."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Property",
+        "Meaning",
+        "Broken by",
+        "Protected by"
+      ],
+      "rows": [
+        [
+          "Confidentiality",
+          "Only authorized people can read the data",
+          "Data leaks, eavesdropping, stolen passwords",
+          "Encryption, access control, MFA"
+        ],
+        [
+          "Integrity",
+          "Data is accurate and not secretly changed",
+          "Tampering, malware altering files, fake transactions",
+          "Hashes, digital signatures, version control, audit logs"
+        ],
+        [
+          "Availability",
+          "Systems and data work when needed",
+          "DDoS, ransomware, hardware failure, power cuts",
+          "Backups, redundancy, DDoS protection, patching"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Real-world examples"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "A hospital ransomware attack mainly hits **availability**: doctors cannot open records.",
+        "A celebrity photo leak breaks **confidentiality**.",
+        "An attacker changing the bank account number on an invoice breaks **integrity**.",
+        "Many attacks hit several at once: ransomware gangs now encrypt (availability) *and* steal data (confidentiality)."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Trade-offs"
+    },
+    {
+      "type": "text",
+      "md": "Pushing one property too far can hurt another. Locking data behind ten approvals improves confidentiality but reduces availability. Good security finds the right **balance for the risk**."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Beyond CIA",
+      "text": "Security pros often add **Authenticity** (is it really from who it claims?), **Non-repudiation** (the sender cannot deny sending it) and **Privacy**. You will see these again in cryptography."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Use it as a checklist",
+      "text": "When you look at any system, ask three questions: Who can read it? Who can change it? What happens if it goes down?"
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Confidentiality",
+      "definition": "Keeping information secret from unauthorized people."
+    },
+    {
+      "term": "Integrity",
+      "definition": "Ensuring information is accurate and has not been tampered with."
+    },
+    {
+      "term": "Availability",
+      "definition": "Ensuring systems and data are accessible when needed."
+    },
+    {
+      "term": "Non-repudiation",
+      "definition": "Proof that someone performed an action so they cannot deny it."
+    },
+    {
+      "term": "Authenticity",
+      "definition": "Assurance that data or a user is genuine."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A DDoS attack takes a website offline. Which property is attacked?",
+      "options": [
+        "Availability",
+        "Integrity",
+        "Confidentiality",
+        "Non-repudiation"
+      ],
+      "answer": 0,
+      "explain": "Making a service unreachable attacks availability."
+    },
+    {
+      "q": "Encrypting a laptop disk mainly protects…",
+      "options": [
+        "Availability",
+        "Speed",
+        "Integrity",
+        "Confidentiality"
+      ],
+      "answer": 3,
+      "explain": "Encryption keeps data unreadable to anyone without the key."
+    },
+    {
+      "q": "An attacker edits an invoice to change bank details. Which property is broken?",
+      "options": [
+        "Confidentiality",
+        "Availability",
+        "Integrity",
+        "None"
+      ],
+      "answer": 2,
+      "explain": "Unauthorized modification of data is an integrity violation."
+    },
+    {
+      "q": "Which control best supports availability?",
+      "options": [
+        "Hiding the server name",
+        "Hashing passwords",
+        "Tested backups and redundancy",
+        "Longer passwords"
+      ],
+      "answer": 2,
+      "explain": "Backups and redundant systems keep services running or let you restore quickly."
+    },
+    {
+      "q": "Modern ransomware that encrypts AND steals data affects…",
+      "options": [
+        "Both availability and confidentiality",
+        "Only confidentiality",
+        "Only availability",
+        "Only integrity"
+      ],
+      "answer": 0,
+      "explain": "Double extortion makes data unavailable and also leaks it."
+    }
+  ]
+}

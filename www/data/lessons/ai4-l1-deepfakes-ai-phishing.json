@@ -1,0 +1,188 @@
+{
+  "id": "ai4-l1-deepfakes-ai-phishing",
+  "title": "Deepfakes & AI-Powered Social Engineering",
+  "level": "ai-security",
+  "minutes": 11,
+  "objectives": [
+    "Describe how attackers use generative AI (phishing, voice cloning, deepfake video)",
+    "Recognize detection signals and their limits",
+    "Implement process controls that defeat deepfake fraud",
+    "Understand content provenance (C2PA)"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Generative AI makes social engineering cheaper, faster and more convincing: fluent phishing in any language, cloned voices from a few seconds of audio, and real-time deepfake video calls. Several companies have lost large sums after employees joined video calls with deepfaked \"executives.\""
+    },
+    {
+      "type": "animation",
+      "id": "deepfake-detection",
+      "caption": "Compare signals of real versus synthetic media — and why process verification matters more than spotting artifacts."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "AI-enabled threat",
+        "Example",
+        "Primary defense"
+      ],
+      "rows": [
+        [
+          "AI-written phishing",
+          "Perfect grammar, personalized lures at scale",
+          "Phishing-resistant MFA, link isolation, reporting culture"
+        ],
+        [
+          "Voice cloning (vishing)",
+          "Call from \"CEO\" asking for urgent transfer",
+          "Call-back verification, code words"
+        ],
+        [
+          "Deepfake video",
+          "Fake executives in a video meeting",
+          "Out-of-band approval, multi-person sign-off"
+        ],
+        [
+          "Fake identities",
+          "Deepfaked job applicants / remote workers",
+          "Strong identity proofing, in-person or verified checks"
+        ],
+        [
+          "Automated OSINT",
+          "AI compiles targets’ details quickly",
+          "Reduce public footprint, awareness"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Detection signals (helpful but unreliable)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Unnatural blinking, lip-sync drift, odd lighting or edges around hair and glasses",
+        "Audio with flat emotion, odd breathing, or latency",
+        "Refusal to do simple live actions (turn head, wave hand in front of face)",
+        "Metadata or missing provenance information"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Do not rely on spotting fakes",
+      "text": "Deepfakes keep improving and detectors produce errors. Build processes that are safe even when a fake is perfect."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Verify out of band",
+          "text": "Call back on a known number or use an internal directory."
+        },
+        {
+          "title": "Dual control",
+          "text": "Two people approve payments and banking changes."
+        },
+        {
+          "title": "Shared secrets",
+          "text": "Pre-agreed code words for urgent requests (families too)."
+        },
+        {
+          "title": "Slow down urgency",
+          "text": "Policy: no exceptions to verification, even for executives."
+        },
+        {
+          "title": "Train with examples",
+          "text": "Show staff real deepfake demos so they understand the threat."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Content provenance",
+      "text": "Standards like **C2PA Content Credentials** attach signed metadata describing how media was created or edited, helping platforms and users verify authenticity."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Deepfake",
+      "definition": "Synthetic media convincingly imitating a real person."
+    },
+    {
+      "term": "Voice cloning",
+      "definition": "AI reproducing a person’s voice from samples."
+    },
+    {
+      "term": "C2PA",
+      "definition": "Coalition for Content Provenance and Authenticity standard for media credentials."
+    },
+    {
+      "term": "Dual control",
+      "definition": "Requiring two people to authorize sensitive actions."
+    },
+    {
+      "term": "Call-back verification",
+      "definition": "Confirming a request by calling a known number."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Best defense against a deepfake CFO requesting an urgent transfer?",
+      "options": [
+        "Out-of-band verification and dual approval",
+        "Look for blinking",
+        "Trust video calls",
+        "Reply by email"
+      ],
+      "answer": 0,
+      "explain": "Process beats detection."
+    },
+    {
+      "q": "Why are typos a weak phishing signal now?",
+      "options": [
+        "Spellcheck is illegal",
+        "AI writes fluent messages",
+        "Emails are encrypted",
+        "Phishing ended"
+      ],
+      "answer": 1,
+      "explain": "Generative AI produces polished text."
+    },
+    {
+      "q": "A family code word helps against…",
+      "options": [
+        "Malware",
+        "SQL injection",
+        "DDoS",
+        "Voice-cloning scam calls"
+      ],
+      "answer": 3,
+      "explain": "Verifies identity in urgent calls."
+    },
+    {
+      "q": "C2PA Content Credentials provide…",
+      "options": [
+        "Signed provenance metadata about media",
+        "Encryption of videos",
+        "Deepfake creation",
+        "Virus scanning"
+      ],
+      "answer": 0,
+      "explain": "Provenance helps verify authenticity."
+    },
+    {
+      "q": "Deepfake detection tools are…",
+      "options": [
+        "Perfect",
+        "Helpful but error-prone, so processes are essential",
+        "Illegal",
+        "Unnecessary"
+      ],
+      "answer": 1,
+      "explain": "Use as one signal."
+    }
+  ]
+}

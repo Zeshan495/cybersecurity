@@ -1,0 +1,173 @@
+{
+  "id": "i3-l3-vpns",
+  "title": "VPNs & Secure Remote Access",
+  "level": "intermediate",
+  "minutes": 9,
+  "objectives": [
+    "Explain how VPN tunnels work",
+    "Compare site-to-site and remote-access VPNs",
+    "Know IPsec, WireGuard and SSL VPNs",
+    "Understand VPN limitations and modern alternatives (ZTNA)"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **VPN** creates an encrypted tunnel across an untrusted network (like the internet) so traffic between two points is private and tamper-proof."
+    },
+    {
+      "type": "animation",
+      "id": "vpn-tunnel",
+      "caption": "Packets are encapsulated and encrypted inside the tunnel; outsiders only see encrypted traffic between the endpoints."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Type",
+        "Use"
+      ],
+      "rows": [
+        [
+          "Site-to-site",
+          "Connects two offices or an office to the cloud permanently"
+        ],
+        [
+          "Remote access",
+          "Individual employees connect to the company network"
+        ],
+        [
+          "Consumer VPN",
+          "Privacy on public Wi-Fi; hides traffic from the local network/ISP"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Protocol",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "IPsec (IKEv2)",
+          "Standard for site-to-site, works at layer 3"
+        ],
+        [
+          "WireGuard",
+          "Modern, simple, fast, small codebase"
+        ],
+        [
+          "OpenVPN / SSL-VPN",
+          "TLS-based, works through most firewalls"
+        ],
+        [
+          "PPTP",
+          "Broken — never use"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What a VPN does not do"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "It does not make you anonymous — the VPN provider sees your traffic metadata",
+        "It does not stop phishing or malware",
+        "Full-tunnel corporate VPNs give a connected device broad network access"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "VPN appliances are prime targets",
+      "text": "Internet-facing VPN gateways from many vendors have had critical vulnerabilities exploited by ransomware and state actors. Patch them urgently and require MFA."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Toward zero trust",
+      "text": "**ZTNA** (Zero Trust Network Access) grants access to specific applications after checking identity and device health, instead of putting users on the whole network. You will study it in the Expert level."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "VPN",
+      "definition": "Encrypted tunnel over an untrusted network."
+    },
+    {
+      "term": "IPsec",
+      "definition": "Suite of protocols securing IP traffic."
+    },
+    {
+      "term": "WireGuard",
+      "definition": "Modern lightweight VPN protocol."
+    },
+    {
+      "term": "Split tunneling",
+      "definition": "Only some traffic goes through the VPN."
+    },
+    {
+      "term": "ZTNA",
+      "definition": "Zero Trust Network Access to individual applications."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Main purpose of a VPN?",
+      "options": [
+        "Speed up internet",
+        "Block all malware",
+        "Encrypted tunnel over an untrusted network",
+        "Replace antivirus"
+      ],
+      "answer": 2,
+      "explain": "VPNs protect traffic in transit."
+    },
+    {
+      "q": "Which VPN protocol is broken and should not be used?",
+      "options": [
+        "PPTP",
+        "IPsec IKEv2",
+        "WireGuard",
+        "OpenVPN"
+      ],
+      "answer": 0,
+      "explain": "PPTP has known cryptographic weaknesses."
+    },
+    {
+      "q": "Does a VPN protect you from phishing?",
+      "options": [
+        "Yes, fully",
+        "No",
+        "Only on Fridays",
+        "Only on mobile"
+      ],
+      "answer": 1,
+      "explain": "A VPN encrypts traffic; it does not judge what you click."
+    },
+    {
+      "q": "Why are VPN gateways high-value targets?",
+      "options": [
+        "They are cheap",
+        "They store photos",
+        "They are internet-facing and grant network access",
+        "They run games"
+      ],
+      "answer": 2,
+      "explain": "Exploit the gateway and you are inside."
+    },
+    {
+      "q": "ZTNA differs from traditional VPN by…",
+      "options": [
+        "Giving full network access",
+        "Not using encryption",
+        "Granting per-application access after identity and device checks",
+        "Being slower"
+      ],
+      "answer": 2,
+      "explain": "Least-privilege access per app."
+    }
+  ]
+}

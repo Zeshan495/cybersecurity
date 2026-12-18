@@ -1,0 +1,213 @@
+{
+  "id": "a1-l1-owasp-top10",
+  "title": "Web Security Fundamentals & the OWASP Top 10",
+  "level": "advanced",
+  "minutes": 11,
+  "objectives": [
+    "Explain the web security model (same-origin policy, trust boundaries)",
+    "List the OWASP Top 10:2025 categories",
+    "Describe what changed from the 2021 list",
+    "Adopt a \"never trust input\" mindset"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Web applications are the front door of most organizations. **OWASP** (Open Worldwide Application Security Project) publishes the **Top 10**, a consensus list of the most critical web application risks, based on data from hundreds of thousands of applications."
+    },
+    {
+      "type": "animation",
+      "id": "http-request",
+      "caption": "Every part of an HTTP request — path, headers, cookies and body — can be controlled by an attacker."
+    },
+    {
+      "type": "heading",
+      "text": "OWASP Top 10:2025"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "#",
+        "Category",
+        "In short"
+      ],
+      "rows": [
+        [
+          "A01",
+          "Broken Access Control",
+          "Users can act outside their permissions (now includes SSRF)"
+        ],
+        [
+          "A02",
+          "Security Misconfiguration",
+          "Defaults, verbose errors, open storage, missing hardening"
+        ],
+        [
+          "A03",
+          "Software Supply Chain Failures",
+          "Vulnerable or malicious dependencies, build and distribution compromise"
+        ],
+        [
+          "A04",
+          "Cryptographic Failures",
+          "Weak or missing encryption, bad key handling"
+        ],
+        [
+          "A05",
+          "Injection",
+          "SQL, OS command, XSS and other interpreter injection"
+        ],
+        [
+          "A06",
+          "Insecure Design",
+          "Missing security thinking at design time"
+        ],
+        [
+          "A07",
+          "Authentication Failures",
+          "Weak login, session and credential handling"
+        ],
+        [
+          "A08",
+          "Software or Data Integrity Failures",
+          "Untrusted updates, insecure deserialization"
+        ],
+        [
+          "A09",
+          "Security Logging & Alerting Failures",
+          "Attacks not recorded or not acted on"
+        ],
+        [
+          "A10",
+          "Mishandling of Exceptional Conditions",
+          "Errors that fail open, leak data or crash unsafely"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "What changed since 2021",
+      "text": "Supply chain risk grew into its own category at #3, SSRF was folded into Broken Access Control, and a new category for mishandling exceptional conditions was added. Broken Access Control remains #1."
+    },
+    {
+      "type": "heading",
+      "text": "Core web security ideas"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Trust boundary**: anything from the browser (forms, headers, cookies, JSON) is attacker-controlled",
+        "**Same-origin policy**: scripts from one origin cannot read another origin’s data",
+        "**Server-side enforcement**: client-side checks are for usability only",
+        "**Defense in depth**: validation + encoding + least privilege + monitoring"
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Insecure mindset",
+        "items": [
+          "\"Nobody will change that hidden field\"",
+          "Validation only in JavaScript",
+          "Detailed stack traces in production",
+          "Admin panel hidden by obscure URL"
+        ]
+      },
+      "right": {
+        "title": "Secure mindset",
+        "items": [
+          "All input is untrusted",
+          "Server validates and authorizes every request",
+          "Generic errors to users, detailed logs internally",
+          "Admin protected by authentication + authorization"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "OWASP",
+      "definition": "Open Worldwide Application Security Project, a nonprofit for software security."
+    },
+    {
+      "term": "OWASP Top 10",
+      "definition": "Awareness list of the most critical web app risks."
+    },
+    {
+      "term": "Trust boundary",
+      "definition": "Point where data passes between different trust levels."
+    },
+    {
+      "term": "Same-origin policy",
+      "definition": "Browser rule isolating content from different origins."
+    },
+    {
+      "term": "Insecure design",
+      "definition": "Flaws from missing security requirements or threat modeling."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which category is #1 in the OWASP Top 10:2025?",
+      "options": [
+        "Injection",
+        "SSRF",
+        "Cryptographic Failures",
+        "Broken Access Control"
+      ],
+      "answer": 3,
+      "explain": "Broken Access Control stays at A01."
+    },
+    {
+      "q": "Which new category appears at A03 in 2025?",
+      "options": [
+        "SSRF",
+        "XSS",
+        "Insecure Design",
+        "Software Supply Chain Failures"
+      ],
+      "answer": 3,
+      "explain": "Supply chain risk was expanded and elevated."
+    },
+    {
+      "q": "Where must security checks be enforced?",
+      "options": [
+        "Only in the browser",
+        "In the URL",
+        "In CSS",
+        "On the server"
+      ],
+      "answer": 3,
+      "explain": "Clients can be fully controlled by attackers."
+    },
+    {
+      "q": "In the 2025 list, SSRF is part of…",
+      "options": [
+        "Injection",
+        "It was removed entirely",
+        "Logging Failures",
+        "Broken Access Control"
+      ],
+      "answer": 3,
+      "explain": "SSRF merged into A01."
+    },
+    {
+      "q": "Hidden form fields can be…",
+      "options": [
+        "Trusted",
+        "Encrypted automatically",
+        "Modified by any user",
+        "Only read by servers"
+      ],
+      "answer": 2,
+      "explain": "Everything sent from the client is attacker-controlled."
+    }
+  ]
+}

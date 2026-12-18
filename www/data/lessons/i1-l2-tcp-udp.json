@@ -1,0 +1,201 @@
+{
+  "id": "i1-l2-tcp-udp",
+  "title": "TCP Handshake, UDP & Connection States",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Explain the TCP three-way handshake",
+    "Compare TCP and UDP",
+    "Understand TCP flags and connection teardown",
+    "Describe SYN floods and how SYN cookies help"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**TCP** is reliable: it sets up a connection, numbers every byte, re-sends lost data and keeps order. Before any data moves, the two sides perform a **three-way handshake**."
+    },
+    {
+      "type": "animation",
+      "id": "tcp-handshake",
+      "caption": "Client sends SYN, server answers SYN-ACK, client confirms with ACK — then data flows."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "SYN",
+          "text": "Client: \"I want to talk; my starting sequence number is X.\""
+        },
+        {
+          "title": "SYN-ACK",
+          "text": "Server: \"OK; my sequence number is Y, and I acknowledge X+1.\""
+        },
+        {
+          "title": "ACK",
+          "text": "Client: \"Acknowledged Y+1.\" Connection ESTABLISHED."
+        },
+        {
+          "title": "FIN / ACK",
+          "text": "Either side closes gracefully; RST aborts immediately."
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "TCP",
+        "items": [
+          "Connection-oriented",
+          "Reliable, ordered delivery",
+          "Slower, more overhead",
+          "Web (HTTP/1.1, HTTP/2), SSH, email"
+        ]
+      },
+      "right": {
+        "title": "UDP",
+        "items": [
+          "Connectionless",
+          "No delivery guarantee",
+          "Fast, low overhead",
+          "DNS, VoIP, gaming, streaming, QUIC/HTTP3"
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Flag",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "SYN",
+          "Start connection"
+        ],
+        [
+          "ACK",
+          "Acknowledge"
+        ],
+        [
+          "FIN",
+          "Finish gracefully"
+        ],
+        [
+          "RST",
+          "Reset / abort"
+        ],
+        [
+          "PSH",
+          "Push data now"
+        ],
+        [
+          "URG",
+          "Urgent data"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "SYN flood"
+    },
+    {
+      "type": "text",
+      "md": "An attacker sends huge numbers of SYNs (often with spoofed IPs) and never completes the handshake. The server keeps half-open connections in memory until it runs out — an **availability** attack."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Mitigations",
+      "text": "**SYN cookies** let the server avoid storing state until the final ACK arrives; plus rate limiting, upstream DDoS scrubbing and load balancers."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Connection states in logs",
+      "text": "Firewall and `ss` output show states like SYN_SENT, ESTABLISHED, TIME_WAIT. Many half-open (SYN_RECV) connections can signal a SYN flood or scanning."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Three-way handshake",
+      "definition": "SYN, SYN-ACK, ACK exchange that opens a TCP connection."
+    },
+    {
+      "term": "Sequence number",
+      "definition": "Counter TCP uses to order and acknowledge bytes."
+    },
+    {
+      "term": "UDP",
+      "definition": "Connectionless transport protocol without delivery guarantees."
+    },
+    {
+      "term": "SYN flood",
+      "definition": "DoS attack exhausting server resources with half-open connections."
+    },
+    {
+      "term": "SYN cookies",
+      "definition": "Technique to handle SYNs without storing state."
+    },
+    {
+      "term": "QUIC",
+      "definition": "Modern UDP-based transport used by HTTP/3."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Correct order of the TCP handshake?",
+      "options": [
+        "ACK, SYN, SYN-ACK",
+        "FIN, ACK, SYN",
+        "SYN, ACK, FIN",
+        "SYN, SYN-ACK, ACK"
+      ],
+      "answer": 3,
+      "explain": "SYN → SYN-ACK → ACK."
+    },
+    {
+      "q": "Which protocol is connectionless?",
+      "options": [
+        "TCP",
+        "HTTPS over TCP",
+        "SSH",
+        "UDP"
+      ],
+      "answer": 3,
+      "explain": "UDP sends datagrams without a handshake."
+    },
+    {
+      "q": "A SYN flood attacks which CIA property?",
+      "options": [
+        "Availability",
+        "Integrity",
+        "Confidentiality",
+        "Authenticity"
+      ],
+      "answer": 0,
+      "explain": "It exhausts resources to deny service."
+    },
+    {
+      "q": "Which TCP flag aborts a connection immediately?",
+      "options": [
+        "FIN",
+        "RST",
+        "ACK",
+        "PSH"
+      ],
+      "answer": 1,
+      "explain": "RST resets the connection."
+    },
+    {
+      "q": "HTTP/3 runs over…",
+      "options": [
+        "TCP",
+        "ICMP",
+        "QUIC over UDP",
+        "ARP"
+      ],
+      "answer": 2,
+      "explain": "HTTP/3 uses QUIC, built on UDP."
+    }
+  ]
+}

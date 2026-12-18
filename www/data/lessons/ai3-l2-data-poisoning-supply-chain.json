@@ -1,0 +1,186 @@
+{
+  "id": "ai3-l2-data-poisoning-supply-chain",
+  "title": "Data Poisoning & the AI Supply Chain",
+  "level": "ai-security",
+  "minutes": 11,
+  "objectives": [
+    "Explain availability and backdoor poisoning attacks",
+    "Understand RAG/knowledge-base poisoning",
+    "Recognize risks in model files, datasets and AI dependencies",
+    "Apply provenance, scanning and AI-BOM practices"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Models learn whatever their data teaches them. If attackers can influence training, fine-tuning or retrieval data, they can corrupt the model’s behavior — sometimes in ways that only trigger on a secret pattern."
+    },
+    {
+      "type": "animation",
+      "id": "data-poisoning",
+      "caption": "A few poisoned samples slip into the training set and teach the model a hidden backdoor."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Poisoning type",
+        "Effect"
+      ],
+      "rows": [
+        [
+          "Availability poisoning",
+          "Degrade overall accuracy"
+        ],
+        [
+          "Targeted poisoning",
+          "Misclassify specific inputs"
+        ],
+        [
+          "Backdoor / trojan",
+          "Normal behavior until a trigger pattern appears"
+        ],
+        [
+          "RAG / knowledge poisoning",
+          "Planted documents steer answers of retrieval-based assistants"
+        ],
+        [
+          "Feedback poisoning",
+          "Abusing user feedback loops to shift behavior"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "AI supply chain risks"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Model files that execute code when loaded (unsafe pickle-based formats)",
+        "Unverified models and datasets from public hubs, including typosquatted names",
+        "Compromised fine-tuning adapters (LoRA) and plugins",
+        "Vulnerable ML libraries and inference servers",
+        "Web-scale datasets referencing expired domains that attackers can buy and refill with poisoned content"
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: loading untrusted pickle-based model files can execute code\nmodel = torch.load(\"downloaded_model.bin\")\n\n# SAFER: prefer safetensors (weights only) from verified sources\nfrom safetensors.torch import load_file\nweights = load_file(\"model.safetensors\")\n# and recent PyTorch: torch.load(path, weights_only=True)"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Provenance",
+          "text": "Track where data and models come from; prefer signed artifacts."
+        },
+        {
+          "title": "Validate data",
+          "text": "Deduplicate, detect outliers and label anomalies; review high-influence samples."
+        },
+        {
+          "title": "Scan models",
+          "text": "Use model scanners for unsafe serialization and known issues."
+        },
+        {
+          "title": "AI-BOM",
+          "text": "Record models, datasets, versions and licenses like an SBOM."
+        },
+        {
+          "title": "Isolate",
+          "text": "Load and evaluate third-party models in sandboxes."
+        },
+        {
+          "title": "Monitor",
+          "text": "Watch for behavior changes and backdoor triggers with evaluation suites."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Protect RAG sources",
+      "text": "Control who can write to knowledge bases, label document sources, and have the assistant cite sources so users can verify."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Data poisoning",
+      "definition": "Manipulating training or retrieval data to corrupt model behavior."
+    },
+    {
+      "term": "Backdoor (trojan) model",
+      "definition": "Model that misbehaves only when a trigger is present."
+    },
+    {
+      "term": "safetensors",
+      "definition": "Safe format for storing model weights without code execution."
+    },
+    {
+      "term": "AI-BOM",
+      "definition": "AI Bill of Materials listing models, data and dependencies."
+    },
+    {
+      "term": "Provenance",
+      "definition": "Verified origin and history of an artifact."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A backdoored model…",
+      "options": [
+        "Always fails",
+        "Cannot be trained",
+        "Behaves normally until a trigger appears",
+        "Is encrypted"
+      ],
+      "answer": 2,
+      "explain": "Hidden trigger behavior."
+    },
+    {
+      "q": "Why is loading untrusted pickle model files risky?",
+      "options": [
+        "They are large",
+        "They lack weights",
+        "They are slow",
+        "Deserialization can execute arbitrary code"
+      ],
+      "answer": 3,
+      "explain": "Use safetensors or weights_only loading."
+    },
+    {
+      "q": "RAG poisoning means…",
+      "options": [
+        "Overheating GPUs",
+        "Deleting embeddings",
+        "Planting malicious documents that steer retrieval-based answers",
+        "DDoS on the model"
+      ],
+      "answer": 2,
+      "explain": "Control knowledge-base write access."
+    },
+    {
+      "q": "An AI-BOM helps by…",
+      "options": [
+        "Training faster",
+        "Replacing firewalls",
+        "Encrypting prompts",
+        "Inventorying models, data and dependencies"
+      ],
+      "answer": 3,
+      "explain": "Know what you run."
+    },
+    {
+      "q": "Best source for models?",
+      "options": [
+        "Any random upload",
+        "Verified publishers with signatures and scanning",
+        "Email attachments",
+        "Unknown torrents"
+      ],
+      "answer": 1,
+      "explain": "Provenance first."
+    }
+  ]
+}

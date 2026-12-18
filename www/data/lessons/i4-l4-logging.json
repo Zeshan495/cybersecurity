@@ -1,0 +1,170 @@
+{
+  "id": "i4-l4-logging",
+  "title": "Logging & Monitoring Basics",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Know which logs matter for security",
+    "Understand log formats, time sync and retention",
+    "Recognize suspicious patterns in logs",
+    "Explain centralized logging"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "You cannot detect or investigate what you did not log. Logs are the CCTV footage of your systems."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Source",
+        "Useful events"
+      ],
+      "rows": [
+        [
+          "Identity provider",
+          "Logins, MFA failures, impossible travel, new devices"
+        ],
+        [
+          "Endpoints/EDR",
+          "Process creation, script execution, persistence"
+        ],
+        [
+          "Windows Security log",
+          "4624 logon, 4625 failed logon, 4688 process creation, 4720 user created"
+        ],
+        [
+          "Linux",
+          "auth.log / journal: sudo, SSH, cron"
+        ],
+        [
+          "Firewall / proxy / DNS",
+          "Connections, blocked traffic, domains contacted"
+        ],
+        [
+          "Cloud audit (CloudTrail, Azure Activity)",
+          "API calls, policy changes"
+        ],
+        [
+          "Web servers / WAF",
+          "Requests, errors, blocked attacks"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "Dec 18 09:14:02 web01 sshd[2211]: Failed password for invalid user admin from 203.0.113.50 port 51234 ssh2\nDec 18 09:14:03 web01 sshd[2213]: Failed password for invalid user test from 203.0.113.50 port 51240 ssh2\nDec 18 09:14:09 web01 sshd[2230]: Accepted publickey for alice from 10.0.5.12 port 50022 ssh2"
+    },
+    {
+      "type": "text",
+      "md": "The first two lines show automated guessing of non-existent users from an external IP; the third is a normal key-based login from the admin subnet."
+    },
+    {
+      "type": "heading",
+      "text": "Good logging practice"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Centralize** logs off the host so attackers cannot erase them",
+        "**Synchronize time** (NTP) so events line up across systems",
+        "Use structured formats (JSON) and consistent fields",
+        "Set **retention** to meet investigation and legal needs",
+        "Protect integrity: write-once storage, restricted access",
+        "Never log secrets, full card numbers or passwords"
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "siem-pipeline",
+      "caption": "Logs flow from sources to a collector, are normalized and correlated in the SIEM, and become alerts for analysts."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Logging failures are an OWASP Top 10 category",
+      "text": "Many breaches go unnoticed for months because nothing was logged or nobody looked. Logging must be paired with alerting."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Log",
+      "definition": "Timestamped record of an event."
+    },
+    {
+      "term": "SIEM",
+      "definition": "Security Information and Event Management: central log analysis and alerting."
+    },
+    {
+      "term": "NTP",
+      "definition": "Network Time Protocol for clock synchronization."
+    },
+    {
+      "term": "Retention",
+      "definition": "How long logs are kept."
+    },
+    {
+      "term": "Event ID 4625",
+      "definition": "Windows event for a failed logon."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why send logs to a central server?",
+      "options": [
+        "To save disk",
+        "To make them public",
+        "So attackers cannot easily delete them and analysts can correlate",
+        "It is faster"
+      ],
+      "answer": 2,
+      "explain": "Centralization protects and connects evidence."
+    },
+    {
+      "q": "Why is time synchronization important?",
+      "options": [
+        "Laptops need it to boot",
+        "For Wi-Fi speed",
+        "To correlate events across systems accurately",
+        "It is not"
+      ],
+      "answer": 2,
+      "explain": "Timelines depend on consistent clocks."
+    },
+    {
+      "q": "Many \"Failed password for invalid user\" lines from one IP suggest…",
+      "options": [
+        "Automated brute-force or spraying",
+        "Normal logins",
+        "A backup job",
+        "DNS issues"
+      ],
+      "answer": 0,
+      "explain": "Classic guessing pattern."
+    },
+    {
+      "q": "What should never be written to logs?",
+      "options": [
+        "Plaintext passwords and secrets",
+        "Usernames",
+        "Timestamps",
+        "Event IDs"
+      ],
+      "answer": 0,
+      "explain": "Logs are widely accessible; secrets must not appear."
+    },
+    {
+      "q": "Windows event 4625 means…",
+      "options": [
+        "Failed logon",
+        "Successful logon",
+        "New process",
+        "User deleted"
+      ],
+      "answer": 0,
+      "explain": "4625 = an account failed to log on."
+    }
+  ]
+}

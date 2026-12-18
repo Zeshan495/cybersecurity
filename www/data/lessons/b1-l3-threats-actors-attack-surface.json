@@ -1,0 +1,208 @@
+{
+  "id": "b1-l3-threats-actors-attack-surface",
+  "title": "Threats, Threat Actors & Attack Surface",
+  "level": "beginner",
+  "minutes": 10,
+  "objectives": [
+    "Distinguish threats, vulnerabilities and risks",
+    "Describe the main types of threat actors and their motives",
+    "Explain what an attack surface is and how to reduce it",
+    "Name common attack vectors"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "To defend well you must think about **who** might attack, **why**, and **how** they could get in."
+    },
+    {
+      "type": "heading",
+      "text": "Threat actors"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Actor",
+        "Motivation",
+        "Typical skill / resources"
+      ],
+      "rows": [
+        [
+          "Cybercriminals",
+          "Money (ransomware, fraud, data sales)",
+          "Low to very high; often organized like businesses"
+        ],
+        [
+          "Nation-state groups (APTs)",
+          "Espionage, sabotage, geopolitics",
+          "Very high, patient, well funded"
+        ],
+        [
+          "Hacktivists",
+          "Ideology, protest, publicity",
+          "Varies; often DDoS and defacement"
+        ],
+        [
+          "Insiders",
+          "Revenge, money, or simple mistakes",
+          "Already have legitimate access"
+        ],
+        [
+          "Script kiddies",
+          "Curiosity, bragging",
+          "Low; use ready-made tools"
+        ],
+        [
+          "Competitors / spies",
+          "Trade secrets",
+          "Medium to high"
+        ]
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "threat-landscape",
+      "caption": "Threat actors use vectors such as email, web apps, stolen credentials and supply chains to reach assets."
+    },
+    {
+      "type": "heading",
+      "text": "Attack vectors"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Phishing and social engineering",
+        "Stolen or weak credentials",
+        "Unpatched software vulnerabilities",
+        "Misconfigured cloud services",
+        "Malicious or compromised third-party software (supply chain)",
+        "Removable media and physical access",
+        "Exposed remote access (RDP, VPN) without MFA"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Attack surface"
+    },
+    {
+      "type": "text",
+      "md": "Your **attack surface** is the sum of all the places an attacker could try to get in: every internet-facing server, open port, user account, app, API, employee inbox and vendor connection. The bigger it is, the harder it is to defend."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Inventory",
+          "text": "You cannot protect what you do not know exists. List devices, software, accounts and cloud services."
+        },
+        {
+          "title": "Remove",
+          "text": "Uninstall unused apps, close unused ports, delete stale accounts."
+        },
+        {
+          "title": "Restrict",
+          "text": "Put admin interfaces behind VPN/MFA; apply least privilege."
+        },
+        {
+          "title": "Monitor",
+          "text": "Watch what remains for changes and suspicious activity."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Rule of thumb",
+      "text": "Every feature, account or open port is something to defend. If you do not need it, turn it off."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Risk formula",
+      "text": "A simple way to think: **Risk = Likelihood x Impact**. A severe vulnerability on an isolated test machine may be lower risk than a medium one on your public login page."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Threat actor",
+      "definition": "A person or group that carries out an attack."
+    },
+    {
+      "term": "APT",
+      "definition": "Advanced Persistent Threat: a skilled, well-resourced group (often state-backed) that stays hidden for long periods."
+    },
+    {
+      "term": "Attack vector",
+      "definition": "The path or method used to gain access, e.g. phishing email."
+    },
+    {
+      "term": "Attack surface",
+      "definition": "All points where an attacker could try to enter or extract data."
+    },
+    {
+      "term": "Insider threat",
+      "definition": "Risk from people inside the organization, malicious or accidental."
+    },
+    {
+      "term": "Exploit",
+      "definition": "A technique or code that takes advantage of a vulnerability."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which actor is primarily motivated by money?",
+      "options": [
+        "Cybercriminal",
+        "Hacktivist",
+        "Nation-state",
+        "Researcher"
+      ],
+      "answer": 0,
+      "explain": "Cybercriminals are financially motivated: ransomware, fraud and data theft."
+    },
+    {
+      "q": "What is an attack surface?",
+      "options": [
+        "The screen of a hacked device",
+        "All points where an attacker could try to get in",
+        "The firewall",
+        "A type of malware"
+      ],
+      "answer": 1,
+      "explain": "Attack surface = every exposed entry point."
+    },
+    {
+      "q": "Which action REDUCES attack surface?",
+      "options": [
+        "Disabling unused services and accounts",
+        "Opening more ports",
+        "Installing more plugins",
+        "Sharing admin passwords"
+      ],
+      "answer": 0,
+      "explain": "Removing what you do not need reduces what must be defended."
+    },
+    {
+      "q": "An employee accidentally emails a customer list to the wrong person. This is…",
+      "options": [
+        "An APT",
+        "A DDoS",
+        "An insider threat (accidental)",
+        "Hacktivism"
+      ],
+      "answer": 2,
+      "explain": "Insider threats include honest mistakes, not only malicious insiders."
+    },
+    {
+      "q": "APT groups are best known for being…",
+      "options": [
+        "Noisy and quick",
+        "Unskilled",
+        "Patient, skilled and stealthy",
+        "Only interested in defacement"
+      ],
+      "answer": 2,
+      "explain": "APTs persist quietly in networks for long periods, often for espionage."
+    }
+  ]
+}

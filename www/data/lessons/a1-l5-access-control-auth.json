@@ -1,0 +1,179 @@
+{
+  "id": "a1-l5-access-control-auth",
+  "title": "Broken Access Control & Authentication Failures",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Recognize IDOR, privilege escalation and missing function-level checks",
+    "Implement server-side authorization correctly",
+    "Identify authentication and session weaknesses",
+    "Design secure login, reset and session flows"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Broken access control** is the #1 web risk: the app checks that you are logged in but not whether *you* are allowed to see or change *that* specific thing."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Flaw",
+        "Example"
+      ],
+      "rows": [
+        [
+          "IDOR",
+          "Changing /invoice/1001 to /invoice/1002 shows someone else’s invoice"
+        ],
+        [
+          "Vertical escalation",
+          "A normal user reaches /admin functions"
+        ],
+        [
+          "Horizontal escalation",
+          "User A edits User B’s profile"
+        ],
+        [
+          "Missing function-level check",
+          "API endpoint hidden in UI but callable directly"
+        ],
+        [
+          "Mass assignment",
+          "Sending \"role\":\"admin\" in a profile update JSON"
+        ],
+        [
+          "CORS misconfiguration",
+          "Allowing any origin with credentials"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: trusts the ID from the URL\n@app.get(\"/invoices/<int:inv_id>\")\ndef get_invoice(inv_id):\n    return Invoice.query.get(inv_id)\n\n# SECURE: enforce ownership on the server\n@app.get(\"/invoices/<int:inv_id>\")\n@login_required\ndef get_invoice(inv_id):\n    inv = Invoice.query.filter_by(id=inv_id, owner_id=current_user.id).first_or_404()\n    return inv"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Access control principles",
+      "text": "Deny by default; check authorization on every request on the server; centralize the logic; use allow-lists for writable fields; log access-control failures and alert on spikes."
+    },
+    {
+      "type": "heading",
+      "text": "Authentication failures"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Weak",
+        "items": [
+          "No rate limiting → credential stuffing",
+          "Different errors for \"bad user\" vs \"bad password\"",
+          "Predictable reset tokens",
+          "Session ID not rotated after login",
+          "Long-lived sessions with no logout"
+        ]
+      },
+      "right": {
+        "title": "Strong",
+        "items": [
+          "MFA / passkeys; breached-password checks",
+          "Generic error messages",
+          "Random, single-use, short-lived reset tokens",
+          "New session ID after login and privilege change",
+          "Idle and absolute timeouts; server-side invalidation"
+        ]
+      }
+    },
+    {
+      "type": "animation",
+      "id": "password-attack",
+      "caption": "Rate limiting, breached-password checks and MFA stop automated credential attacks."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "JWT pitfalls",
+      "text": "Always verify JWT signatures with a fixed expected algorithm, check expiry/audience/issuer, never accept \"alg: none\", and keep tokens short-lived."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "IDOR",
+      "definition": "Insecure Direct Object Reference: accessing objects by changing identifiers without authorization checks."
+    },
+    {
+      "term": "Privilege escalation",
+      "definition": "Gaining rights beyond what was granted."
+    },
+    {
+      "term": "Mass assignment",
+      "definition": "Binding request fields directly to objects, letting users set protected attributes."
+    },
+    {
+      "term": "Session fixation",
+      "definition": "Forcing a known session ID on a victim before login."
+    },
+    {
+      "term": "JWT",
+      "definition": "JSON Web Token, a signed token format for claims."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Changing an ID in the URL reveals another user’s data. This is…",
+      "options": [
+        "IDOR",
+        "XSS",
+        "CSRF",
+        "DDoS"
+      ],
+      "answer": 0,
+      "explain": "Missing object-level authorization."
+    },
+    {
+      "q": "Where must authorization be enforced?",
+      "options": [
+        "Hidden buttons in the UI",
+        "Server-side on every request",
+        "In the URL",
+        "In CSS"
+      ],
+      "answer": 1,
+      "explain": "Hiding UI elements is not security."
+    },
+    {
+      "q": "Why rotate the session ID after login?",
+      "options": [
+        "Speed",
+        "Prevent session fixation",
+        "Required by DNS",
+        "To log out users"
+      ],
+      "answer": 1,
+      "explain": "Old pre-login IDs could be known to attackers."
+    },
+    {
+      "q": "Which JWT setting is dangerous?",
+      "options": [
+        "Short expiry",
+        "Using strong keys",
+        "Verifying audience",
+        "Accepting alg: none"
+      ],
+      "answer": 3,
+      "explain": "Unsigned tokens could be forged."
+    },
+    {
+      "q": "Login says \"user does not exist\" vs \"wrong password\". The risk?",
+      "options": [
+        "None",
+        "Clickjacking",
+        "SQL injection",
+        "Username enumeration"
+      ],
+      "answer": 3,
+      "explain": "Attackers learn valid usernames."
+    }
+  ]
+}

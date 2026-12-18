@@ -1,0 +1,173 @@
+{
+  "id": "b4-l1-linux-command-line",
+  "title": "Linux & the Command Line for Security",
+  "level": "beginner",
+  "minutes": 12,
+  "objectives": [
+    "Navigate the Linux filesystem",
+    "Read and understand file permissions",
+    "Use core commands to inspect files, processes and network",
+    "Understand why security tools run on Linux"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Most servers, cloud workloads and security tools run on **Linux**. Being comfortable in the terminal is a core skill. macOS has a similar Unix terminal, so most commands work there too."
+    },
+    {
+      "type": "heading",
+      "text": "Navigation & files"
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "pwd                 # where am I?\nls -la              # list files including hidden ones, with permissions\ncd /var/log         # change directory\ncat file.txt        # print a file\nless /var/log/syslog # page through a large file\ngrep \"Failed\" auth.log   # search for text\nfind / -name \"*.conf\" 2>/dev/null  # find files"
+    },
+    {
+      "type": "heading",
+      "text": "Permissions"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "-rwxr-x---  1 alice devs  4096  app.sh\n │└┬┘└┬┘└┬┘\n │ │  │  └── others: no access\n │ │  └───── group (devs): read + execute\n │ └──────── owner (alice): read, write, execute\n └────────── file type (- file, d directory)"
+    },
+    {
+      "type": "text",
+      "md": "`r`=read (4), `w`=write (2), `x`=execute (1). So `chmod 750 app.sh` gives owner 7 (rwx), group 5 (r-x), others 0. `sudo` runs a command as root — use it carefully."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "chmod 600 ~/.ssh/id_ed25519   # private key: owner read/write only\nchown alice:devs report.txt  # change owner and group\nsudo apt update && sudo apt upgrade   # patch Debian/Ubuntu"
+    },
+    {
+      "type": "heading",
+      "text": "Inspecting the system"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Command",
+        "What it shows"
+      ],
+      "rows": [
+        [
+          "whoami / id",
+          "Current user and groups"
+        ],
+        [
+          "ps aux / top",
+          "Running processes"
+        ],
+        [
+          "ss -tulpn",
+          "Listening ports and owning processes"
+        ],
+        [
+          "journalctl / /var/log",
+          "System logs"
+        ],
+        [
+          "last / lastlog",
+          "Login history"
+        ],
+        [
+          "sha256sum file",
+          "File hash to verify integrity"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Security habits",
+      "text": "Never `chmod 777` to \"fix\" an error, protect SSH keys with `600`, verify downloads with `sha256sum`, and avoid running everything as root."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Practice safely",
+      "text": "Install a Linux VM (UTM on Apple Silicon Macs, VirtualBox elsewhere) or use free beginner rooms on TryHackMe and OverTheWire Bandit to build command-line muscle memory."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Shell",
+      "definition": "Command-line interpreter such as bash or zsh."
+    },
+    {
+      "term": "sudo",
+      "definition": "Run a command with elevated (root) privileges."
+    },
+    {
+      "term": "chmod",
+      "definition": "Change file permissions."
+    },
+    {
+      "term": "File permissions",
+      "definition": "Read/write/execute rights for owner, group and others."
+    },
+    {
+      "term": "Hash (sha256sum)",
+      "definition": "Fingerprint of a file used to verify integrity."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `chmod 600 key` do?",
+      "options": [
+        "Everyone can read",
+        "Make it executable for all",
+        "Delete the file",
+        "Owner read/write only"
+      ],
+      "answer": 3,
+      "explain": "6 = rw for owner, 0 for group and others."
+    },
+    {
+      "q": "Which command lists listening ports with processes?",
+      "options": [
+        "ls -la",
+        "pwd",
+        "ss -tulpn",
+        "cat"
+      ],
+      "answer": 2,
+      "explain": "ss (or netstat) shows sockets and listening services."
+    },
+    {
+      "q": "Why is `chmod 777` dangerous?",
+      "options": [
+        "It deletes files",
+        "It is slow",
+        "It encrypts files",
+        "Anyone can read, modify and execute the file"
+      ],
+      "answer": 3,
+      "explain": "World-writable files can be tampered with by any user."
+    },
+    {
+      "q": "What does `sudo` do?",
+      "options": [
+        "Shuts down",
+        "Opens a browser",
+        "Runs a command as root (elevated)",
+        "Creates a user"
+      ],
+      "answer": 2,
+      "explain": "sudo elevates privileges for one command."
+    },
+    {
+      "q": "How can you verify a downloaded file was not tampered with?",
+      "options": [
+        "Rename it",
+        "Compare its SHA-256 hash with the publisher’s",
+        "Open it",
+        "Zip it"
+      ],
+      "answer": 1,
+      "explain": "Matching hashes confirm integrity."
+    }
+  ]
+}

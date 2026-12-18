@@ -1,0 +1,176 @@
+{
+  "id": "b3-l7-backups-ransomware",
+  "title": "Backups & Ransomware Resilience",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": [
+    "Apply the 3-2-1(-1-0) backup rule",
+    "Explain how ransomware operates",
+    "Design backups that survive ransomware",
+    "Understand why testing restores is essential"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Backups are your last line of defense against ransomware, hardware failure, theft and mistakes. But a backup you have never restored is just a hope."
+    },
+    {
+      "type": "animation",
+      "id": "ransomware-lifecycle",
+      "caption": "Ransomware enters, spreads, steals and encrypts data, then extorts — and good backups break the cycle."
+    },
+    {
+      "type": "heading",
+      "text": "The 3-2-1-1-0 rule"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Number",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "3",
+          "Three copies of your data"
+        ],
+        [
+          "2",
+          "On two different types of storage"
+        ],
+        [
+          "1",
+          "One copy off-site (or in the cloud)"
+        ],
+        [
+          "1",
+          "One copy offline or immutable (cannot be changed or deleted)"
+        ],
+        [
+          "0",
+          "Zero errors when you test restores"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Why ransomware targets backups"
+    },
+    {
+      "type": "text",
+      "md": "Modern ransomware operators first look for backup servers and delete or encrypt them, because it forces victims to pay. That is why at least one copy must be **offline** or **immutable** and backup systems need separate credentials with MFA."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Weak backup",
+        "items": [
+          "USB drive always plugged in",
+          "Same admin password as domain",
+          "Never tested",
+          "Only sync (deletions sync too)"
+        ]
+      },
+      "right": {
+        "title": "Resilient backup",
+        "items": [
+          "Offline/immutable copy",
+          "Separate credentials + MFA",
+          "Regular restore tests",
+          "Versioned with retention"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Sync is not backup",
+      "text": "Cloud sync (like a shared folder) copies encryption and deletion instantly. Make sure your service keeps version history or use a real backup tool."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Should victims pay?",
+      "text": "Law enforcement agencies generally advise against paying: it funds crime, does not guarantee decryption, and stolen data may still be leaked. Some jurisdictions restrict payments. Report incidents to authorities."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Backup",
+      "definition": "A copy of data kept for recovery."
+    },
+    {
+      "term": "Immutable backup",
+      "definition": "A backup that cannot be altered or deleted for a set period."
+    },
+    {
+      "term": "RPO",
+      "definition": "Recovery Point Objective: how much data loss is acceptable."
+    },
+    {
+      "term": "RTO",
+      "definition": "Recovery Time Objective: how quickly service must be restored."
+    },
+    {
+      "term": "Double extortion",
+      "definition": "Ransomware that encrypts and also threatens to leak stolen data."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In 3-2-1, the \"1\" means…",
+      "options": [
+        "One password",
+        "One copy off-site",
+        "One antivirus",
+        "One day of retention"
+      ],
+      "answer": 1,
+      "explain": "One copy stored off-site protects against local disasters."
+    },
+    {
+      "q": "Why must at least one backup be offline or immutable?",
+      "options": [
+        "It is cheaper",
+        "It is faster",
+        "Laws require tape",
+        "Ransomware tries to destroy reachable backups"
+      ],
+      "answer": 3,
+      "explain": "Attackers target backups to force payment."
+    },
+    {
+      "q": "Is cloud file sync alone a backup?",
+      "options": [
+        "Yes, always",
+        "Only for photos",
+        "Only on Mondays",
+        "No — deletions and encryption can sync too"
+      ],
+      "answer": 3,
+      "explain": "Without versioning, sync replicates damage."
+    },
+    {
+      "q": "What does \"0\" in 3-2-1-1-0 refer to?",
+      "options": [
+        "Zero cost",
+        "Zero days",
+        "Zero copies",
+        "Zero errors in restore tests"
+      ],
+      "answer": 3,
+      "explain": "Verified, tested restores."
+    },
+    {
+      "q": "RTO measures…",
+      "options": [
+        "Acceptable data loss",
+        "Encryption strength",
+        "How fast service must be restored",
+        "Number of backups"
+      ],
+      "answer": 2,
+      "explain": "Recovery Time Objective = downtime tolerance."
+    }
+  ]
+}

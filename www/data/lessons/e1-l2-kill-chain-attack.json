@@ -1,0 +1,251 @@
+{
+  "id": "e1-l2-kill-chain-attack",
+  "title": "Cyber Kill Chain & MITRE ATT&CK",
+  "level": "expert",
+  "minutes": 12,
+  "objectives": [
+    "Describe the seven Cyber Kill Chain stages",
+    "Navigate MITRE ATT&CK tactics, techniques and procedures",
+    "Map detections and controls to ATT&CK",
+    "Use ATT&CK for gap analysis and adversary emulation planning"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Attacks are not single events; they are **campaigns** with stages. Models let defenders break an attack into steps and disrupt any one of them."
+    },
+    {
+      "type": "animation",
+      "id": "kill-chain",
+      "caption": "An intrusion progresses through stages; defenders can break the chain at any link."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Kill Chain stage",
+        "Attacker activity",
+        "Defender opportunity"
+      ],
+      "rows": [
+        [
+          "Reconnaissance",
+          "Research targets",
+          "Limit public info, monitor scanning"
+        ],
+        [
+          "Weaponization",
+          "Prepare payload",
+          "Threat intel on tooling"
+        ],
+        [
+          "Delivery",
+          "Email, web, USB",
+          "Email filtering, user reporting"
+        ],
+        [
+          "Exploitation",
+          "Trigger vulnerability",
+          "Patching, exploit mitigations"
+        ],
+        [
+          "Installation",
+          "Persistence",
+          "EDR, application control"
+        ],
+        [
+          "Command & Control",
+          "Remote control channel",
+          "Egress filtering, DNS monitoring"
+        ],
+        [
+          "Actions on objectives",
+          "Steal, encrypt, destroy",
+          "DLP, segmentation, backups"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "MITRE ATT&CK"
+    },
+    {
+      "type": "text",
+      "md": "**ATT&CK** is a free knowledge base of real adversary behavior. It organizes **tactics** (the *why*: goals like Persistence) and **techniques** (the *how*: e.g. T1059 Command and Scripting Interpreter), with **procedures** describing how specific groups did it."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Enterprise tactic (examples)",
+        "Goal"
+      ],
+      "rows": [
+        [
+          "Reconnaissance / Resource Development",
+          "Prepare the attack"
+        ],
+        [
+          "Initial Access",
+          "Get in (phishing T1566, exploit public app T1190, valid accounts T1078)"
+        ],
+        [
+          "Execution",
+          "Run code"
+        ],
+        [
+          "Persistence",
+          "Stay in"
+        ],
+        [
+          "Privilege Escalation",
+          "Gain higher rights"
+        ],
+        [
+          "Defense Evasion",
+          "Avoid detection"
+        ],
+        [
+          "Credential Access",
+          "Steal credentials"
+        ],
+        [
+          "Discovery",
+          "Learn the environment"
+        ],
+        [
+          "Lateral Movement",
+          "Move between systems"
+        ],
+        [
+          "Collection",
+          "Gather target data"
+        ],
+        [
+          "Command and Control",
+          "Communicate with implants"
+        ],
+        [
+          "Exfiltration",
+          "Steal data out"
+        ],
+        [
+          "Impact",
+          "Disrupt, encrypt, destroy (T1486)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Pick relevant threats",
+          "text": "Which groups target your sector?"
+        },
+        {
+          "title": "Map their techniques",
+          "text": "Use ATT&CK Navigator layers."
+        },
+        {
+          "title": "Map your coverage",
+          "text": "Which techniques do your logs and detections cover?"
+        },
+        {
+          "title": "Close gaps",
+          "text": "Prioritize detections and controls for uncovered, high-use techniques."
+        },
+        {
+          "title": "Test",
+          "text": "Validate with purple-team exercises using frameworks like Atomic Red Team in a lab."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Related frameworks",
+      "text": "**D3FEND** maps defensive techniques; **MITRE ATLAS** extends ATT&CK-style thinking to attacks on AI systems (covered in the AI track)."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Cyber Kill Chain",
+      "definition": "Lockheed Martin’s seven-stage intrusion model."
+    },
+    {
+      "term": "MITRE ATT&CK",
+      "definition": "Knowledge base of adversary tactics and techniques."
+    },
+    {
+      "term": "TTPs",
+      "definition": "Tactics, Techniques and Procedures."
+    },
+    {
+      "term": "Tactic",
+      "definition": "Adversary’s goal at a stage."
+    },
+    {
+      "term": "Technique",
+      "definition": "How a tactic is achieved."
+    },
+    {
+      "term": "ATT&CK Navigator",
+      "definition": "Tool for visualizing coverage layers."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In ATT&CK, a tactic represents…",
+      "options": [
+        "A specific tool",
+        "A CVE",
+        "The adversary’s goal (the why)",
+        "A firewall rule"
+      ],
+      "answer": 2,
+      "explain": "Techniques are the how."
+    },
+    {
+      "q": "Egress filtering primarily disrupts which Kill Chain stage?",
+      "options": [
+        "Reconnaissance",
+        "Delivery",
+        "Weaponization",
+        "Command & Control"
+      ],
+      "answer": 3,
+      "explain": "It blocks implants calling out."
+    },
+    {
+      "q": "T1486 \"Data Encrypted for Impact\" falls under which tactic?",
+      "options": [
+        "Initial Access",
+        "Discovery",
+        "Impact",
+        "Collection"
+      ],
+      "answer": 2,
+      "explain": "Ransomware encryption is an impact technique."
+    },
+    {
+      "q": "Main defensive use of ATT&CK?",
+      "options": [
+        "Writing malware",
+        "Choosing passwords",
+        "Mapping detection coverage and finding gaps",
+        "Billing"
+      ],
+      "answer": 2,
+      "explain": "Coverage and gap analysis."
+    },
+    {
+      "q": "Which framework catalogs defensive countermeasures?",
+      "options": [
+        "D3FEND",
+        "STRIDE",
+        "OSI",
+        "CVSS"
+      ],
+      "answer": 0,
+      "explain": "MITRE D3FEND maps defensive techniques."
+    }
+  ]
+}

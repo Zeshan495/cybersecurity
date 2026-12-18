@@ -1,0 +1,181 @@
+{
+  "id": "i2-l1-symmetric",
+  "title": "Crypto Basics & Symmetric Encryption",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Explain plaintext, ciphertext, keys and algorithms",
+    "Describe how symmetric encryption works",
+    "Know modern algorithms (AES, ChaCha20) and modes",
+    "Understand the key distribution problem"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Cryptography** turns readable **plaintext** into unreadable **ciphertext** using an **algorithm** and a **key**. The algorithm can be public — security comes from keeping the key secret (Kerckhoffs’s principle)."
+    },
+    {
+      "type": "animation",
+      "id": "symmetric-encryption",
+      "caption": "The same shared key locks and unlocks the message."
+    },
+    {
+      "type": "heading",
+      "text": "Symmetric encryption"
+    },
+    {
+      "type": "text",
+      "md": "One key both encrypts and decrypts. It is **fast**, so it protects bulk data: disk encryption, VPN tunnels and TLS traffic after the handshake."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Algorithm",
+        "Status"
+      ],
+      "rows": [
+        [
+          "AES-128/256",
+          "Standard, hardware-accelerated, secure"
+        ],
+        [
+          "ChaCha20-Poly1305",
+          "Secure, fast on phones without AES hardware"
+        ],
+        [
+          "3DES",
+          "Deprecated"
+        ],
+        [
+          "DES, RC4",
+          "Broken — never use"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Modes matter"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Bad",
+        "items": [
+          "ECB mode — identical blocks give identical ciphertext (the famous \"ECB penguin\")",
+          "Reusing a nonce/IV with the same key",
+          "Encryption without integrity"
+        ]
+      },
+      "right": {
+        "title": "Good",
+        "items": [
+          "Authenticated encryption: AES-GCM or ChaCha20-Poly1305",
+          "Unique nonce for every message",
+          "Keys from a secure random generator or KDF"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# Defensive example: authenticated encryption with the \"cryptography\" library\nfrom cryptography.hazmat.primitives.ciphers.aead import AESGCM\nimport os\n\nkey = AESGCM.generate_key(bit_length=256)  # store in a KMS / keychain, not in code\naes = AESGCM(key)\nnonce = os.urandom(12)                    # never reuse with the same key\nct = aes.encrypt(nonce, b\"secret report\", b\"header\")\npt = aes.decrypt(nonce, ct, b\"header\")      # fails loudly if tampered"
+    },
+    {
+      "type": "heading",
+      "text": "The key distribution problem"
+    },
+    {
+      "type": "text",
+      "md": "If you and a friend have never met, how do you agree on a shared key over an internet someone is watching? Sending it in plain text defeats the purpose. This is solved by **asymmetric cryptography** (next lesson)."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Never roll your own crypto",
+      "text": "Use well-reviewed libraries and standard algorithms. Homemade crypto is almost always broken."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Plaintext / Ciphertext",
+      "definition": "Readable data / encrypted data."
+    },
+    {
+      "term": "Key",
+      "definition": "Secret value controlling encryption and decryption."
+    },
+    {
+      "term": "Symmetric encryption",
+      "definition": "Same key used to encrypt and decrypt."
+    },
+    {
+      "term": "AES",
+      "definition": "Advanced Encryption Standard, the most used symmetric cipher."
+    },
+    {
+      "term": "AEAD",
+      "definition": "Authenticated encryption that provides confidentiality and integrity."
+    },
+    {
+      "term": "Nonce / IV",
+      "definition": "Unique value per encryption to ensure different ciphertexts."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In symmetric encryption…",
+      "options": [
+        "Two different keys are used",
+        "Only hashing is used",
+        "No key is used",
+        "The same key encrypts and decrypts"
+      ],
+      "answer": 3,
+      "explain": "Symmetric = shared key."
+    },
+    {
+      "q": "Which is a modern recommended cipher mode?",
+      "options": [
+        "ECB",
+        "DES",
+        "RC4",
+        "AES-GCM"
+      ],
+      "answer": 3,
+      "explain": "AES-GCM provides authenticated encryption."
+    },
+    {
+      "q": "Kerckhoffs’s principle says security should depend on…",
+      "options": [
+        "Secret algorithm",
+        "Hidden source code",
+        "Secret key",
+        "Obscure file names"
+      ],
+      "answer": 2,
+      "explain": "Assume the algorithm is public; protect the key."
+    },
+    {
+      "q": "Main weakness of symmetric crypto alone?",
+      "options": [
+        "Too slow",
+        "Only works offline",
+        "Cannot encrypt files",
+        "Securely sharing the key"
+      ],
+      "answer": 3,
+      "explain": "The key distribution problem."
+    },
+    {
+      "q": "Why is ECB mode bad?",
+      "options": [
+        "Too slow",
+        "Identical plaintext blocks produce identical ciphertext, leaking patterns",
+        "Needs two keys",
+        "It is a hash"
+      ],
+      "answer": 1,
+      "explain": "Patterns remain visible."
+    }
+  ]
+}

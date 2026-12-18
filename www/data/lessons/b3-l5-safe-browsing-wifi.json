@@ -1,0 +1,183 @@
+{
+  "id": "b3-l5-safe-browsing-wifi",
+  "title": "Safe Browsing & Wi‑Fi Security",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": [
+    "Browse safely and judge links and downloads",
+    "Understand risks of public Wi-Fi",
+    "Secure your home router and Wi-Fi",
+    "Manage browser extensions and permissions"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Safer browsing habits"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Keep the browser auto-updated",
+        "Check the domain, not just the padlock",
+        "Type important addresses or use bookmarks instead of clicking links",
+        "Download software only from official sources",
+        "Review extensions: remove ones you do not use — extensions can read every page",
+        "Block pop-up notification requests from unknown sites",
+        "Ignore \"your computer is infected\" pop-ups — these are scams"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Public Wi‑Fi"
+    },
+    {
+      "type": "text",
+      "md": "On open networks, attackers can create an **evil twin** hotspot with the same name, or watch unencrypted traffic. HTTPS protects most web traffic today, but DNS leaks, outdated apps and captive portals still carry risk."
+    },
+    {
+      "type": "animation",
+      "id": "vpn-tunnel",
+      "caption": "A VPN wraps your traffic in an encrypted tunnel across the untrusted network."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Risky",
+        "items": [
+          "Joining any \"Free_Airport_WiFi\"",
+          "Logging into banking on unknown networks",
+          "Auto-join open networks enabled",
+          "File sharing on"
+        ]
+      },
+      "right": {
+        "title": "Safer",
+        "items": [
+          "Use your phone hotspot",
+          "Use a reputable VPN on untrusted networks",
+          "Forget networks after use",
+          "Firewall on, sharing off"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Securing home Wi‑Fi"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Change router admin password",
+          "text": "Default credentials are public."
+        },
+        {
+          "title": "Use WPA3 (or WPA2-AES)",
+          "text": "Never WEP or open networks."
+        },
+        {
+          "title": "Strong Wi-Fi passphrase",
+          "text": "Long and unique."
+        },
+        {
+          "title": "Update firmware",
+          "text": "Enable auto-updates if available."
+        },
+        {
+          "title": "Disable WPS and remote admin",
+          "text": "Common attack paths."
+        },
+        {
+          "title": "Guest network for IoT",
+          "text": "Keep smart devices away from laptops."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Think before scanning QR codes",
+      "text": "A QR code is just a hidden link. Check the URL preview before opening it, especially on parking meters and posters."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Evil twin",
+      "definition": "A fake Wi-Fi hotspot mimicking a legitimate one."
+    },
+    {
+      "term": "WPA3",
+      "definition": "Current Wi-Fi security standard with stronger protections."
+    },
+    {
+      "term": "VPN",
+      "definition": "Virtual Private Network: encrypted tunnel for your traffic."
+    },
+    {
+      "term": "Browser extension",
+      "definition": "Add-on that can access page content; a privacy and security risk if malicious."
+    },
+    {
+      "term": "WPS",
+      "definition": "Wi-Fi Protected Setup: convenience feature with known weaknesses."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "An evil twin is…",
+      "options": [
+        "A backup router",
+        "A fake hotspot imitating a real one",
+        "A strong password",
+        "A type of antivirus"
+      ],
+      "answer": 1,
+      "explain": "Attackers clone network names to lure victims."
+    },
+    {
+      "q": "Which Wi‑Fi security setting is best?",
+      "options": [
+        "WPA3",
+        "Open",
+        "WEP",
+        "WPS only"
+      ],
+      "answer": 0,
+      "explain": "WPA3 is the current standard."
+    },
+    {
+      "q": "A pop-up says your PC is infected and to call a number. It is most likely…",
+      "options": [
+        "Microsoft support",
+        "Your antivirus",
+        "A tech support scam",
+        "Your ISP"
+      ],
+      "answer": 2,
+      "explain": "Legitimate vendors do not cold-alert via browser pop-ups with phone numbers."
+    },
+    {
+      "q": "Why should you remove unused browser extensions?",
+      "options": [
+        "They use colors",
+        "They block HTTPS",
+        "They are illegal",
+        "They can read and change pages you visit"
+      ],
+      "answer": 3,
+      "explain": "Extensions are powerful and can be sold or hijacked."
+    },
+    {
+      "q": "Safest option for sensitive tasks while traveling?",
+      "options": [
+        "Open café Wi-Fi",
+        "Any network with a nice name",
+        "Your phone hotspot or a reputable VPN",
+        "Bluetooth"
+      ],
+      "answer": 2,
+      "explain": "Use a network you control or an encrypted tunnel."
+    }
+  ]
+}

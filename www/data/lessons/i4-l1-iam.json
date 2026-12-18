@@ -1,0 +1,229 @@
+{
+  "id": "i4-l1-iam",
+  "title": "Identity & Access Management (IAM)",
+  "level": "intermediate",
+  "minutes": 11,
+  "objectives": [
+    "Distinguish identification, authentication, authorization and accounting",
+    "Compare access control models (DAC, MAC, RBAC, ABAC)",
+    "Explain SSO, SAML, OAuth 2.0 and OpenID Connect",
+    "Apply least privilege, JIT access and access reviews"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Identity is the new perimeter. Most breaches involve a stolen or misused identity, so controlling **who can access what** is central to security."
+    },
+    {
+      "type": "animation",
+      "id": "mfa-flow",
+      "caption": "Authentication proves identity, ideally with more than one factor, before authorization is decided."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Step (IAAA)",
+        "Question",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Identification",
+          "Who do you claim to be?",
+          "Username"
+        ],
+        [
+          "Authentication",
+          "Prove it",
+          "Password + passkey"
+        ],
+        [
+          "Authorization",
+          "What may you do?",
+          "Role: read-only"
+        ],
+        [
+          "Accounting / auditing",
+          "What did you do?",
+          "Audit logs"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Model",
+        "How access is decided"
+      ],
+      "rows": [
+        [
+          "DAC",
+          "Owner decides (file permissions)"
+        ],
+        [
+          "MAC",
+          "Central labels/clearances (military, SELinux)"
+        ],
+        [
+          "RBAC",
+          "By job role (HR, Finance, Admin)"
+        ],
+        [
+          "ABAC",
+          "By attributes: user, device, location, time, data sensitivity"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Federation and SSO"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "SAML 2.0 / OpenID Connect",
+        "items": [
+          "Authentication — proving who the user is",
+          "Enables Single Sign-On across apps",
+          "OIDC adds an ID token on top of OAuth 2.0"
+        ]
+      },
+      "right": {
+        "title": "OAuth 2.0",
+        "items": [
+          "Authorization — delegated access to APIs",
+          "Issues access tokens with scopes",
+          "Should not be used alone as \"login\""
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Privileged access"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Separate admin accounts from daily accounts",
+        "**Just-in-time (JIT)** elevation that expires automatically",
+        "**PAM** vaults that rotate and record privileged credentials",
+        "Break-glass accounts stored securely and monitored"
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Joiner",
+          "text": "Provision access based on role."
+        },
+        {
+          "title": "Mover",
+          "text": "Remove old access when roles change (avoid privilege creep)."
+        },
+        {
+          "title": "Leaver",
+          "text": "Disable accounts immediately on departure."
+        },
+        {
+          "title": "Review",
+          "text": "Periodic access recertification by managers."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Non-human identities",
+      "text": "Service accounts, API keys and cloud workload identities now outnumber humans. Inventory them, scope them narrowly, rotate secrets, and prefer short-lived credentials."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Authentication",
+      "definition": "Verifying identity."
+    },
+    {
+      "term": "Authorization",
+      "definition": "Deciding what an authenticated identity may do."
+    },
+    {
+      "term": "RBAC",
+      "definition": "Role-Based Access Control."
+    },
+    {
+      "term": "ABAC",
+      "definition": "Attribute-Based Access Control."
+    },
+    {
+      "term": "SSO",
+      "definition": "Single Sign-On: one login for many apps."
+    },
+    {
+      "term": "OAuth 2.0",
+      "definition": "Framework for delegated authorization with access tokens."
+    },
+    {
+      "term": "PAM",
+      "definition": "Privileged Access Management."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Checking whether a logged-in user may delete a record is…",
+      "options": [
+        "Identification",
+        "Authorization",
+        "Authentication",
+        "Accounting"
+      ],
+      "answer": 1,
+      "explain": "Authorization decides permissions."
+    },
+    {
+      "q": "Which model grants access based on job function?",
+      "options": [
+        "MAC",
+        "RBAC",
+        "DAC",
+        "None"
+      ],
+      "answer": 1,
+      "explain": "Role-Based Access Control."
+    },
+    {
+      "q": "OAuth 2.0 is primarily for…",
+      "options": [
+        "Encrypting disks",
+        "Firewall rules",
+        "Hashing passwords",
+        "Delegated authorization to APIs"
+      ],
+      "answer": 3,
+      "explain": "OIDC adds authentication on top."
+    },
+    {
+      "q": "Privilege creep happens when…",
+      "options": [
+        "Logs are kept",
+        "Passwords are long",
+        "MFA is enabled",
+        "Users keep old access after changing roles"
+      ],
+      "answer": 3,
+      "explain": "Mover processes must remove old access."
+    },
+    {
+      "q": "Just-in-time access means…",
+      "options": [
+        "Elevated rights granted temporarily when needed",
+        "Permanent admin rights",
+        "Access only at midnight",
+        "No access ever"
+      ],
+      "answer": 0,
+      "explain": "Reduces standing privileges."
+    }
+  ]
+}

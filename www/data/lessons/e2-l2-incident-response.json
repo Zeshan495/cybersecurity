@@ -1,0 +1,198 @@
+{
+  "id": "e2-l2-incident-response",
+  "title": "Incident Response",
+  "level": "expert",
+  "minutes": 12,
+  "objectives": [
+    "Follow the incident response lifecycle",
+    "Make containment decisions without destroying evidence",
+    "Coordinate communication, legal and regulatory reporting",
+    "Run tabletop exercises and post-incident reviews"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every organization will have incidents. What matters is how quickly and calmly it responds. **Incident response (IR)** is a practiced process, not improvisation. NIST SP 800-61 Rev. 3 (2025) aligns IR with the CSF 2.0 functions; the classic lifecycle below remains the common teaching model."
+    },
+    {
+      "type": "animation",
+      "id": "incident-response",
+      "caption": "Prepare, detect & analyze, contain, eradicate, recover, and learn — in a continuous loop."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Preparation",
+          "text": "IR plan, roles, contact lists, playbooks, logging, tools, legal counsel, retainer, out-of-band communication."
+        },
+        {
+          "title": "Detection & analysis",
+          "text": "Validate the alert, scope affected systems, classify severity, start a timeline."
+        },
+        {
+          "title": "Containment",
+          "text": "Short-term (isolate hosts, disable accounts, block IOCs) then long-term (segmentation, temporary fixes)."
+        },
+        {
+          "title": "Eradication",
+          "text": "Remove malware and persistence, close the entry point, reset credentials."
+        },
+        {
+          "title": "Recovery",
+          "text": "Restore from clean backups, monitor closely, return to normal operations."
+        },
+        {
+          "title": "Lessons learned",
+          "text": "Blameless review within weeks: what worked, what failed, action items."
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Common mistakes",
+        "items": [
+          "Wiping machines before collecting evidence",
+          "Discussing the incident on compromised email/chat",
+          "Resetting one password while the attacker has others",
+          "No decision authority defined"
+        ]
+      },
+      "right": {
+        "title": "Good practice",
+        "items": [
+          "Preserve volatile evidence first when feasible",
+          "Use out-of-band communications",
+          "Coordinated eviction: reset all credentials at once",
+          "Clear incident commander and RACI"
+        ]
+      }
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Severity",
+        "Example",
+        "Response"
+      ],
+      "rows": [
+        [
+          "Low",
+          "Blocked phishing attempt",
+          "Ticket, routine handling"
+        ],
+        [
+          "Medium",
+          "Single malware infection contained by EDR",
+          "IR team investigation"
+        ],
+        [
+          "High",
+          "Compromised admin account",
+          "Incident commander, leadership informed"
+        ],
+        [
+          "Critical",
+          "Ransomware spreading / data breach",
+          "Full IR, legal, executives, regulators, external help"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Regulatory clocks",
+      "text": "Many laws impose reporting deadlines: GDPR requires notifying the supervisory authority within 72 hours of becoming aware of a personal-data breach (where required); NIS2 has an early warning within 24 hours for significant incidents; US public companies disclose material incidents to the SEC within four business days of determining materiality."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Tabletop exercises",
+      "text": "Walk leadership and technical teams through a realistic scenario (e.g. ransomware on a Friday night) twice a year. You will find gaps in the plan safely."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Incident",
+      "definition": "Event that actually or potentially jeopardizes CIA of systems or data."
+    },
+    {
+      "term": "Containment",
+      "definition": "Limiting the spread and impact of an incident."
+    },
+    {
+      "term": "Eradication",
+      "definition": "Removing the threat from the environment."
+    },
+    {
+      "term": "Playbook",
+      "definition": "Step-by-step guide for a specific incident type."
+    },
+    {
+      "term": "Tabletop exercise",
+      "definition": "Discussion-based rehearsal of an incident."
+    },
+    {
+      "term": "Incident commander",
+      "definition": "Person who leads and coordinates the response."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Correct order?",
+      "options": [
+        "Contain → Detect → Prepare",
+        "Eradicate → Detect → Contain",
+        "Recover → Prepare → Detect",
+        "Prepare → Detect/Analyze → Contain → Eradicate → Recover → Lessons"
+      ],
+      "answer": 3,
+      "explain": "The standard lifecycle."
+    },
+    {
+      "q": "Why use out-of-band communication during IR?",
+      "options": [
+        "It is cheaper",
+        "Regulators require phones",
+        "The attacker may be monitoring corporate email/chat",
+        "Faster typing"
+      ],
+      "answer": 2,
+      "explain": "Assume compromised channels."
+    },
+    {
+      "q": "Isolating an infected host from the network is…",
+      "options": [
+        "Containment",
+        "Eradication",
+        "Recovery",
+        "Preparation"
+      ],
+      "answer": 0,
+      "explain": "Stop the spread first."
+    },
+    {
+      "q": "GDPR breach notification to the authority is generally due within…",
+      "options": [
+        "72 hours",
+        "24 hours",
+        "30 days",
+        "1 year"
+      ],
+      "answer": 0,
+      "explain": "72 hours after becoming aware, where notification is required."
+    },
+    {
+      "q": "A blameless post-incident review focuses on…",
+      "options": [
+        "Firing someone",
+        "Improving processes and controls",
+        "Hiding the incident",
+        "Deleting logs"
+      ],
+      "answer": 1,
+      "explain": "Learning, not blame."
+    }
+  ]
+}

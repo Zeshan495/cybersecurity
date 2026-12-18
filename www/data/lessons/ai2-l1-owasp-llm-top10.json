@@ -1,0 +1,194 @@
+{
+  "id": "ai2-l1-owasp-llm-top10",
+  "title": "LLM Security & the OWASP Top 10 for LLM Applications",
+  "level": "ai-security",
+  "minutes": 12,
+  "objectives": [
+    "Map the LLM application attack surface",
+    "Know the OWASP Top 10 for LLM Applications (2025)",
+    "Explain each risk with a defensive control",
+    "Apply secure architecture patterns for LLM apps"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "LLM applications combine a model with prompts, retrieved data, plugins/tools and users. Each piece is attack surface. OWASP’s GenAI Security Project maintains a Top 10 list specific to LLM applications."
+    },
+    {
+      "type": "animation",
+      "id": "prompt-injection",
+      "caption": "Untrusted content enters the context window alongside trusted instructions — the root of LLM01."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "#",
+        "Risk (2025)",
+        "Example",
+        "Key defense"
+      ],
+      "rows": [
+        [
+          "LLM01",
+          "Prompt Injection",
+          "Hidden instructions in a web page hijack the assistant",
+          "Treat external content as data; least privilege; human approval"
+        ],
+        [
+          "LLM02",
+          "Sensitive Information Disclosure",
+          "Model reveals other users’ data or secrets",
+          "Data minimization, access-controlled retrieval, output filtering"
+        ],
+        [
+          "LLM03",
+          "Supply Chain",
+          "Malicious model files or poisoned third-party adapters",
+          "Trusted sources, signatures, safe formats, AI-BOM"
+        ],
+        [
+          "LLM04",
+          "Data and Model Poisoning",
+          "Training or RAG data seeded with backdoors",
+          "Data provenance, validation, monitoring"
+        ],
+        [
+          "LLM05",
+          "Improper Output Handling",
+          "LLM output inserted into HTML/SQL/shell unsanitized",
+          "Treat output as untrusted input; encode/validate"
+        ],
+        [
+          "LLM06",
+          "Excessive Agency",
+          "Agent with broad tools deletes data",
+          "Minimal tools and permissions; approvals"
+        ],
+        [
+          "LLM07",
+          "System Prompt Leakage",
+          "Secrets placed in system prompt get extracted",
+          "Never put secrets in prompts; enforce controls outside the model"
+        ],
+        [
+          "LLM08",
+          "Vector and Embedding Weaknesses",
+          "RAG returns documents the user should not see",
+          "Permission-aware retrieval, tenant isolation"
+        ],
+        [
+          "LLM09",
+          "Misinformation",
+          "Confident hallucinated answers acted upon",
+          "Grounding, citations, human review"
+        ],
+        [
+          "LLM10",
+          "Unbounded Consumption",
+          "Abuse drives huge costs or DoS",
+          "Rate limits, quotas, input size limits"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Improper output handling: vulnerable vs secure"
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "code": "// VULNERABLE: model output treated as trusted HTML\nchatBox.innerHTML = llmResponse;\n\n// SECURE: treat output like any untrusted user input\nchatBox.textContent = llmResponse;          // or sanitize Markdown -> HTML with a vetted sanitizer"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Architecture principle",
+      "text": "The model is not a security boundary. Enforce authorization, data access and dangerous-action approval in normal code **around** the model, not in the prompt."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Agentic AI list",
+      "text": "Because agents add tools, memory and autonomy, OWASP has also published guidance and a Top 10 specifically for agentic applications, covering goal hijacking, tool misuse, identity and privilege abuse, memory poisoning and rogue agents."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Prompt injection",
+      "definition": "Input that manipulates an LLM into ignoring or changing its instructions."
+    },
+    {
+      "term": "Excessive agency",
+      "definition": "Giving an LLM more capabilities or permissions than needed."
+    },
+    {
+      "term": "System prompt",
+      "definition": "Developer instructions that set model behavior."
+    },
+    {
+      "term": "Improper output handling",
+      "definition": "Using model output in downstream systems without validation."
+    },
+    {
+      "term": "Unbounded consumption",
+      "definition": "Uncontrolled resource usage causing DoS or cost spikes."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which is LLM01 in the 2025 list?",
+      "options": [
+        "Misinformation",
+        "Unbounded Consumption",
+        "Supply Chain",
+        "Prompt Injection"
+      ],
+      "answer": 3,
+      "explain": "Prompt injection is the top risk."
+    },
+    {
+      "q": "Inserting LLM output directly into innerHTML risks…",
+      "options": [
+        "Improper output handling leading to XSS",
+        "Faster rendering",
+        "Model theft",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "Treat output as untrusted."
+    },
+    {
+      "q": "Where should API keys for the LLM app live?",
+      "options": [
+        "In the system prompt",
+        "In server-side secret storage, never in prompts",
+        "In the user message",
+        "In the UI"
+      ],
+      "answer": 1,
+      "explain": "System prompts can leak (LLM07)."
+    },
+    {
+      "q": "RAG showing confidential HR docs to any employee is…",
+      "options": [
+        "A DDoS",
+        "Prompt compression",
+        "Normal",
+        "Vector and embedding weakness / permission failure"
+      ],
+      "answer": 3,
+      "explain": "Retrieval must respect permissions."
+    },
+    {
+      "q": "Defense against Excessive Agency?",
+      "options": [
+        "Give agents admin rights",
+        "Longer prompts",
+        "Minimal tools and permissions with human approval for impactful actions",
+        "More plugins"
+      ],
+      "answer": 2,
+      "explain": "Least privilege for agents."
+    }
+  ]
+}

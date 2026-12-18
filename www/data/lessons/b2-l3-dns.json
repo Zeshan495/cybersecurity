@@ -1,0 +1,189 @@
+{
+  "id": "b2-l3-dns",
+  "title": "DNS: The Internet’s Phone Book",
+  "level": "beginner",
+  "minutes": 9,
+  "objectives": [
+    "Explain how DNS turns names into IP addresses",
+    "Follow a full DNS resolution step by step",
+    "Name common DNS record types",
+    "Describe DNS attacks and defenses (spoofing, hijacking, DoH/DNSSEC)"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Humans remember `example.com`; computers need `93.184.215.14`. The **Domain Name System (DNS)** translates names into IP addresses."
+    },
+    {
+      "type": "animation",
+      "id": "dns-resolution",
+      "caption": "Your browser asks a resolver, which asks the root, then the TLD (.com), then the authoritative server for the domain."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Cache check",
+          "text": "The browser and OS check if they already know the answer."
+        },
+        {
+          "title": "Recursive resolver",
+          "text": "Your ISP or a public resolver (e.g. 1.1.1.1) is asked."
+        },
+        {
+          "title": "Root server",
+          "text": "Points the resolver to the right top-level domain servers."
+        },
+        {
+          "title": "TLD server",
+          "text": "The .com servers point to the domain’s authoritative name server."
+        },
+        {
+          "title": "Authoritative server",
+          "text": "Returns the actual IP address."
+        },
+        {
+          "title": "Cache & connect",
+          "text": "The answer is cached for its TTL and the browser connects."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Record",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "A / AAAA",
+          "Name to IPv4 / IPv6 address"
+        ],
+        [
+          "CNAME",
+          "Alias to another name"
+        ],
+        [
+          "MX",
+          "Mail servers for the domain"
+        ],
+        [
+          "TXT",
+          "Text data, used for SPF, DKIM, DMARC email security"
+        ],
+        [
+          "NS",
+          "Which servers are authoritative"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Look up DNS records (safe, read-only)\nnslookup example.com\ndig example.com A +short\ndig example.com MX +short"
+    },
+    {
+      "type": "heading",
+      "text": "DNS threats"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**DNS spoofing / cache poisoning** — fake answers send you to an attacker’s server.",
+        "**Domain hijacking** — attacker takes over the registrar account and changes records.",
+        "**Typosquatting** — registering look-alike names like `examp1e.com`.",
+        "**DNS tunneling** — malware hides data inside DNS queries to sneak it out."
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Defenses",
+      "text": "**DNSSEC** cryptographically signs records; **DNS over HTTPS/TLS** encrypts lookups; registrar accounts need MFA and registry lock; security teams monitor DNS logs for tunneling and newly registered look-alike domains."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "DNS",
+      "definition": "System translating domain names to IP addresses."
+    },
+    {
+      "term": "Resolver",
+      "definition": "Server that performs DNS lookups on behalf of clients."
+    },
+    {
+      "term": "TTL",
+      "definition": "Time To Live: how long a DNS answer can be cached."
+    },
+    {
+      "term": "DNSSEC",
+      "definition": "Extensions that digitally sign DNS data to prevent forgery."
+    },
+    {
+      "term": "DoH",
+      "definition": "DNS over HTTPS: encrypts DNS queries."
+    },
+    {
+      "term": "Typosquatting",
+      "definition": "Registering domains that look like popular ones to trick users."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is the main job of DNS?",
+      "options": [
+        "Encrypt traffic",
+        "Block malware",
+        "Translate names into IP addresses",
+        "Assign MAC addresses"
+      ],
+      "answer": 2,
+      "explain": "DNS maps human-friendly names to IP addresses."
+    },
+    {
+      "q": "Which server finally answers with the domain’s IP?",
+      "options": [
+        "Root server",
+        "Authoritative name server",
+        "TLD server",
+        "Your keyboard"
+      ],
+      "answer": 1,
+      "explain": "Authoritative servers hold the domain’s records."
+    },
+    {
+      "q": "Which record type lists mail servers?",
+      "options": [
+        "A",
+        "AAAA",
+        "CNAME",
+        "MX"
+      ],
+      "answer": 3,
+      "explain": "MX = Mail eXchanger."
+    },
+    {
+      "q": "DNSSEC mainly protects against…",
+      "options": [
+        "Phishing emails",
+        "Slow websites",
+        "Weak passwords",
+        "Forged DNS answers"
+      ],
+      "answer": 3,
+      "explain": "DNSSEC signatures let resolvers verify answers are genuine."
+    },
+    {
+      "q": "Malware hiding stolen data inside DNS queries is called…",
+      "options": [
+        "DNS caching",
+        "DNS tunneling",
+        "Load balancing",
+        "NAT"
+      ],
+      "answer": 1,
+      "explain": "DNS tunneling abuses DNS as a covert channel; monitor for unusual query volume and long random subdomains."
+    }
+  ]
+}

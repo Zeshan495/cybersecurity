@@ -1,0 +1,104 @@
+{
+  "name": "cybersecurity",
+  "productName": "Cybersecurity",
+  "version": "1.0.0",
+  "description": "Learn cybersecurity from the basics to expert level, plus Cybersecurity with AI - with interactive animations, quizzes and progress tracking. Works fully offline.",
+  "main": "electron/main.js",
+  "author": "Cybersecurity contributors",
+  "license": "MIT",
+  "homepage": "https://github.com/Zeshan495/cybersecurity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zeshan495/cybersecurity.git"
+  },
+  "private": true,
+  "scripts": {
+    "serve": "http-server www -p 8080 -c-1 -o",
+    "validate": "node tools/content-generator/validate.js",
+    "content:build": "node tools/content-generator/build.js && node tools/content-generator/validate.js",
+    "bundle:data": "node tools/build-data-bundle.mjs",
+    "icons": "node tools/make-icons.mjs",
+    "prestart": "npm run bundle:data",
+    "start": "electron .",
+    "dev": "npm run bundle:data && electron . --dev",
+    "dist:mac": "npm run bundle:data && electron-builder --mac dmg zip --universal",
+    "dist:mac:split": "npm run bundle:data && electron-builder --mac dmg zip --x64 --arm64",
+    "cap:sync": "npm run bundle:data && cap sync android",
+    "android:open": "cap open android",
+    "android:apk": "npm run cap:sync && cd android && ./gradlew assembleDebug",
+    "android:release": "npm run cap:sync && cd android && ./gradlew assembleRelease",
+    "test:smoke": "node tools/smoke-test.mjs"
+  },
+  "build": {
+    "appId": "com.cybersecurity.learn",
+    "productName": "Cybersecurity",
+    "copyright": "Copyright © 2026 Cybersecurity contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "www/**",
+      "package.json",
+      "!**/*.map",
+      "!**/.DS_Store"
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build/icon.icns",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "identity": "-",
+      "hardenedRuntime": false,
+      "darkModeSupport": true,
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}",
+      "notarize": false
+    },
+    "dmg": {
+      "title": "${productName} ${version}",
+      "backgroundColor": "#060a14",
+      "iconSize": 110,
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "electronLanguages": [
+      "en"
+    ]
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/status-bar": "^9.0.2",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "http-server": "^14.1.1",
+    "png2icons": "^2.0.1",
+    "puppeteer-core": "^26.3.0",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

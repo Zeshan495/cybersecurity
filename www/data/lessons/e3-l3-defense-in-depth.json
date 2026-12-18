@@ -1,0 +1,203 @@
+{
+  "id": "e3-l3-defense-in-depth",
+  "title": "Defense in Depth & Security Architecture",
+  "level": "expert",
+  "minutes": 10,
+  "objectives": [
+    "Explain layered security and why single controls fail",
+    "Classify controls by type and function",
+    "Apply secure design principles",
+    "Design a layered architecture for a web application"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "No control is perfect. **Defense in depth** stacks independent layers so that when one fails, another catches the attack. Think of the \"Swiss cheese model\": holes in one slice are covered by the next."
+    },
+    {
+      "type": "animation",
+      "id": "defense-in-depth",
+      "caption": "Concentric layers — policies, physical, perimeter, network, host, application and data — each slow or stop an attacker."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Control type",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Administrative",
+          "Policies, training, background checks"
+        ],
+        [
+          "Technical",
+          "Firewalls, MFA, encryption, EDR"
+        ],
+        [
+          "Physical",
+          "Locks, badges, cameras"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Control function",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Preventive",
+          "MFA, patching, input validation"
+        ],
+        [
+          "Detective",
+          "SIEM alerts, IDS, audits"
+        ],
+        [
+          "Corrective",
+          "Restoring backups, patch after incident"
+        ],
+        [
+          "Deterrent",
+          "Warning banners, legal notices"
+        ],
+        [
+          "Compensating",
+          "Extra monitoring when a fix is impossible"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Secure design principles (Saltzer & Schroeder and beyond)"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Least privilege",
+        "Fail-safe defaults (deny by default)",
+        "Economy of mechanism (keep it simple)",
+        "Complete mediation (check every access)",
+        "Separation of duties",
+        "Open design (no security by obscurity)",
+        "Secure by default and by design",
+        "Minimize attack surface"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Example: layered web application"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Edge",
+          "text": "CDN + DDoS protection + WAF."
+        },
+        {
+          "title": "Identity",
+          "text": "SSO, passkeys/MFA, rate limiting."
+        },
+        {
+          "title": "Application",
+          "text": "Secure coding, authZ checks, dependency scanning."
+        },
+        {
+          "title": "Data",
+          "text": "Encryption at rest, field-level encryption for sensitive data, least-privilege DB users."
+        },
+        {
+          "title": "Infrastructure",
+          "text": "Private subnets, hardened images, patching."
+        },
+        {
+          "title": "Monitoring",
+          "text": "Centralized logs, alerting, IR playbooks, backups."
+        }
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Defense in depth",
+      "definition": "Layered, independent security controls."
+    },
+    {
+      "term": "Preventive control",
+      "definition": "Stops an incident from occurring."
+    },
+    {
+      "term": "Detective control",
+      "definition": "Identifies an incident in progress or after the fact."
+    },
+    {
+      "term": "Separation of duties",
+      "definition": "Splitting critical tasks among people to prevent fraud or error."
+    },
+    {
+      "term": "Security by obscurity",
+      "definition": "Relying on secrecy of design instead of real controls."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Defense in depth means…",
+      "options": [
+        "Multiple independent layers of controls",
+        "One very strong firewall",
+        "Hiding the server",
+        "Only antivirus"
+      ],
+      "answer": 0,
+      "explain": "Layers cover each other’s gaps."
+    },
+    {
+      "q": "A SIEM alert is which control function?",
+      "options": [
+        "Preventive",
+        "Corrective",
+        "Detective",
+        "Deterrent"
+      ],
+      "answer": 2,
+      "explain": "It detects."
+    },
+    {
+      "q": "Restoring from backup after ransomware is…",
+      "options": [
+        "Corrective",
+        "Detective",
+        "Preventive",
+        "Deterrent"
+      ],
+      "answer": 0,
+      "explain": "It corrects the impact."
+    },
+    {
+      "q": "Requiring two people to approve large payments is…",
+      "options": [
+        "Fail-open",
+        "Obscurity",
+        "Open design",
+        "Separation of duties"
+      ],
+      "answer": 3,
+      "explain": "Prevents single-person fraud."
+    },
+    {
+      "q": "\"Open design\" means security should not rely on…",
+      "options": [
+        "Strong keys",
+        "MFA",
+        "Logging",
+        "Keeping the design secret"
+      ],
+      "answer": 3,
+      "explain": "Assume attackers know the design."
+    }
+  ]
+}

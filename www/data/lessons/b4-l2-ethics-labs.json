@@ -1,0 +1,199 @@
+{
+  "id": "b4-l2-ethics-labs",
+  "title": "Ethics, Law & Building a Home Lab",
+  "level": "beginner",
+  "minutes": 9,
+  "objectives": [
+    "Understand the legal boundaries of security testing",
+    "Explain responsible disclosure and bug bounties",
+    "Set up a safe, isolated practice lab",
+    "Choose legal training platforms"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Security skills are powerful. The same knowledge that protects can harm. The difference between a security professional and a criminal is **authorization**."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    },
+    {
+      "type": "heading",
+      "text": "The law"
+    },
+    {
+      "type": "text",
+      "md": "Most countries have computer misuse laws (e.g. the US Computer Fraud and Abuse Act, the UK Computer Misuse Act, India’s IT Act). Scanning, logging in or exploiting systems without permission can be a crime — even \"just to look\" or \"to help\"."
+    },
+    {
+      "type": "heading",
+      "text": "Doing it right"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Written permission",
+          "text": "A signed scope/rules of engagement listing targets, dates, techniques and contacts."
+        },
+        {
+          "title": "Stay in scope",
+          "text": "Never touch systems not listed."
+        },
+        {
+          "title": "Minimize harm",
+          "text": "Avoid data destruction, service disruption and accessing personal data beyond what is needed."
+        },
+        {
+          "title": "Report responsibly",
+          "text": "Give findings privately to the owner with time to fix."
+        },
+        {
+          "title": "Protect findings",
+          "text": "Treat reports and data as confidential."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Responsible disclosure & bug bounties"
+    },
+    {
+      "type": "text",
+      "md": "Found a bug by accident? Look for the organization’s `security.txt` file or vulnerability disclosure policy. **Bug bounty** platforms (HackerOne, Bugcrowd, Intigriti) let you legally test in-scope programs and get rewarded."
+    },
+    {
+      "type": "heading",
+      "text": "Build a home lab"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "A virtual machine host: UTM (Apple Silicon), VirtualBox or VMware",
+        "An attacker VM (e.g. Kali Linux) and deliberately vulnerable targets (Metasploitable, OWASP Juice Shop, DVWA)",
+        "An **isolated host-only network** so vulnerable machines are never exposed to the internet",
+        "Snapshots so you can reset after experiments"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Platform",
+        "Good for"
+      ],
+      "rows": [
+        [
+          "TryHackMe",
+          "Guided beginner paths"
+        ],
+        [
+          "Hack The Box",
+          "Realistic machines and Academy courses"
+        ],
+        [
+          "PortSwigger Web Security Academy",
+          "Free web security labs"
+        ],
+        [
+          "OWASP Juice Shop",
+          "Modern vulnerable web app to run locally"
+        ],
+        [
+          "OverTheWire",
+          "Linux and wargames"
+        ],
+        [
+          "picoCTF / CTFtime",
+          "Capture-the-flag competitions"
+        ]
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Authorization",
+      "definition": "Explicit permission from the system owner to test."
+    },
+    {
+      "term": "Rules of engagement",
+      "definition": "Agreed scope, methods and limits of a security test."
+    },
+    {
+      "term": "Responsible disclosure",
+      "definition": "Privately reporting a vulnerability to the owner before publicizing it."
+    },
+    {
+      "term": "Bug bounty",
+      "definition": "Program that rewards researchers for reporting vulnerabilities in scope."
+    },
+    {
+      "term": "Home lab",
+      "definition": "Isolated personal environment for safe practice."
+    },
+    {
+      "term": "CTF",
+      "definition": "Capture The Flag: security competition with challenges."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What separates ethical hacking from crime?",
+      "options": [
+        "Using Kali Linux",
+        "Hacking at night",
+        "Explicit authorization from the owner",
+        "Using a VPN"
+      ],
+      "answer": 2,
+      "explain": "Authorization is the key legal and ethical line."
+    },
+    {
+      "q": "You find a bug on a company site by accident. Best action?",
+      "options": [
+        "Report it privately via their disclosure policy",
+        "Post it on social media",
+        "Exploit it to prove it",
+        "Sell it"
+      ],
+      "answer": 0,
+      "explain": "Responsible disclosure gives the owner time to fix."
+    },
+    {
+      "q": "Why use a host-only network in your lab?",
+      "options": [
+        "Faster internet",
+        "Keeps vulnerable machines isolated from the internet",
+        "Required by Kali",
+        "It is free"
+      ],
+      "answer": 1,
+      "explain": "Isolation prevents exposing deliberately vulnerable systems."
+    },
+    {
+      "q": "Which is a legal place to practice web hacking?",
+      "options": [
+        "PortSwigger Web Security Academy",
+        "Your school’s website",
+        "A random online shop",
+        "A government portal"
+      ],
+      "answer": 0,
+      "explain": "Purpose-built labs are legal practice environments."
+    },
+    {
+      "q": "What is security.txt?",
+      "options": [
+        "A virus",
+        "A firewall rule",
+        "A password file",
+        "A file telling researchers how to report vulnerabilities"
+      ],
+      "answer": 3,
+      "explain": "It is a standard file listing security contacts and policies."
+    }
+  ]
+}

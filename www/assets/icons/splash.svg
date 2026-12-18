@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+<defs><radialGradient id="sg" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.18"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<pattern id="sgrid" width="88" height="88" patternUnits="userSpaceOnUse"><path d="M88 0H0V88" fill="none" stroke="#5b8bd6" stroke-opacity="0.07" stroke-width="2"/></pattern></defs>
+<rect width="2732" height="2732" fill="#060a14"/><rect width="2732" height="2732" fill="url(#sgrid)"/><rect width="2732" height="2732" fill="url(#sg)"/>
+<g transform="translate(1066 966) scale(0.586)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1430"/>
+      <stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0" stop-color="#a78bfa" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="shieldFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12234a"/>
+      <stop offset="1" stop-color="#0a1022"/>
+    </linearGradient>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#5b8bd6" stroke-opacity="0.10" stroke-width="2"/>
+    </pattern>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="sq"><rect width="1024" height="1024" rx="228"/></clipPath>
+  </defs>
+  <g clip-path="url(#sq)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <rect width="1024" height="1024" fill="url(#grid)"/>
+    <rect width="1024" height="1024" fill="url(#glowA)"/>
+    <rect width="1024" height="1024" fill="url(#glowB)"/>
+    <!-- circuit traces -->
+    <g fill="none" stroke="url(#edge)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+      <path d="M300 420H170V300"/>
+      <path d="M300 520H120"/>
+      <path d="M724 420H854V300"/>
+      <path d="M724 520H904"/>
+      <path d="M392 760 330 840H210"/>
+      <path d="M632 760 694 840H814"/>
+    </g>
+    <g fill="#0b1430" stroke="url(#edge)" stroke-width="12">
+      <circle cx="170" cy="290" r="26"/><circle cx="110" cy="520" r="26"/><circle cx="854" cy="290" r="26"/>
+      <circle cx="914" cy="520" r="26"/><circle cx="200" cy="840" r="26"/><circle cx="824" cy="840" r="26"/>
+    </g>
+    <!-- shield glow -->
+    <path d="M512 176 292 258v200c0 150 94 282 220 330 126-48 220-180 220-330V258z" fill="#22d3ee" opacity="0.35" filter="url(#blur)"/>
+    <!-- shield -->
+    <path d="M512 176 292 258v200c0 150 94 282 220 330 126-48 220-180 220-330V258z" fill="url(#shieldFill)" stroke="url(#edge)" stroke-width="26" stroke-linejoin="round"/>
+    <path d="M512 232 340 296v164c0 122 74 230 172 272" fill="none" stroke="#ffffff" stroke-opacity="0.10" stroke-width="10" stroke-linecap="round"/>
+    <!-- padlock -->
+    <path d="M440 468v-58a72 72 0 0 1 144 0v58" fill="none" stroke="#22d3ee" stroke-width="30" stroke-linecap="round"/>
+    <rect x="404" y="462" width="216" height="172" rx="30" fill="#22d3ee"/>
+    <rect x="404" y="462" width="216" height="172" rx="30" fill="url(#edge)" opacity="0.55"/>
+    <circle cx="512" cy="534" r="24" fill="#071023"/>
+    <path d="M512 548v44" stroke="#071023" stroke-width="22" stroke-linecap="round"/>
+  </g>
+</g>
+<text x="1366" y="1720" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="120" font-weight="700" fill="#e6eefc" letter-spacing="2">Cybersecurity</text>
+<text x="1366" y="1810" text-anchor="middle" font-family="Menlo, monospace" font-size="44" fill="#22d3ee" letter-spacing="10">LEARN · DEFEND · MASTER</text>
+</svg>

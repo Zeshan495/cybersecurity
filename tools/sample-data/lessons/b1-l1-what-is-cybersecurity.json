@@ -1,0 +1,33 @@
+{
+  "id": "b1-l1-what-is-cybersecurity",
+  "title": "What is Cybersecurity?",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": ["Define cybersecurity and why it matters", "Explain the **CIA triad**", "Recognise a phishing attempt"],
+  "blocks": [
+    { "type": "heading", "text": "Protecting what matters" },
+    { "type": "text", "md": "**Cybersecurity** is the practice of protecting systems, networks and data from digital attacks. It mixes *technology*, *processes* and *people*. Learn more at [OWASP](https://owasp.org)." },
+    { "type": "animation", "id": "cia-triad", "caption": "The CIA triad: the three goals every control supports." },
+    { "type": "list", "ordered": false, "items": ["**Confidentiality**: only the right people can read data", "**Integrity**: data isn't secretly changed", "**Availability**: systems work when needed"] },
+    { "type": "callout", "variant": "tip", "title": "Remember", "text": "Every security control maps to at least one letter of **C-I-A**." },
+    { "type": "callout", "variant": "warning", "title": "Legal note", "text": "Only test systems you own or are explicitly authorised to test." },
+    { "type": "heading", "text": "Phishing in action" },
+    { "type": "animation", "id": "phishing-flow", "caption": "How a phishing email steals credentials." },
+    { "type": "steps", "items": [ { "title": "Pause", "text": "Urgency is a red flag. Slow down." }, { "title": "Inspect", "text": "Check the sender domain and hover over links." }, { "title": "Report", "text": "Use your Report Phish button or tell IT." } ] },
+    { "type": "compare", "left": { "title": "Weak habits", "items": ["Reusing passwords", "Clicking unknown links", "Ignoring updates"] }, "right": { "title": "Strong habits", "items": ["Password manager + MFA", "Verify via a second channel", "Auto-update everything"] } },
+    { "type": "table", "headers": ["Attack", "Targets", "Main defence"], "rows": [["Phishing", "People", "Training + MFA"], ["Ransomware", "Availability", "Offline backups"], ["Data breach", "Confidentiality", "Encryption + access control"]] },
+    { "type": "code", "lang": "bash", "code": "# Check a file's integrity with a SHA-256 hash\nshasum -a 256 installer.dmg\n# Compare with the hash published by the vendor" },
+    { "type": "callout", "variant": "defense", "title": "Defense", "text": "Turn on MFA for email first. It protects the account that resets all others." },
+    { "type": "callout", "variant": "info", "title": "Did you know?", "text": "Most breaches involve a human element such as phishing or stolen credentials." }
+  ],
+  "keyTerms": [
+    { "term": "CIA triad", "definition": "Confidentiality, Integrity and Availability: the three core goals of information security." },
+    { "term": "Phishing", "definition": "A social-engineering attack using deceptive messages to steal credentials or deliver malware." },
+    { "term": "MFA", "definition": "Multi-factor authentication: proving identity with two or more different kinds of factor." }
+  ],
+  "quiz": [
+    { "q": "Which CIA principle is violated when a hacker *changes* bank balances?", "options": ["Confidentiality", "Integrity", "Availability", "Authentication"], "answer": 1, "explain": "Unauthorised modification breaks **integrity**." },
+    { "q": "A DDoS attack mainly harms…", "options": ["Confidentiality", "Integrity", "Availability", "Non-repudiation"], "answer": 2, "explain": "Flooding a service makes it unavailable." },
+    { "q": "What's the safest reaction to an urgent email asking you to log in via a link?", "options": ["Click quickly", "Reply with your password", "Go to the site directly / verify via another channel", "Forward it to friends"], "answer": 2, "explain": "Never log in via email links; navigate to the site yourself and report the email." }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "e2-l1-soc-siem",
+  "title": "SOC Operations & SIEM",
+  "level": "expert",
+  "minutes": 12,
+  "objectives": [
+    "Describe SOC roles and tiers",
+    "Explain the SIEM data pipeline and correlation",
+    "Write and tune detection logic",
+    "Measure SOC performance (MTTD, MTTR)"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **Security Operations Center (SOC)** monitors, detects and responds to threats around the clock. Its central tool is usually a **SIEM**, often paired with **SOAR** for automation and **EDR/XDR** for endpoint visibility."
+    },
+    {
+      "type": "animation",
+      "id": "siem-pipeline",
+      "caption": "Logs are collected, parsed, enriched and correlated into alerts that analysts triage."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Role",
+        "Responsibility"
+      ],
+      "rows": [
+        [
+          "Tier 1 analyst",
+          "Triage alerts, gather context, escalate"
+        ],
+        [
+          "Tier 2 / incident responder",
+          "Deep investigation, containment"
+        ],
+        [
+          "Tier 3 / threat hunter",
+          "Proactive hunting, advanced analysis"
+        ],
+        [
+          "Detection engineer",
+          "Build and tune detections as code"
+        ],
+        [
+          "SOC manager",
+          "Process, metrics, staffing"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Detection as code"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Sigma rule (vendor-neutral detection format) — illustrative\ntitle: Office Application Spawning Script Interpreter\nlogsource: { category: process_creation, product: windows }\ndetection:\n  parent:\n    ParentImage|endswith: [\"\\\\winword.exe\", \"\\\\excel.exe\"]\n  child:\n    Image|endswith: [\"\\\\powershell.exe\", \"\\\\cmd.exe\", \"\\\\wscript.exe\"]\n  condition: parent and child\nlevel: high\ntags: [attack.execution, attack.t1059]"
+    },
+    {
+      "type": "code",
+      "lang": "sql",
+      "code": "-- Example SIEM-style query: many failed logons followed by a success\nSELECT user, src_ip, COUNT(*) AS failures\nFROM auth_events\nWHERE outcome = 'failure' AND ts > now() - INTERVAL '15 minutes'\nGROUP BY user, src_ip\nHAVING COUNT(*) > 20;"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Metric",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "MTTD",
+          "Mean time to detect"
+        ],
+        [
+          "MTTR",
+          "Mean time to respond/recover"
+        ],
+        [
+          "Alert precision",
+          "True positives / all alerts"
+        ],
+        [
+          "Coverage",
+          "ATT&CK techniques with detections"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Alert fatigue",
+      "text": "Thousands of low-quality alerts lead to missed attacks. Tune noisy rules, enrich alerts with context, automate repetitive steps with SOAR, and add AI-assisted triage carefully (see the AI track)."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Practice",
+      "text": "Free tools like Wazuh, Elastic Security and Splunk’s free training, plus blue-team platforms (LetsDefend, Blue Team Labs Online, TryHackMe SOC paths) let you practice triage."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "SOC",
+      "definition": "Security Operations Center."
+    },
+    {
+      "term": "SIEM",
+      "definition": "Security Information and Event Management."
+    },
+    {
+      "term": "SOAR",
+      "definition": "Security Orchestration, Automation and Response."
+    },
+    {
+      "term": "XDR",
+      "definition": "Extended Detection and Response across endpoints, network, cloud and identity."
+    },
+    {
+      "term": "Sigma",
+      "definition": "Generic signature format for SIEM detections."
+    },
+    {
+      "term": "MTTD / MTTR",
+      "definition": "Mean time to detect / respond."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does a SIEM do?",
+      "options": [
+        "Collects, correlates and alerts on security events",
+        "Encrypts disks",
+        "Hosts websites",
+        "Writes malware"
+      ],
+      "answer": 0,
+      "explain": "Central visibility and correlation."
+    },
+    {
+      "q": "SOAR is used to…",
+      "options": [
+        "Write CVEs",
+        "Replace logs",
+        "Scan ports",
+        "Automate response workflows"
+      ],
+      "answer": 3,
+      "explain": "Playbooks automate repetitive steps."
+    },
+    {
+      "q": "Word spawning PowerShell is suspicious because…",
+      "options": [
+        "It is slow",
+        "It uses UDP",
+        "Word cannot run",
+        "It is a common malicious macro execution pattern"
+      ],
+      "answer": 3,
+      "explain": "Maps to ATT&CK T1059."
+    },
+    {
+      "q": "Alert fatigue is reduced by…",
+      "options": [
+        "Tuning, enrichment and automation",
+        "Adding more noisy rules",
+        "Turning off the SIEM",
+        "Ignoring alerts"
+      ],
+      "answer": 0,
+      "explain": "Quality over quantity."
+    },
+    {
+      "q": "MTTD measures…",
+      "options": [
+        "How fast threats are detected",
+        "Disk speed",
+        "Patch count",
+        "Number of analysts"
+      ],
+      "answer": 0,
+      "explain": "Mean time to detect."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "b2-l2-networking-basics",
+  "title": "Networking Basics: IP, MAC, Ports & Routers",
+  "level": "beginner",
+  "minutes": 11,
+  "objectives": [
+    "Explain IP addresses (IPv4/IPv6) and private vs public addresses",
+    "Describe MAC addresses, switches and routers",
+    "Understand ports and why they matter to security",
+    "Follow a packet from your laptop to a website"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **network** is computers talking to each other. The **internet** is a network of networks. Data travels in small chunks called **packets**."
+    },
+    {
+      "type": "heading",
+      "text": "Addresses"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Address",
+        "Example",
+        "Used for"
+      ],
+      "rows": [
+        [
+          "IPv4",
+          "192.168.1.20",
+          "Identifying a device on a network (32-bit, ~4.3 billion addresses)"
+        ],
+        [
+          "IPv6",
+          "2001:db8::1",
+          "Newer, 128-bit, practically unlimited addresses"
+        ],
+        [
+          "MAC address",
+          "a4:83:e7:12:34:56",
+          "Identifying a network card on the local network"
+        ],
+        [
+          "Port",
+          "443",
+          "Identifying which program/service on a device should receive the data"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "Private ranges like `10.x.x.x`, `172.16–31.x.x` and `192.168.x.x` are used inside homes and offices. Your router uses **NAT** to share one public IP address among all devices at home."
+    },
+    {
+      "type": "heading",
+      "text": "Devices on the path"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Switch** — connects devices on the same local network using MAC addresses.",
+        "**Router** — moves packets between networks using IP addresses.",
+        "**Access point** — gives Wi-Fi access to the local network.",
+        "**Firewall** — decides which traffic is allowed."
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "packet-journey",
+      "caption": "A packet is wrapped in headers (encapsulation) on the way down and unwrapped on the way up at the destination."
+    },
+    {
+      "type": "heading",
+      "text": "Ports and services"
+    },
+    {
+      "type": "text",
+      "md": "An IP address gets data to the right *house*; a **port** gets it to the right *room*. A web server listens on port 443 (HTTPS), SSH on 22. An **open port** means a program is listening and reachable — every open port is part of your attack surface."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# See your own network configuration (safe, read-only)\n# macOS / Linux\nifconfig        # or: ip addr\n# Windows\nipconfig /all\n\n# Which programs are listening on your own machine?\n# macOS / Linux\nlsof -i -P | grep LISTEN\n# Windows\nnetstat -ano | findstr LISTENING"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Security takeaway",
+      "text": "Close services you do not need, keep the router firmware updated, change default router passwords and disable remote admin on home routers."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "IP address",
+      "definition": "Numeric address identifying a device on a network."
+    },
+    {
+      "term": "MAC address",
+      "definition": "Hardware address of a network interface, used on the local network."
+    },
+    {
+      "term": "Port",
+      "definition": "A number (0–65535) identifying a service on a device."
+    },
+    {
+      "term": "NAT",
+      "definition": "Network Address Translation: many private devices share one public IP."
+    },
+    {
+      "term": "Router",
+      "definition": "Forwards packets between different networks."
+    },
+    {
+      "term": "Packet",
+      "definition": "A small unit of data sent across a network with headers and payload."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which address is private (not routable on the internet)?",
+      "options": [
+        "8.8.8.8",
+        "1.1.1.1",
+        "192.168.1.10",
+        "142.250.1.1"
+      ],
+      "answer": 2,
+      "explain": "192.168.0.0/16 is a private range."
+    },
+    {
+      "q": "What does a port number identify?",
+      "options": [
+        "The physical cable",
+        "A specific service/program on a device",
+        "The country",
+        "The MAC vendor"
+      ],
+      "answer": 1,
+      "explain": "Ports direct traffic to the right application."
+    },
+    {
+      "q": "Which device forwards packets between different networks?",
+      "options": [
+        "Switch",
+        "Hub",
+        "Keyboard",
+        "Router"
+      ],
+      "answer": 3,
+      "explain": "Routers work with IP addresses between networks."
+    },
+    {
+      "q": "Why are open ports a security concern?",
+      "options": [
+        "Each one is a reachable service an attacker could target",
+        "They waste electricity",
+        "They slow Wi-Fi",
+        "They are illegal"
+      ],
+      "answer": 0,
+      "explain": "Every listening service increases the attack surface."
+    },
+    {
+      "q": "How many bits is an IPv6 address?",
+      "options": [
+        "32",
+        "64",
+        "128",
+        "256"
+      ],
+      "answer": 2,
+      "explain": "IPv6 uses 128-bit addresses."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "id": "i2-l2-asymmetric",
+  "title": "Asymmetric Encryption & Digital Signatures",
+  "level": "intermediate",
+  "minutes": 11,
+  "objectives": [
+    "Explain public/private key pairs",
+    "Describe encryption vs signing",
+    "Understand key exchange (Diffie-Hellman)",
+    "Recognize RSA, ECC and post-quantum algorithms"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Asymmetric (public-key) cryptography** uses a pair of mathematically linked keys. The **public key** can be shared with the world; the **private key** never leaves its owner."
+    },
+    {
+      "type": "animation",
+      "id": "asymmetric-encryption",
+      "caption": "Anyone can lock a message with Bob’s public key, but only Bob’s private key unlocks it. Signing works in reverse."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Encryption (confidentiality)",
+        "items": [
+          "Encrypt with recipient’s PUBLIC key",
+          "Only recipient’s PRIVATE key decrypts",
+          "Solves \"how do I send a secret\""
+        ]
+      },
+      "right": {
+        "title": "Digital signature (integrity + authenticity)",
+        "items": [
+          "Sign with your PRIVATE key",
+          "Anyone verifies with your PUBLIC key",
+          "Proves who sent it and that it was not changed (non-repudiation)"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Key exchange"
+    },
+    {
+      "type": "text",
+      "md": "Asymmetric crypto is slow, so in practice it is used to **agree on a symmetric key**. **(EC)Diffie-Hellman** lets two parties create a shared secret over a public channel. With **ephemeral** keys (ECDHE), each session gets a fresh key — this is **forward secrecy**: stealing the server key later cannot decrypt old traffic."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Algorithm",
+        "Use",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "RSA (2048+ bits)",
+          "Encryption, signatures",
+          "Widely used, large keys"
+        ],
+        [
+          "ECDSA / Ed25519",
+          "Signatures",
+          "Smaller, faster keys"
+        ],
+        [
+          "ECDHE / X25519",
+          "Key exchange",
+          "Forward secrecy"
+        ],
+        [
+          "ML-KEM (Kyber), ML-DSA (Dilithium)",
+          "Post-quantum KEM / signatures",
+          "NIST standards (FIPS 203/204), rolling out now"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Quantum threat",
+      "text": "A large quantum computer could break RSA and ECC. \"Harvest now, decrypt later\" attacks store encrypted traffic today. Browsers and messaging apps are already adopting hybrid post-quantum key exchange."
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Generate an SSH key pair (safe, defensive)\nssh-keygen -t ed25519 -C \"laptop-2026\"\n# id_ed25519      -> PRIVATE key (keep secret, chmod 600)\n# id_ed25519.pub  -> PUBLIC key (copy to servers)"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Protect private keys",
+      "text": "Store them in hardware (Secure Enclave, TPM, YubiKey, HSM) when possible, protect them with a passphrase, and rotate them if a device is lost."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Public key",
+      "definition": "Shareable key used to encrypt to someone or verify their signatures."
+    },
+    {
+      "term": "Private key",
+      "definition": "Secret key used to decrypt or sign."
+    },
+    {
+      "term": "Digital signature",
+      "definition": "Cryptographic proof of origin and integrity."
+    },
+    {
+      "term": "Diffie-Hellman",
+      "definition": "Method for two parties to derive a shared secret over a public channel."
+    },
+    {
+      "term": "Forward secrecy",
+      "definition": "Compromise of long-term keys does not expose past sessions."
+    },
+    {
+      "term": "Post-quantum cryptography",
+      "definition": "Algorithms believed to resist quantum computer attacks."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "To send Bob a secret, you encrypt with…",
+      "options": [
+        "Your private key",
+        "A hash",
+        "Bob’s private key",
+        "Bob’s public key"
+      ],
+      "answer": 3,
+      "explain": "Only Bob’s private key can decrypt it."
+    },
+    {
+      "q": "A digital signature is created with…",
+      "options": [
+        "The signer’s public key",
+        "The signer’s private key",
+        "A shared password",
+        "The recipient’s public key"
+      ],
+      "answer": 1,
+      "explain": "Sign with private, verify with public."
+    },
+    {
+      "q": "Forward secrecy ensures…",
+      "options": [
+        "Faster encryption",
+        "No certificates needed",
+        "Past sessions stay safe even if the long-term key leaks later",
+        "Passwords are hashed"
+      ],
+      "answer": 2,
+      "explain": "Ephemeral keys protect past traffic."
+    },
+    {
+      "q": "Why combine asymmetric and symmetric crypto?",
+      "options": [
+        "To save disk space",
+        "Symmetric is insecure",
+        "It is required by HTTP",
+        "Asymmetric is slow, so it is used to agree on a fast symmetric key"
+      ],
+      "answer": 3,
+      "explain": "Hybrid systems get the best of both."
+    },
+    {
+      "q": "ML-KEM is…",
+      "options": [
+        "A hash function",
+        "A NIST post-quantum key encapsulation standard",
+        "A firewall",
+        "A malware family"
+      ],
+      "answer": 1,
+      "explain": "Standardized in FIPS 203."
+    }
+  ]
+}

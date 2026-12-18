@@ -1,0 +1,176 @@
+{
+  "id": "a1-l6-ssrf-misconfig-integrity",
+  "title": "SSRF, Misconfiguration, Integrity & Error Handling",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Explain SSRF and why cloud metadata is a target",
+    "Recognize common security misconfigurations",
+    "Understand insecure deserialization and integrity failures",
+    "Handle exceptional conditions safely (fail closed)"
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Server-Side Request Forgery (SSRF)"
+    },
+    {
+      "type": "text",
+      "md": "SSRF happens when an app fetches a URL supplied by the user (image import, webhook, PDF render) and the attacker points it at **internal** addresses the server can reach but they cannot — internal admin panels or the cloud **instance metadata service** that can hand out credentials."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: fetch any URL the user gives\nrequests.get(request.json[\"url\"])\n\n# SAFER: allow-list schemes/hosts, resolve and block internal ranges,\n# disable redirects, and run fetchers in an isolated network segment\nALLOWED_HOSTS = {\"images.partner.example\"}\nu = urlparse(url)\nif u.scheme != \"https\" or u.hostname not in ALLOWED_HOSTS:\n    abort(400)\nrequests.get(url, allow_redirects=False, timeout=5)"
+    },
+    {
+      "type": "animation",
+      "id": "firewall-filter",
+      "caption": "Egress rules stop a URL-fetching service from reaching internal addresses and metadata endpoints."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Cloud metadata",
+      "text": "Use IMDSv2 on AWS (session tokens, hop limit), least-privilege instance roles, and egress firewall rules blocking internal ranges from fetcher services."
+    },
+    {
+      "type": "heading",
+      "text": "Security misconfiguration"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Default credentials and sample apps left enabled",
+        "Directory listing and verbose stack traces in production",
+        "Public cloud storage buckets",
+        "Unnecessary HTTP methods, ports or debug endpoints",
+        "Missing security headers",
+        "Overly permissive CORS"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Integrity failures & insecure deserialization"
+    },
+    {
+      "type": "text",
+      "md": "Deserializing untrusted data with formats that can instantiate arbitrary objects (Python pickle, Java native serialization, unsafe YAML loaders) may let attackers trigger code execution. Integrity failures also include auto-updates or CI/CD pipelines that accept unsigned code."
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: untrusted bytes into pickle\ndata = pickle.loads(request.data)\n\n# SECURE: data-only format + schema validation\ndata = json.loads(request.data)\nOrderSchema().load(data)\n\n# YAML: use the safe loader\nconfig = yaml.safe_load(text)"
+    },
+    {
+      "type": "heading",
+      "text": "Mishandling exceptional conditions"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Fail open",
+        "items": [
+          "Auth service times out → user let in",
+          "Exception reveals stack trace and SQL",
+          "Partial transaction left half-applied"
+        ]
+      },
+      "right": {
+        "title": "Fail closed",
+        "items": [
+          "Errors deny access by default",
+          "Generic message to user, details in secure logs",
+          "Transactions roll back on error",
+          "Resource limits and timeouts everywhere"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "SSRF",
+      "definition": "Server-Side Request Forgery: making the server send requests to unintended destinations."
+    },
+    {
+      "term": "IMDS",
+      "definition": "Instance Metadata Service in cloud VMs."
+    },
+    {
+      "term": "Deserialization",
+      "definition": "Turning bytes back into objects."
+    },
+    {
+      "term": "Misconfiguration",
+      "definition": "Insecure settings, defaults or missing hardening."
+    },
+    {
+      "term": "Fail closed",
+      "definition": "On error, default to the secure (deny) state."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "SSRF lets an attacker…",
+      "options": [
+        "Run scripts in a user’s browser",
+        "Crack passwords",
+        "Make the server send requests to internal resources",
+        "Jam Wi-Fi"
+      ],
+      "answer": 2,
+      "explain": "The server becomes the attacker’s proxy."
+    },
+    {
+      "q": "Why is the cloud metadata service an SSRF target?",
+      "options": [
+        "It hosts the website",
+        "It can return temporary cloud credentials",
+        "It stores logs",
+        "It is public"
+      ],
+      "answer": 1,
+      "explain": "Credentials enable cloud takeover."
+    },
+    {
+      "q": "Safer alternative to pickle for untrusted data?",
+      "options": [
+        "marshal",
+        "JSON with schema validation",
+        "eval",
+        "exec"
+      ],
+      "answer": 1,
+      "explain": "JSON is data-only."
+    },
+    {
+      "q": "An auth timeout that lets users in is an example of…",
+      "options": [
+        "Failing open",
+        "Failing closed",
+        "Defense in depth",
+        "Least privilege"
+      ],
+      "answer": 0,
+      "explain": "Secure systems fail closed."
+    },
+    {
+      "q": "Showing stack traces to users is a…",
+      "options": [
+        "Feature",
+        "Security misconfiguration / information disclosure",
+        "Requirement",
+        "Encryption method"
+      ],
+      "answer": 1,
+      "explain": "Leaks internal details useful to attackers."
+    }
+  ]
+}

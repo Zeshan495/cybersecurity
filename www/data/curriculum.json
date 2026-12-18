@@ -1,0 +1,578 @@
+{
+  "app": "Cybersecurity",
+  "version": "1.0.0",
+  "levels": [
+    {
+      "id": "beginner",
+      "title": "Beginner",
+      "color": "#22d3ee",
+      "icon": "shield",
+      "description": "Start from zero: what cybersecurity is, how computers and the internet work, and how to protect yourself from everyday threats.",
+      "modules": [
+        {
+          "id": "b1-foundations",
+          "title": "Foundations of Security",
+          "summary": "What cybersecurity means, the CIA triad, and who attacks what and why.",
+          "lessons": [
+            {
+              "id": "b1-l1-what-is-cybersecurity",
+              "title": "What Is Cybersecurity?",
+              "minutes": 8
+            },
+            {
+              "id": "b1-l2-cia-triad",
+              "title": "The CIA Triad",
+              "minutes": 8
+            },
+            {
+              "id": "b1-l3-threats-actors-attack-surface",
+              "title": "Threats, Threat Actors & Attack Surface",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "b2-how-it-works",
+          "title": "How Computers & the Internet Work",
+          "summary": "The technical basics every security learner needs: operating systems, networks, IP, ports, DNS and HTTP(S).",
+          "lessons": [
+            {
+              "id": "b2-l1-how-computers-work",
+              "title": "How Computers Work (for Security)",
+              "minutes": 9
+            },
+            {
+              "id": "b2-l2-networking-basics",
+              "title": "Networking Basics: IP, MAC, Ports & Routers",
+              "minutes": 11
+            },
+            {
+              "id": "b2-l3-dns",
+              "title": "DNS: The Internet’s Phone Book",
+              "minutes": 9
+            },
+            {
+              "id": "b2-l4-http-https",
+              "title": "HTTP & HTTPS: How the Web Talks",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "b3-personal-security",
+          "title": "Protecting Yourself",
+          "summary": "Passwords, MFA, phishing, malware, safe browsing, device security, backups and privacy.",
+          "lessons": [
+            {
+              "id": "b3-l1-passwords-managers",
+              "title": "Passwords & Password Managers",
+              "minutes": 9
+            },
+            {
+              "id": "b3-l2-mfa",
+              "title": "Multi-Factor Authentication (MFA)",
+              "minutes": 8
+            },
+            {
+              "id": "b3-l3-phishing-social-engineering",
+              "title": "Phishing & Social Engineering",
+              "minutes": 10
+            },
+            {
+              "id": "b3-l4-malware-types",
+              "title": "Malware Types Explained",
+              "minutes": 10
+            },
+            {
+              "id": "b3-l5-safe-browsing-wifi",
+              "title": "Safe Browsing & Wi‑Fi Security",
+              "minutes": 8
+            },
+            {
+              "id": "b3-l6-device-phone-security",
+              "title": "Device & Phone Security",
+              "minutes": 9
+            },
+            {
+              "id": "b3-l7-backups-ransomware",
+              "title": "Backups & Ransomware Resilience",
+              "minutes": 8
+            },
+            {
+              "id": "b3-l8-privacy-basics",
+              "title": "Privacy Basics & Your Digital Footprint",
+              "minutes": 8
+            }
+          ]
+        },
+        {
+          "id": "b4-first-tools",
+          "title": "Your First Security Skills",
+          "summary": "The command line and the ethics and lab setup every learner needs.",
+          "lessons": [
+            {
+              "id": "b4-l1-linux-command-line",
+              "title": "Linux & the Command Line for Security",
+              "minutes": 12
+            },
+            {
+              "id": "b4-l2-ethics-labs",
+              "title": "Ethics, Law & Building a Home Lab",
+              "minutes": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intermediate",
+      "title": "Intermediate",
+      "color": "#a78bfa",
+      "icon": "lock",
+      "description": "Go deeper into networking, cryptography, network defense, identity, system hardening, logging and security frameworks.",
+      "modules": [
+        {
+          "id": "i1-networking-deep",
+          "title": "Networking Deep Dive",
+          "summary": "OSI and TCP/IP models, TCP vs UDP, and the ports and protocols you will meet daily.",
+          "lessons": [
+            {
+              "id": "i1-l1-osi-tcpip",
+              "title": "The OSI & TCP/IP Models",
+              "minutes": 11
+            },
+            {
+              "id": "i1-l2-tcp-udp",
+              "title": "TCP Handshake, UDP & Connection States",
+              "minutes": 10
+            },
+            {
+              "id": "i1-l3-ports-protocols",
+              "title": "Common Ports & Protocols",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "i2-cryptography",
+          "title": "Cryptography",
+          "summary": "Symmetric and asymmetric encryption, hashing, salting, TLS and PKI.",
+          "lessons": [
+            {
+              "id": "i2-l1-symmetric",
+              "title": "Crypto Basics & Symmetric Encryption",
+              "minutes": 10
+            },
+            {
+              "id": "i2-l2-asymmetric",
+              "title": "Asymmetric Encryption & Digital Signatures",
+              "minutes": 11
+            },
+            {
+              "id": "i2-l3-hashing-salting",
+              "title": "Hashing, Salting & Password Storage",
+              "minutes": 10
+            },
+            {
+              "id": "i2-l4-tls-pki",
+              "title": "TLS, Certificates & PKI",
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "id": "i3-network-defense",
+          "title": "Network Attacks & Defenses",
+          "summary": "Firewalls, IDS/IPS, VPNs, man-in-the-middle and DDoS.",
+          "lessons": [
+            {
+              "id": "i3-l1-firewalls",
+              "title": "Firewalls & Network Segmentation",
+              "minutes": 10
+            },
+            {
+              "id": "i3-l2-ids-ips",
+              "title": "Intrusion Detection & Prevention (IDS/IPS)",
+              "minutes": 9
+            },
+            {
+              "id": "i3-l3-vpns",
+              "title": "VPNs & Secure Remote Access",
+              "minutes": 9
+            },
+            {
+              "id": "i3-l4-mitm",
+              "title": "Man-in-the-Middle Attacks",
+              "minutes": 10
+            },
+            {
+              "id": "i3-l5-ddos",
+              "title": "DoS & DDoS Attacks",
+              "minutes": 9
+            }
+          ]
+        },
+        {
+          "id": "i4-systems-identity",
+          "title": "Identity, Hardening & Logging",
+          "summary": "IAM, Windows and Linux hardening, and the logs that let you see attacks.",
+          "lessons": [
+            {
+              "id": "i4-l1-iam",
+              "title": "Identity & Access Management (IAM)",
+              "minutes": 11
+            },
+            {
+              "id": "i4-l2-windows-hardening",
+              "title": "Windows & Active Directory Hardening",
+              "minutes": 11
+            },
+            {
+              "id": "i4-l3-linux-hardening",
+              "title": "Linux Server Hardening",
+              "minutes": 10
+            },
+            {
+              "id": "i4-l4-logging",
+              "title": "Logging & Monitoring Basics",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "i5-security-programs",
+          "title": "Vulnerability Management & Frameworks",
+          "summary": "CVE, CVSS, patching programs, and NIST CSF 2.0, ISO 27001 and CIS Controls.",
+          "lessons": [
+            {
+              "id": "i5-l1-vuln-management",
+              "title": "Vulnerability Management, CVE & CVSS",
+              "minutes": 11
+            },
+            {
+              "id": "i5-l2-frameworks",
+              "title": "Security Frameworks: NIST CSF 2.0, ISO 27001 & CIS Controls",
+              "minutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "advanced",
+      "title": "Advanced",
+      "color": "#f472b6",
+      "icon": "bug",
+      "description": "Web and API security with the OWASP Top 10, memory corruption, penetration testing methodology, cloud, containers, mobile and wireless security.",
+      "modules": [
+        {
+          "id": "a1-web-security",
+          "title": "Web Application Security",
+          "summary": "OWASP Top 10 (2025) with vulnerable-vs-secure code for each major class.",
+          "lessons": [
+            {
+              "id": "a1-l1-owasp-top10",
+              "title": "Web Security Fundamentals & the OWASP Top 10",
+              "minutes": 11
+            },
+            {
+              "id": "a1-l2-sql-injection",
+              "title": "Injection: SQL, Command & More",
+              "minutes": 12
+            },
+            {
+              "id": "a1-l3-xss",
+              "title": "Cross-Site Scripting (XSS)",
+              "minutes": 11
+            },
+            {
+              "id": "a1-l4-csrf",
+              "title": "Cross-Site Request Forgery (CSRF) & Clickjacking",
+              "minutes": 9
+            },
+            {
+              "id": "a1-l5-access-control-auth",
+              "title": "Broken Access Control & Authentication Failures",
+              "minutes": 12
+            },
+            {
+              "id": "a1-l6-ssrf-misconfig-integrity",
+              "title": "SSRF, Misconfiguration, Integrity & Error Handling",
+              "minutes": 12
+            },
+            {
+              "id": "a1-l7-api-security",
+              "title": "API Security",
+              "minutes": 11
+            }
+          ]
+        },
+        {
+          "id": "a2-systems-security",
+          "title": "Systems & Exploitation Concepts",
+          "summary": "Memory corruption concepts and modern exploit mitigations.",
+          "lessons": [
+            {
+              "id": "a2-l1-memory-corruption",
+              "title": "Memory Corruption & Exploit Mitigations",
+              "minutes": 13
+            }
+          ]
+        },
+        {
+          "id": "a3-offensive-methodology",
+          "title": "Penetration Testing Methodology",
+          "summary": "How professional, authorized security testing works and the tools testers use.",
+          "lessons": [
+            {
+              "id": "a3-l1-pentest-methodology",
+              "title": "Penetration Testing Methodology & Ethics",
+              "minutes": 12
+            },
+            {
+              "id": "a3-l2-security-tooling",
+              "title": "Security Tooling Overview: Nmap, Wireshark, Burp & More",
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "id": "a4-platforms",
+          "title": "Cloud, Containers, Mobile & Wireless",
+          "summary": "Securing modern platforms: cloud shared responsibility, Kubernetes, mobile apps and Wi-Fi.",
+          "lessons": [
+            {
+              "id": "a4-l1-cloud-security",
+              "title": "Cloud Security & Shared Responsibility",
+              "minutes": 12
+            },
+            {
+              "id": "a4-l2-containers-kubernetes",
+              "title": "Container & Kubernetes Security",
+              "minutes": 12
+            },
+            {
+              "id": "a4-l3-mobile-security",
+              "title": "Mobile App Security (Android & iOS)",
+              "minutes": 11
+            },
+            {
+              "id": "a4-l4-wireless-security",
+              "title": "Wireless Security: Wi‑Fi, Bluetooth & RF",
+              "minutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "expert",
+      "title": "Expert",
+      "color": "#f59e0b",
+      "icon": "crown",
+      "description": "Think like a security leader: threat modeling, ATT&CK, threat intelligence, SOC, incident response, forensics, malware analysis, zero trust, DevSecOps, GRC and careers.",
+      "modules": [
+        {
+          "id": "e1-threat-understanding",
+          "title": "Understanding Adversaries",
+          "summary": "Threat modeling, the Cyber Kill Chain, MITRE ATT&CK and threat intelligence.",
+          "lessons": [
+            {
+              "id": "e1-l1-threat-modeling",
+              "title": "Threat Modeling with STRIDE",
+              "minutes": 12
+            },
+            {
+              "id": "e1-l2-kill-chain-attack",
+              "title": "Cyber Kill Chain & MITRE ATT&CK",
+              "minutes": 12
+            },
+            {
+              "id": "e1-l3-threat-intelligence",
+              "title": "Cyber Threat Intelligence",
+              "minutes": 11
+            }
+          ]
+        },
+        {
+          "id": "e2-detection-response",
+          "title": "Detection & Response",
+          "summary": "SOC operations, SIEM, threat hunting, incident response, forensics and malware analysis.",
+          "lessons": [
+            {
+              "id": "e2-l1-soc-siem",
+              "title": "SOC Operations & SIEM",
+              "minutes": 12
+            },
+            {
+              "id": "e2-l2-incident-response",
+              "title": "Incident Response",
+              "minutes": 12
+            },
+            {
+              "id": "e2-l3-digital-forensics",
+              "title": "Digital Forensics Fundamentals",
+              "minutes": 11
+            },
+            {
+              "id": "e2-l4-malware-analysis",
+              "title": "Malware Analysis Concepts",
+              "minutes": 12
+            },
+            {
+              "id": "e2-l5-threat-hunting",
+              "title": "Threat Hunting",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "e3-architecture",
+          "title": "Security Architecture & Engineering",
+          "summary": "Red/blue/purple teaming, zero trust, defense in depth and DevSecOps with supply-chain security.",
+          "lessons": [
+            {
+              "id": "e3-l1-red-blue-purple",
+              "title": "Red, Blue & Purple Teaming",
+              "minutes": 10
+            },
+            {
+              "id": "e3-l2-zero-trust",
+              "title": "Zero Trust Architecture",
+              "minutes": 12
+            },
+            {
+              "id": "e3-l3-defense-in-depth",
+              "title": "Defense in Depth & Security Architecture",
+              "minutes": 10
+            },
+            {
+              "id": "e3-l4-devsecops-supply-chain",
+              "title": "DevSecOps & Software Supply Chain Security",
+              "minutes": 13
+            }
+          ]
+        },
+        {
+          "id": "e4-leadership",
+          "title": "Governance, Risk & Career",
+          "summary": "GRC, privacy law and building your cybersecurity career.",
+          "lessons": [
+            {
+              "id": "e4-l1-grc-privacy-law",
+              "title": "Governance, Risk, Compliance & Privacy Law",
+              "minutes": 12
+            },
+            {
+              "id": "e4-l2-careers-certifications",
+              "title": "Career Roadmap & Certifications",
+              "minutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-security",
+      "title": "Cybersecurity with AI",
+      "color": "#34d399",
+      "icon": "cpu",
+      "description": "How AI is used to defend, how AI systems are attacked, and how to secure LLMs and AI agents — plus AI governance.",
+      "modules": [
+        {
+          "id": "ai1-ai-for-defense",
+          "title": "AI for Defense",
+          "summary": "ML fundamentals for security people, ML-based threat detection and AI in the SOC.",
+          "lessons": [
+            {
+              "id": "ai1-l1-ai-ml-fundamentals",
+              "title": "AI & ML Fundamentals for Security People",
+              "minutes": 11
+            },
+            {
+              "id": "ai1-l2-ml-threat-detection",
+              "title": "Machine Learning for Threat & Anomaly Detection",
+              "minutes": 11
+            },
+            {
+              "id": "ai1-l3-ai-in-the-soc",
+              "title": "AI in the SOC: Copilots, Agents & Human-in-the-Loop",
+              "minutes": 11
+            }
+          ]
+        },
+        {
+          "id": "ai2-llm-security",
+          "title": "LLM & Agent Security",
+          "summary": "OWASP Top 10 for LLM Applications, prompt injection, jailbreaks and guardrails, and securing AI agents.",
+          "lessons": [
+            {
+              "id": "ai2-l1-owasp-llm-top10",
+              "title": "LLM Security & the OWASP Top 10 for LLM Applications",
+              "minutes": 12
+            },
+            {
+              "id": "ai2-l2-prompt-injection",
+              "title": "Prompt Injection: Direct & Indirect",
+              "minutes": 12
+            },
+            {
+              "id": "ai2-l3-jailbreaks-guardrails",
+              "title": "Jailbreaks, Guardrails & AI Red Teaming",
+              "minutes": 10
+            },
+            {
+              "id": "ai2-l4-securing-ai-agents",
+              "title": "Securing AI Agents & Tool Use (incl. MCP)",
+              "minutes": 12
+            }
+          ]
+        },
+        {
+          "id": "ai3-attacks-on-ml",
+          "title": "Attacks on Machine Learning",
+          "summary": "Adversarial examples, data poisoning, model supply chain and model privacy attacks.",
+          "lessons": [
+            {
+              "id": "ai3-l1-adversarial-ml",
+              "title": "Adversarial Machine Learning & Evasion",
+              "minutes": 11
+            },
+            {
+              "id": "ai3-l2-data-poisoning-supply-chain",
+              "title": "Data Poisoning & the AI Supply Chain",
+              "minutes": 11
+            },
+            {
+              "id": "ai3-l3-model-privacy",
+              "title": "Model Privacy: Membership Inference, Extraction & Data Leakage",
+              "minutes": 10
+            }
+          ]
+        },
+        {
+          "id": "ai4-ai-threats-governance",
+          "title": "AI-Powered Threats & Governance",
+          "summary": "Deepfakes and AI-enhanced social engineering, AI governance, and using AI safely as a defender.",
+          "lessons": [
+            {
+              "id": "ai4-l1-deepfakes-ai-phishing",
+              "title": "Deepfakes & AI-Powered Social Engineering",
+              "minutes": 11
+            },
+            {
+              "id": "ai4-l2-ai-governance",
+              "title": "AI Governance: NIST AI RMF, ISO 42001 & the EU AI Act",
+              "minutes": 12
+            },
+            {
+              "id": "ai4-l3-using-ai-safely-defender",
+              "title": "Using AI Safely as a Defender",
+              "minutes": 10
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

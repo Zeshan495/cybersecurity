@@ -1,0 +1,203 @@
+{
+  "id": "ai2-l4-securing-ai-agents",
+  "title": "Securing AI Agents & Tool Use (incl. MCP)",
+  "level": "ai-security",
+  "minutes": 12,
+  "objectives": [
+    "Describe the agent attack surface: tools, memory, identity, multi-agent communication",
+    "Apply least privilege and approval gates to agents",
+    "Secure tool integrations such as Model Context Protocol (MCP) servers",
+    "Monitor and audit agent behavior"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "AI **agents** plan, call tools, browse, write code, read email and remember. That power means a single successful prompt injection or a malicious tool can lead to real-world actions. Securing agents is one of the fastest-growing areas of security."
+    },
+    {
+      "type": "animation",
+      "id": "ai-soc-agent",
+      "caption": "An agent proposes actions; a policy layer and a human approve impactful ones, and everything is logged."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Attack surface",
+        "Threat",
+        "Control"
+      ],
+      "rows": [
+        [
+          "Tools / plugins",
+          "Tool misuse, over-broad permissions",
+          "Minimal tool sets, scoped credentials, argument validation"
+        ],
+        [
+          "Untrusted inputs",
+          "Indirect prompt injection (goal hijack)",
+          "Content isolation, approvals, monitoring"
+        ],
+        [
+          "Memory",
+          "Memory/context poisoning that persists across sessions",
+          "Memory review, provenance, expiry"
+        ],
+        [
+          "Identity",
+          "Agent inherits user’s full privileges",
+          "Dedicated agent identities, short-lived tokens, delegation limits"
+        ],
+        [
+          "Tool supply chain (MCP servers, plugins)",
+          "Malicious or compromised tool, misleading tool descriptions",
+          "Vetted sources, pinned versions, review tool descriptions, sandboxing"
+        ],
+        [
+          "Code execution",
+          "Agent runs harmful code",
+          "Sandboxed containers/VMs, no secrets, network egress limits"
+        ],
+        [
+          "Multi-agent",
+          "Spoofed or poisoned agent messages",
+          "Authenticated channels, trust levels between agents"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "MCP in one paragraph"
+    },
+    {
+      "type": "text",
+      "md": "The **Model Context Protocol (MCP)** is an open standard that lets AI applications connect to external tools and data sources through \"servers.\" It makes integration easy — which also means any MCP server you install effectively becomes code and instructions your agent will trust. Treat MCP servers like third-party software dependencies."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Inventory",
+          "text": "Know every agent, its tools, data access and owner."
+        },
+        {
+          "title": "Least privilege",
+          "text": "Read-only by default; separate identities per agent."
+        },
+        {
+          "title": "Approval gates",
+          "text": "Human confirmation for send, delete, pay, publish, permission changes."
+        },
+        {
+          "title": "Sandbox",
+          "text": "Run code and browsing in isolated environments."
+        },
+        {
+          "title": "Validate",
+          "text": "Check tool arguments against allow-lists and schemas in code."
+        },
+        {
+          "title": "Log everything",
+          "text": "Prompts, tool calls, approvals, results — sent to the SIEM."
+        },
+        {
+          "title": "Kill switch",
+          "text": "Ability to halt an agent and revoke its credentials quickly."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# Policy gate in code (not in the prompt)\nHIGH_RISK = {\"send_email\", \"delete_record\", \"make_payment\", \"change_permissions\"}\n\ndef execute_tool(call, user):\n    if call.name not in user.allowed_tools:\n        raise PermissionError(\"tool not allowed\")\n    validate_schema(call)                       # strict argument validation\n    if call.name in HIGH_RISK and not ask_user_to_approve(user, call):\n        return \"Action declined by user\"\n    audit_log(user, call)\n    return TOOLS[call.name](**call.args)"
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Golden rule",
+      "text": "An agent should never be able to do more than the human it acts for, and for irreversible actions it should ask that human first."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "AI agent",
+      "definition": "LLM-driven system that plans and executes actions with tools."
+    },
+    {
+      "term": "MCP",
+      "definition": "Model Context Protocol: open standard connecting AI apps to tools and data."
+    },
+    {
+      "term": "Goal hijacking",
+      "definition": "Redirecting an agent’s objective through injected instructions."
+    },
+    {
+      "term": "Memory poisoning",
+      "definition": "Planting false or malicious data in an agent’s persistent memory."
+    },
+    {
+      "term": "Approval gate",
+      "definition": "Required human confirmation before an action executes."
+    },
+    {
+      "term": "Kill switch",
+      "definition": "Mechanism to immediately stop an agent."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where should permission checks for agent tool calls be enforced?",
+      "options": [
+        "In the system prompt only",
+        "In deterministic code outside the model",
+        "In the user message",
+        "Nowhere"
+      ],
+      "answer": 1,
+      "explain": "Models can be manipulated; code is reliable."
+    },
+    {
+      "q": "How should you treat a newly installed MCP server?",
+      "options": [
+        "As fully trusted",
+        "Ignore it",
+        "Like a third-party dependency: vet, pin, sandbox and limit",
+        "Give it admin rights"
+      ],
+      "answer": 2,
+      "explain": "Tool supply chain risk."
+    },
+    {
+      "q": "Memory poisoning is dangerous because…",
+      "options": [
+        "It slows the agent",
+        "It is harmless",
+        "It deletes the model",
+        "Malicious data persists and influences future sessions"
+      ],
+      "answer": 3,
+      "explain": "Persistence amplifies impact."
+    },
+    {
+      "q": "Which action should require human approval?",
+      "options": [
+        "Sending money",
+        "Reading a public web page",
+        "Summarizing text",
+        "Formatting a table"
+      ],
+      "answer": 0,
+      "explain": "Irreversible, high-impact actions."
+    },
+    {
+      "q": "Why give agents their own identities?",
+      "options": [
+        "Scoped permissions, auditing and quick revocation",
+        "Branding",
+        "Faster responses",
+        "Required by HTTP"
+      ],
+      "answer": 0,
+      "explain": "Accountability and least privilege."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "a1-l2-sql-injection",
+  "title": "Injection: SQL, Command & More",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Explain why injection happens (mixing code and data)",
+    "Compare vulnerable string-concatenated queries with parameterized queries",
+    "Recognize OS command and NoSQL injection patterns",
+    "Apply layered defenses"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Injection** happens when untrusted data is sent to an interpreter (SQL engine, shell, LDAP, template engine) as part of a command. The interpreter cannot tell where your code ends and the user’s data begins."
+    },
+    {
+      "type": "animation",
+      "id": "sql-injection",
+      "caption": "Unsafe input becomes part of the SQL command; with a parameterized query, the same input is treated purely as data."
+    },
+    {
+      "type": "heading",
+      "text": "SQL injection: vulnerable vs secure"
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: user input concatenated into SQL\nquery = \"SELECT * FROM users WHERE email = '\" + email + \"'\"\ncursor.execute(query)\n\n# SECURE: parameterized query (placeholders)\ncursor.execute(\"SELECT * FROM users WHERE email = %s\", (email,))"
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "code": "// VULNERABLE (Node.js)\ndb.query(`SELECT * FROM orders WHERE id = ${req.params.id}`);\n\n// SECURE\ndb.query(\"SELECT * FROM orders WHERE id = ?\", [req.params.id]);"
+    },
+    {
+      "type": "text",
+      "md": "With parameterization, the database compiles the query structure first and binds the input as a value, so special characters cannot change the logic."
+    },
+    {
+      "type": "heading",
+      "text": "Impact"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Reading data you should not see (entire user tables)",
+        "Bypassing login checks",
+        "Modifying or deleting data",
+        "In some configurations, running commands on the database server"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Command injection"
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# VULNERABLE: shell=True with user input\nsubprocess.run(\"ping -c 1 \" + host, shell=True)\n\n# SECURE: no shell, argument list, plus allow-list validation\nimport ipaddress, subprocess\nipaddress.ip_address(host)              # raises if not a valid IP\nsubprocess.run([\"ping\", \"-c\", \"1\", host], shell=False, timeout=5)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Defense layer",
+        "Why"
+      ],
+      "rows": [
+        [
+          "Parameterized queries / ORM",
+          "Primary fix — separates code and data"
+        ],
+        [
+          "Allow-list input validation",
+          "Rejects unexpected formats early"
+        ],
+        [
+          "Least-privilege DB accounts",
+          "Limits damage if injection happens"
+        ],
+        [
+          "Avoid shells and eval()",
+          "Removes interpreters from the path"
+        ],
+        [
+          "WAF",
+          "Extra layer, never the only fix"
+        ],
+        [
+          "SAST/DAST in CI",
+          "Finds injection before release"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Escaping is not enough",
+      "text": "Hand-written escaping and blocklists (\"remove quotes\") are routinely bypassed. Use parameterization."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Practice legally",
+      "text": "PortSwigger Web Security Academy has free SQL injection labs designed for learning."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Injection",
+      "definition": "Untrusted data interpreted as code or commands."
+    },
+    {
+      "term": "SQL injection",
+      "definition": "Manipulating database queries through unsanitized input."
+    },
+    {
+      "term": "Parameterized query",
+      "definition": "Query with placeholders where input is bound as data."
+    },
+    {
+      "term": "ORM",
+      "definition": "Object-Relational Mapper that builds queries safely by default."
+    },
+    {
+      "term": "Command injection",
+      "definition": "Input executed by an OS shell."
+    },
+    {
+      "term": "Allow-list",
+      "definition": "Accept only known-good values."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Root cause of injection?",
+      "options": [
+        "Mixing untrusted data into commands without separation",
+        "Slow servers",
+        "Using HTTPS",
+        "Long passwords"
+      ],
+      "answer": 0,
+      "explain": "Interpreters cannot distinguish code from data."
+    },
+    {
+      "q": "Best primary defense against SQL injection?",
+      "options": [
+        "Hiding error messages",
+        "Using GET instead of POST",
+        "Blocklisting quotes",
+        "Parameterized queries"
+      ],
+      "answer": 3,
+      "explain": "Placeholders bind input as data."
+    },
+    {
+      "q": "Why use a least-privilege database account?",
+      "options": [
+        "Limits damage if injection occurs",
+        "Faster queries",
+        "Required by SQL",
+        "Stops phishing"
+      ],
+      "answer": 0,
+      "explain": "Defense in depth."
+    },
+    {
+      "q": "Safer way to run a system command with user input in Python?",
+      "options": [
+        "shell=True with concatenation",
+        "eval()",
+        "Argument list with shell=False plus validation",
+        "os.system()"
+      ],
+      "answer": 2,
+      "explain": "No shell interpretation of input."
+    },
+    {
+      "q": "A WAF should be seen as…",
+      "options": [
+        "The only fix needed",
+        "Useless",
+        "An additional layer, not a replacement for secure code",
+        "A database"
+      ],
+      "answer": 2,
+      "explain": "WAFs can be bypassed."
+    }
+  ]
+}

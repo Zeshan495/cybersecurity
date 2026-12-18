@@ -1,0 +1,23 @@
+{
+  "app": "Cybersecurity",
+  "version": "1.0.0",
+  "levels": [
+    { "id": "beginner", "title": "Beginner", "color": "#22d3ee", "icon": "shield",
+      "description": "Core ideas: the CIA triad, threats, passwords, phishing and staying safe online.",
+      "modules": [
+        { "id": "b1-foundations", "title": "Security Foundations", "summary": "What security protects and who attacks it.",
+          "lessons": [
+            { "id": "b1-l1-what-is-cybersecurity", "title": "What is Cybersecurity?", "minutes": 8 },
+            { "id": "b1-l2-sql-injection-intro", "title": "Your First Web Attack: SQL Injection", "minutes": 10 }
+          ] }
+      ] },
+    { "id": "intermediate", "title": "Intermediate", "color": "#34d399", "icon": "network",
+      "description": "Networks, protocols, cryptography in practice and common web vulnerabilities.", "modules": [] },
+    { "id": "advanced", "title": "Advanced", "color": "#a78bfa", "icon": "target",
+      "description": "Exploitation concepts, detection engineering, cloud and incident response.", "modules": [] },
+    { "id": "expert", "title": "Expert", "color": "#f472b6", "icon": "award",
+      "description": "Threat hunting, red/blue/purple teaming, architecture and leadership.", "modules": [] },
+    { "id": "ai-security", "title": "Cybersecurity with AI", "color": "#fbbf24", "icon": "brain",
+      "description": "AI for defenders, and defending AI: prompt injection, poisoning and deepfakes.", "modules": [] }
+  ]
+}

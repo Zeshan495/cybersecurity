@@ -1,0 +1,217 @@
+{
+  "id": "i4-l2-windows-hardening",
+  "title": "Windows & Active Directory Hardening",
+  "level": "intermediate",
+  "minutes": 11,
+  "objectives": [
+    "Understand Windows security building blocks (UAC, Defender, BitLocker)",
+    "Explain Active Directory and why attackers target it",
+    "Apply key hardening controls",
+    "Know common AD attack concepts and mitigations"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Windows runs most corporate desktops, and **Active Directory (AD)** / **Entra ID** manages identities in most enterprises. Compromising AD often means compromising everything."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Feature",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "UAC",
+          "Prompts before elevation to admin"
+        ],
+        [
+          "Microsoft Defender / EDR",
+          "Antivirus and behavior detection"
+        ],
+        [
+          "BitLocker",
+          "Full-disk encryption with TPM"
+        ],
+        [
+          "Credential Guard",
+          "Isolates credential secrets with virtualization"
+        ],
+        [
+          "LAPS",
+          "Unique, rotated local admin passwords per machine"
+        ],
+        [
+          "Attack Surface Reduction rules",
+          "Block risky behaviors like Office spawning scripts"
+        ],
+        [
+          "Windows Defender Firewall",
+          "Host-based filtering"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Common AD attack concepts (and fixes)"
+    },
+    {
+      "type": "animation",
+      "id": "kill-chain",
+      "caption": "AD attacks sit in the credential access, privilege escalation and lateral movement stages."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Concept",
+        "Idea",
+        "Mitigation"
+      ],
+      "rows": [
+        [
+          "Pass-the-hash",
+          "Reusing captured NTLM hashes instead of passwords",
+          "LAPS, Credential Guard, disable NTLM where possible"
+        ],
+        [
+          "Kerberoasting",
+          "Requesting service tickets to crack weak service-account passwords offline",
+          "Long random/managed service account passwords (gMSA), AES"
+        ],
+        [
+          "Credential dumping",
+          "Extracting secrets from memory (LSASS)",
+          "LSA protection, EDR, no admin on workstations"
+        ],
+        [
+          "Excessive privileges",
+          "Too many Domain Admins, risky ACL paths",
+          "Tiered admin model, review paths with BloodHound (defensively)"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Patch fast",
+          "text": "Windows Update / WSUS / Intune with deadlines."
+        },
+        {
+          "title": "Remove local admin",
+          "text": "Users run as standard users; use LAPS."
+        },
+        {
+          "title": "Tier administration",
+          "text": "Domain admins only log into domain controllers (Tier 0)."
+        },
+        {
+          "title": "Block macros and scripts",
+          "text": "Disable internet macros; constrained PowerShell; ASR rules."
+        },
+        {
+          "title": "Enable logging",
+          "text": "Sysmon, PowerShell script block logging, audit policies to SIEM."
+        },
+        {
+          "title": "Baselines",
+          "text": "Apply CIS Benchmarks or Microsoft security baselines."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Example PowerShell (run on your own machine) to check protections\nGet-MpComputerStatus | Select AMServiceEnabled, RealTimeProtectionEnabled\nGet-BitLockerVolume\nGet-LocalGroupMember -Group \"Administrators\""
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Protect Tier 0",
+      "text": "Domain controllers, AD admins, Entra ID global admins and identity sync servers are crown jewels. Use privileged access workstations and phishing-resistant MFA."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Active Directory",
+      "definition": "Microsoft directory service for identities and policies in Windows networks."
+    },
+    {
+      "term": "Entra ID",
+      "definition": "Microsoft’s cloud identity service (formerly Azure AD)."
+    },
+    {
+      "term": "LAPS",
+      "definition": "Local Administrator Password Solution."
+    },
+    {
+      "term": "Kerberoasting",
+      "definition": "Offline cracking of service tickets for weak service-account passwords."
+    },
+    {
+      "term": "Pass-the-hash",
+      "definition": "Authenticating with a stolen password hash."
+    },
+    {
+      "term": "Group Policy",
+      "definition": "Central configuration management for Windows domains."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does LAPS prevent?",
+      "options": [
+        "The same local admin password on every machine",
+        "Phishing",
+        "DDoS",
+        "SQL injection"
+      ],
+      "answer": 0,
+      "explain": "Unique passwords stop one hash unlocking all machines."
+    },
+    {
+      "q": "Kerberoasting targets…",
+      "options": [
+        "Weak service-account passwords",
+        "Wi-Fi keys",
+        "Browser cookies",
+        "BIOS"
+      ],
+      "answer": 0,
+      "explain": "Use long managed passwords (gMSA)."
+    },
+    {
+      "q": "Tier 0 assets include…",
+      "options": [
+        "Printers",
+        "Domain controllers and identity admins",
+        "Guest Wi-Fi",
+        "Web cache"
+      ],
+      "answer": 1,
+      "explain": "They control the whole identity system."
+    },
+    {
+      "q": "Credential Guard protects…",
+      "options": [
+        "Disk files",
+        "DNS",
+        "Credential secrets in memory using virtualization",
+        "Email"
+      ],
+      "answer": 2,
+      "explain": "Isolates LSA secrets."
+    },
+    {
+      "q": "Which logging tool adds rich process and network telemetry on Windows?",
+      "options": [
+        "Sysmon",
+        "Paint",
+        "Notepad",
+        "Calculator"
+      ],
+      "answer": 0,
+      "explain": "Sysmon logs process creation, network connections and more."
+    }
+  ]
+}

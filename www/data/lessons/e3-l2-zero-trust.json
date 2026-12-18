@@ -1,0 +1,196 @@
+{
+  "id": "e3-l2-zero-trust",
+  "title": "Zero Trust Architecture",
+  "level": "expert",
+  "minutes": 12,
+  "objectives": [
+    "Explain why perimeter security is insufficient",
+    "Describe zero trust principles and NIST SP 800-207 components",
+    "Design policy decisions using identity, device and context",
+    "Plan an incremental zero trust journey"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Traditional security trusted anything inside the network (\"castle and moat\"). With cloud, remote work and stolen credentials, the inside is no longer safe. **Zero trust** means: **never trust, always verify** — every request, every time."
+    },
+    {
+      "type": "animation",
+      "id": "zero-trust",
+      "caption": "Every access request is checked by a policy engine against identity, device health and context before reaching the resource."
+    },
+    {
+      "type": "heading",
+      "text": "Principles"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Verify explicitly: authenticate and authorize every request using all available signals",
+        "Least privilege: just-in-time, just-enough access",
+        "Assume breach: minimize blast radius, segment, encrypt end to end, monitor continuously"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "NIST SP 800-207 component",
+        "Role"
+      ],
+      "rows": [
+        [
+          "Policy Engine (PE)",
+          "Decides allow/deny using policy and signals"
+        ],
+        [
+          "Policy Administrator (PA)",
+          "Establishes or tears down the session"
+        ],
+        [
+          "Policy Enforcement Point (PEP)",
+          "Gateway that enforces the decision in front of the resource"
+        ],
+        [
+          "Signal sources",
+          "Identity provider, device management/EDR, threat intel, logs"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Perimeter model",
+        "items": [
+          "Trusted internal network",
+          "VPN gives broad access",
+          "One-time login check",
+          "Flat network"
+        ]
+      },
+      "right": {
+        "title": "Zero trust",
+        "items": [
+          "No implicit trust by location",
+          "Per-application access (ZTNA)",
+          "Continuous evaluation of risk",
+          "Micro-segmentation"
+        ]
+      }
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Identity",
+          "text": "Strong SSO + phishing-resistant MFA everywhere."
+        },
+        {
+          "title": "Devices",
+          "text": "Inventory, compliance and health checks."
+        },
+        {
+          "title": "Networks",
+          "text": "Segment; replace broad VPN with ZTNA."
+        },
+        {
+          "title": "Applications & workloads",
+          "text": "Per-app access, workload identity, mTLS."
+        },
+        {
+          "title": "Data",
+          "text": "Classify, encrypt, DLP."
+        },
+        {
+          "title": "Visibility & automation",
+          "text": "Central logging, analytics, automated response."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "A journey, not a product",
+      "text": "No single product \"is\" zero trust. CISA’s Zero Trust Maturity Model describes progressing from traditional to optimal across identity, devices, networks, apps and data."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Zero trust",
+      "definition": "Security model that removes implicit trust and verifies each request."
+    },
+    {
+      "term": "Policy Enforcement Point",
+      "definition": "Component enforcing access decisions."
+    },
+    {
+      "term": "Micro-segmentation",
+      "definition": "Fine-grained isolation between workloads."
+    },
+    {
+      "term": "ZTNA",
+      "definition": "Zero Trust Network Access."
+    },
+    {
+      "term": "Continuous verification",
+      "definition": "Re-evaluating trust during a session."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Zero trust’s core idea?",
+      "options": [
+        "Trust the internal network",
+        "Never trust, always verify",
+        "No passwords",
+        "Only firewalls"
+      ],
+      "answer": 1,
+      "explain": "Each request is verified."
+    },
+    {
+      "q": "Which component makes the allow/deny decision in NIST 800-207?",
+      "options": [
+        "PEP",
+        "Router",
+        "Policy Engine",
+        "DNS"
+      ],
+      "answer": 2,
+      "explain": "PE decides; PEP enforces."
+    },
+    {
+      "q": "\"Assume breach\" leads to…",
+      "options": [
+        "Flat networks",
+        "Segmentation and minimizing blast radius",
+        "Fewer logs",
+        "Shared admin accounts"
+      ],
+      "answer": 1,
+      "explain": "Limit damage."
+    },
+    {
+      "q": "Can you buy zero trust as one product?",
+      "options": [
+        "Yes",
+        "Only for banks",
+        "Only in the cloud",
+        "No — it is an architecture and journey"
+      ],
+      "answer": 3,
+      "explain": "It spans identity, devices, network, apps and data."
+    },
+    {
+      "q": "Which signal is commonly used in zero trust decisions?",
+      "options": [
+        "Screen brightness",
+        "Device health",
+        "Keyboard layout",
+        "Wallpaper"
+      ],
+      "answer": 1,
+      "explain": "Device posture is key context."
+    }
+  ]
+}

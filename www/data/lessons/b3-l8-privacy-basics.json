@@ -1,0 +1,174 @@
+{
+  "id": "b3-l8-privacy-basics",
+  "title": "Privacy Basics & Your Digital Footprint",
+  "level": "beginner",
+  "minutes": 8,
+  "objectives": [
+    "Distinguish privacy from security",
+    "Understand how personal data is collected and used",
+    "Reduce your digital footprint",
+    "Know your basic rights under privacy laws"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Security** protects data from unauthorized access. **Privacy** is about *who should* have your data and what they may do with it. You can have security without privacy (a company securely storing everything about you)."
+    },
+    {
+      "type": "heading",
+      "text": "How data is collected"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Cookies and trackers across websites",
+        "Mobile app SDKs sharing location and device IDs",
+        "Data brokers combining public records and purchases",
+        "Social media posts and photo metadata (EXIF location)",
+        "Loyalty cards and smart devices"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Why attackers love your footprint"
+    },
+    {
+      "type": "animation",
+      "id": "phishing-flow",
+      "caption": "Details from your public footprint make spear-phishing messages far more convincing."
+    },
+    {
+      "type": "text",
+      "md": "Public information fuels **OSINT** (open-source intelligence): your pet’s name, birthday, employer and family names help attackers guess security answers and craft convincing spear-phishing."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Audit",
+          "text": "Search your name; review what is public on social profiles."
+        },
+        {
+          "title": "Lock down",
+          "text": "Set accounts to private; limit who sees friends lists and birthdays."
+        },
+        {
+          "title": "Minimize",
+          "text": "Share less; delete old accounts."
+        },
+        {
+          "title": "Block trackers",
+          "text": "Use privacy-respecting browsers or tracker-blocking extensions."
+        },
+        {
+          "title": "Opt out",
+          "text": "Request removal from data brokers where available."
+        },
+        {
+          "title": "Fake answers",
+          "text": "Use random answers for security questions and store them in your password manager."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Law",
+        "Region",
+        "Key idea"
+      ],
+      "rows": [
+        [
+          "GDPR",
+          "EU/EEA",
+          "Rights to access, correct, delete; strict rules on processing"
+        ],
+        [
+          "CCPA/CPRA",
+          "California",
+          "Right to know, delete and opt out of sale/sharing"
+        ],
+        [
+          "DPDP Act",
+          "India",
+          "Consent-based processing and data principal rights"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Strip photo metadata",
+      "text": "Photos can contain GPS coordinates. Most phones let you remove location before sharing."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Privacy",
+      "definition": "Individuals’ control over how their personal data is collected and used."
+    },
+    {
+      "term": "PII",
+      "definition": "Personally Identifiable Information: data that can identify a person."
+    },
+    {
+      "term": "OSINT",
+      "definition": "Intelligence gathered from publicly available sources."
+    },
+    {
+      "term": "Data broker",
+      "definition": "Company that collects and sells personal data."
+    },
+    {
+      "term": "GDPR",
+      "definition": "EU General Data Protection Regulation."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Privacy differs from security because privacy focuses on…",
+      "options": [
+        "Firewalls",
+        "Encryption speed",
+        "Who should have your data and how it is used",
+        "Malware"
+      ],
+      "answer": 2,
+      "explain": "Privacy is about appropriate use and control of personal data."
+    },
+    {
+      "q": "Why should security question answers be random?",
+      "options": [
+        "They are shorter",
+        "Real answers can often be found via OSINT",
+        "Banks require it",
+        "They are encrypted"
+      ],
+      "answer": 1,
+      "explain": "Mother’s maiden name or pet names are often public."
+    },
+    {
+      "q": "EXIF data in photos may reveal…",
+      "options": [
+        "GPS location",
+        "Your password",
+        "Bank PIN",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "Photos can include location metadata."
+    },
+    {
+      "q": "GDPR gives individuals the right to…",
+      "options": [
+        "Hack companies",
+        "Free software",
+        "Free internet",
+        "Access and request deletion of their data"
+      ],
+      "answer": 3,
+      "explain": "Access, rectification, erasure and more."
+    }
+  ]
+}

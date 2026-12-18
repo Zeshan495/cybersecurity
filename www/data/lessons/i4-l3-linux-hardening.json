@@ -1,0 +1,186 @@
+{
+  "id": "i4-l3-linux-hardening",
+  "title": "Linux Server Hardening",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Harden SSH access",
+    "Apply patching, minimal packages and least privilege",
+    "Use host firewalls and mandatory access control",
+    "Audit a Linux server with standard tools"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Linux runs most of the internet’s servers and containers. A freshly installed server should be hardened before it faces the network."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Update",
+          "text": "Patch immediately; enable unattended security updates."
+        },
+        {
+          "title": "Minimize",
+          "text": "Remove unneeded packages and services."
+        },
+        {
+          "title": "Users",
+          "text": "Personal accounts with sudo; disable direct root login."
+        },
+        {
+          "title": "SSH",
+          "text": "Key-based auth only, MFA where possible, restricted sources."
+        },
+        {
+          "title": "Firewall",
+          "text": "nftables/ufw/firewalld default deny."
+        },
+        {
+          "title": "MAC",
+          "text": "Keep SELinux or AppArmor enforcing."
+        },
+        {
+          "title": "Logging",
+          "text": "Forward logs to a central SIEM; enable auditd."
+        },
+        {
+          "title": "Integrity",
+          "text": "File integrity monitoring (AIDE, Wazuh)."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# /etc/ssh/sshd_config  (hardened excerpt)\nPermitRootLogin no\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\nAllowGroups ssh-users\nMaxAuthTries 3\nX11Forwarding no"
+    },
+    {
+      "type": "animation",
+      "id": "firewall-filter",
+      "caption": "A host firewall with default deny exposes only the services the server is meant to offer."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Risky server",
+        "items": [
+          "Root SSH with password",
+          "SELinux disabled to \"make it work\"",
+          "World-writable scripts in cron",
+          "No updates for months"
+        ]
+      },
+      "right": {
+        "title": "Hardened server",
+        "items": [
+          "Key-only SSH, no root",
+          "SELinux/AppArmor enforcing",
+          "Strict file permissions",
+          "Automatic security patches"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "lang": "bash",
+      "code": "# Audit your own server\nsudo lynis audit system            # hardening suggestions\nsudo ss -tulpn                      # listening services\nfind / -perm -4000 -type f 2>/dev/null   # list SUID binaries to review\nsudo journalctl -u ssh --since today | grep -i failed"
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "SUID binaries",
+      "text": "Programs with the SUID bit run with the owner’s privileges (often root). Misconfigured SUID binaries are a classic privilege-escalation path, so review and minimize them."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Benchmarks",
+      "text": "CIS Benchmarks and DISA STIGs give detailed, tested hardening checklists for each distribution."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "SSH hardening",
+      "definition": "Securing remote login: keys, no root, restricted access."
+    },
+    {
+      "term": "SELinux / AppArmor",
+      "definition": "Mandatory access control frameworks limiting what processes can do."
+    },
+    {
+      "term": "SUID",
+      "definition": "Permission bit running a program with its owner’s privileges."
+    },
+    {
+      "term": "auditd",
+      "definition": "Linux audit daemon for detailed security events."
+    },
+    {
+      "term": "Lynis",
+      "definition": "Open-source security auditing tool for Unix systems."
+    },
+    {
+      "term": "Privilege escalation",
+      "definition": "Gaining higher permissions than originally granted."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which SSH setting stops password guessing entirely?",
+      "options": [
+        "PermitRootLogin yes",
+        "Port 22",
+        "X11Forwarding yes",
+        "PasswordAuthentication no"
+      ],
+      "answer": 3,
+      "explain": "Key-only authentication removes password brute force."
+    },
+    {
+      "q": "Why not disable SELinux to fix errors?",
+      "options": [
+        "It is slow",
+        "It deletes files",
+        "It is required for SSH",
+        "It removes a key containment layer"
+      ],
+      "answer": 3,
+      "explain": "Fix the policy instead of disabling protection."
+    },
+    {
+      "q": "SUID binaries are risky because…",
+      "options": [
+        "They run with the owner’s (often root) privileges",
+        "They are large",
+        "They are encrypted",
+        "They use UDP"
+      ],
+      "answer": 0,
+      "explain": "Misconfigured ones enable privilege escalation."
+    },
+    {
+      "q": "Which tool gives hardening suggestions on Linux?",
+      "options": [
+        "Excel",
+        "Photoshop",
+        "Lynis",
+        "Paint"
+      ],
+      "answer": 2,
+      "explain": "Lynis audits configuration."
+    },
+    {
+      "q": "Best way to log in as admin on a hardened server?",
+      "options": [
+        "Direct root login",
+        "Telnet",
+        "Shared admin password",
+        "Personal account + sudo"
+      ],
+      "answer": 3,
+      "explain": "Accountability and least privilege."
+    }
+  ]
+}

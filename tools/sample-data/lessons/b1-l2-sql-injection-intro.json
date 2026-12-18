@@ -1,0 +1,23 @@
+{
+  "id": "b1-l2-sql-injection-intro",
+  "title": "Your First Web Attack: SQL Injection",
+  "level": "beginner",
+  "minutes": 10,
+  "objectives": ["Understand why mixing code and data is dangerous", "Write a parameterized query"],
+  "blocks": [
+    { "type": "text", "md": "When an app builds SQL by **string concatenation**, user input can change the query's meaning." },
+    { "type": "animation", "id": "sql-injection", "caption": "Unsafe concatenation vs a parameterized query." },
+    { "type": "code", "lang": "python", "code": "# VULNERABLE: never do this\nquery = \"SELECT * FROM users WHERE name = '\" + name + \"'\"\ncursor.execute(query)\n\n# SAFE: parameterized query\ncursor.execute(\"SELECT * FROM users WHERE name = %s\", (name,))" },
+    { "type": "code", "lang": "sql", "code": "-- Least privilege for the app's DB account\nGRANT SELECT, INSERT ON shop.orders TO 'webapp'@'%';" },
+    { "type": "code", "lang": "http", "code": "POST /login HTTP/1.1\nHost: shop.example\nContent-Type: application/x-www-form-urlencoded\n\nHTTP/1.1 200 OK\nSet-Cookie: session=abc; Secure; HttpOnly" },
+    { "type": "callout", "variant": "defense", "title": "Defense", "text": "Use parameterized queries or an ORM everywhere. Practise safely on OWASP Juice Shop or PortSwigger Web Security Academy." }
+  ],
+  "keyTerms": [
+    { "term": "SQL injection", "definition": "Inserting SQL syntax into input so it is executed as part of a database query." },
+    { "term": "Parameterized query", "definition": "A query where input is passed separately from the SQL code, so it is always treated as data." }
+  ],
+  "quiz": [
+    { "q": "What is the root cause of SQL injection?", "options": ["Slow databases", "User input treated as code", "Weak passwords", "Missing HTTPS"], "answer": 1, "explain": "Input is concatenated into the query and interpreted as SQL." },
+    { "q": "The best primary fix is…", "options": ["Blocking quotes", "Parameterized queries", "Hiding error messages", "Using POST instead of GET"], "answer": 1, "explain": "Parameterization separates code from data." }
+  ]
+}

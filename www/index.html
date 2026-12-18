@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#eef3fb">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' app: file:; script-src 'self' app: file:; style-src 'self' 'unsafe-inline'; img-src 'self' app: file: data: blob:; connect-src 'self' app: file: capacitor: https://localhost http://localhost; font-src 'self' data:;">
+  <title>Cybersecurity</title>
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/lesson.css">
+  <link rel="stylesheet" href="css/anim.css">
+  <script src="js/boot.js"></script>
+  <script src="js/native.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div id="app" class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/home" aria-label="Cybersecurity home">
+        <img src="assets/icons/icon.svg" alt="" width="36" height="36">
+        <span class="brand-name">Cybersecurity</span>
+      </a>
+      <nav class="nav" id="nav-side"></nav>
+      <div class="sidebar-foot" id="sidebar-foot"></div>
+    </aside>
+
+    <header class="topbar" id="topbar">
+      <button class="icon-btn back-btn" id="back-btn" aria-label="Back" hidden></button>
+      <div class="topbar-title" id="topbar-title">Cybersecurity</div>
+      <div class="topbar-actions" id="topbar-actions"></div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <div id="view" class="view" aria-live="polite"></div>
+    </main>
+
+    <nav class="tabbar" id="nav-tabs" aria-label="Tabs"></nav>
+  </div>
+
+  <div id="overlay-root"></div>
+  <div id="toast-root" aria-live="assertive"></div>
+
+  <noscript><p style="padding:2rem;color:#fff">Cybersecurity requires JavaScript.</p></noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

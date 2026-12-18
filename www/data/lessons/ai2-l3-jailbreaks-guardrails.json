@@ -1,0 +1,188 @@
+{
+  "id": "ai2-l3-jailbreaks-guardrails",
+  "title": "Jailbreaks, Guardrails & AI Red Teaming",
+  "level": "ai-security",
+  "minutes": 10,
+  "objectives": [
+    "Explain what jailbreaks are conceptually",
+    "Describe guardrail layers: model training, system prompts, classifiers, policy code",
+    "Understand AI red teaming and evaluation",
+    "Recognize the limits of guardrails"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **jailbreak** is an attempt to make a model ignore its safety training or usage policies — for example by role-play framing, hypothetical scenarios, encoding, many-shot examples or splitting a request into innocent-looking pieces. This lesson explains the concept and the defenses; it does not teach bypasses."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Jailbreak",
+        "items": [
+          "Targets the model’s safety behavior",
+          "Goal: get disallowed content",
+          "Usually by the user directly"
+        ]
+      },
+      "right": {
+        "title": "Prompt injection",
+        "items": [
+          "Targets the application’s instructions and tools",
+          "Goal: hijack actions or data",
+          "Often from third-party content"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Guardrail layers"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Layer",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Model alignment",
+          "Safety training of the base model"
+        ],
+        [
+          "System prompt",
+          "Scope and behavior instructions (helpful but not a security boundary)"
+        ],
+        [
+          "Input classifiers",
+          "Detect injections, jailbreak attempts, sensitive data"
+        ],
+        [
+          "Output classifiers",
+          "Block harmful or policy-violating output, PII leaks"
+        ],
+        [
+          "Policy code",
+          "Deterministic checks on tool calls, permissions, rate limits"
+        ],
+        [
+          "Monitoring",
+          "Abuse detection, account actions, audit logs"
+        ]
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "prompt-injection",
+      "caption": "Guardrails sit before and after the model, but deterministic permissions around tools give the strongest guarantees."
+    },
+    {
+      "type": "heading",
+      "text": "AI red teaming"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Define harms",
+          "text": "What must the system never do (leak data, unsafe actions, harmful content)?"
+        },
+        {
+          "title": "Build test sets",
+          "text": "Benign and adversarial prompts, multi-turn scenarios, indirect injection cases."
+        },
+        {
+          "title": "Automate",
+          "text": "Use evaluation tools (e.g. open-source scanners like garak or PyRIT) against your own systems."
+        },
+        {
+          "title": "Human creativity",
+          "text": "Experts find novel failures automation misses."
+        },
+        {
+          "title": "Fix & regress",
+          "text": "Add mitigations and keep cases as regression tests."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Responsible testing",
+      "text": "Only red-team AI systems you own or are authorized to test, follow provider usage policies, and report vulnerabilities through official disclosure or bug bounty channels."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Defense in depth again",
+      "text": "Assume a determined user can eventually make the model say something off-policy. Make sure that saying something cannot automatically *do* something harmful."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Jailbreak",
+      "definition": "Attempt to bypass a model’s safety behavior."
+    },
+    {
+      "term": "Guardrails",
+      "definition": "Controls constraining AI inputs, outputs and actions."
+    },
+    {
+      "term": "AI red teaming",
+      "definition": "Adversarial testing of AI systems to find failures."
+    },
+    {
+      "term": "Classifier",
+      "definition": "Model that labels inputs/outputs, e.g. as safe or unsafe."
+    },
+    {
+      "term": "Regression test",
+      "definition": "Test ensuring fixed issues stay fixed."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A jailbreak mainly targets…",
+      "options": [
+        "The model’s safety behavior and policies",
+        "The network",
+        "The database",
+        "The GPU"
+      ],
+      "answer": 0,
+      "explain": "It aims to elicit disallowed outputs."
+    },
+    {
+      "q": "Is the system prompt a security boundary?",
+      "options": [
+        "No — enforce security in code around the model",
+        "Yes, fully",
+        "Only in English",
+        "Only for agents"
+      ],
+      "answer": 0,
+      "explain": "Prompts guide; code enforces."
+    },
+    {
+      "q": "Strongest guardrail for tool actions?",
+      "options": [
+        "Polite instructions",
+        "Deterministic permission checks and approvals",
+        "Emojis",
+        "Longer context"
+      ],
+      "answer": 1,
+      "explain": "Deterministic controls are reliable."
+    },
+    {
+      "q": "AI red teaming findings should become…",
+      "options": [
+        "Secrets",
+        "Social posts",
+        "Regression tests and mitigations",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explain": "Keep fixed issues fixed."
+    }
+  ]
+}

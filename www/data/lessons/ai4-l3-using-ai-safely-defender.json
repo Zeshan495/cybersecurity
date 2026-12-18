@@ -1,0 +1,186 @@
+{
+  "id": "ai4-l3-using-ai-safely-defender",
+  "title": "Using AI Safely as a Defender",
+  "level": "ai-security",
+  "minutes": 10,
+  "objectives": [
+    "Use AI tools productively for learning and security work",
+    "Protect sensitive data when using AI",
+    "Verify AI output and avoid over-reliance",
+    "Build a personal AI security practice plan"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "AI is a powerful assistant for defenders: explaining unfamiliar logs, drafting detection rules, summarizing threat reports, reviewing code and accelerating learning. Used carelessly, it can leak data or confidently mislead you."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Good uses",
+        "Watch out for"
+      ],
+      "rows": [
+        [
+          "Explain a log line, protocol or CVE",
+          "Hallucinated details — verify against primary sources"
+        ],
+        [
+          "Draft Sigma/YARA/KQL queries",
+          "Test in a lab before production"
+        ],
+        [
+          "Summarize long threat intel reports",
+          "Missing nuance; read key sections yourself"
+        ],
+        [
+          "Review your own code for vulnerabilities",
+          "False confidence; use SAST and human review too"
+        ],
+        [
+          "Create training quizzes and tabletop scenarios",
+          "Keep them realistic and up to date"
+        ],
+        [
+          "Translate between languages and audiences",
+          "Check technical accuracy"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Unsafe habits",
+        "items": [
+          "Pasting customer data, credentials or private keys into public chatbots",
+          "Running AI-generated scripts without reading them",
+          "Treating AI answers as facts",
+          "Connecting AI agents to production with admin rights"
+        ]
+      },
+      "right": {
+        "title": "Safe habits",
+        "items": [
+          "Use approved tools with enterprise data protection; redact sensitive data",
+          "Read, understand and test code in a sandbox",
+          "Ask for sources and verify",
+          "Least privilege + approvals + logging for agents"
+        ]
+      }
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Define allowed tools",
+          "text": "Know which AI services your organization approves for which data."
+        },
+        {
+          "title": "Redact",
+          "text": "Remove secrets, PII and customer identifiers before prompting."
+        },
+        {
+          "title": "Verify",
+          "text": "Cross-check with official docs, CVE entries and vendor advisories."
+        },
+        {
+          "title": "Test safely",
+          "text": "Run generated code and rules in a lab first."
+        },
+        {
+          "title": "Document",
+          "text": "Note when AI assisted in reports for transparency."
+        },
+        {
+          "title": "Keep learning",
+          "text": "AI changes fast — follow OWASP GenAI, MITRE ATLAS and NIST updates."
+        }
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "ai-soc-agent",
+      "caption": "AI proposes, humans verify and decide — the healthy pattern for defenders."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Your learning partner",
+      "text": "Ask AI to quiz you, explain a concept three different ways, or critique your lab write-up. Then confirm with hands-on practice — skills come from doing."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Redaction",
+      "definition": "Removing sensitive information before sharing."
+    },
+    {
+      "term": "Over-reliance",
+      "definition": "Trusting AI output without appropriate verification."
+    },
+    {
+      "term": "Enterprise AI",
+      "definition": "AI services with contractual data protection and admin controls."
+    },
+    {
+      "term": "Verification",
+      "definition": "Checking AI output against authoritative sources."
+    },
+    {
+      "term": "Sandbox testing",
+      "definition": "Running untrusted code in an isolated environment."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Before pasting a log into a public AI tool you should…",
+      "options": [
+        "Add more data",
+        "Post it publicly",
+        "Redact secrets, PII and customer identifiers (or use an approved tool)",
+        "Encrypt the chatbot"
+      ],
+      "answer": 2,
+      "explain": "Protect sensitive data."
+    },
+    {
+      "q": "AI generated a detection rule. Next step?",
+      "options": [
+        "Deploy to production immediately",
+        "Share it publicly untested",
+        "Delete it",
+        "Test it in a lab and review it"
+      ],
+      "answer": 3,
+      "explain": "Verify before trust."
+    },
+    {
+      "q": "Which is a safe habit?",
+      "options": [
+        "Asking for sources and verifying them",
+        "Running unknown AI-generated scripts as admin",
+        "Sharing private keys",
+        "Disabling logging"
+      ],
+      "answer": 0,
+      "explain": "Verification is essential."
+    },
+    {
+      "q": "Agents connected to production systems should have…",
+      "options": [
+        "Least privilege, approvals and logging",
+        "Admin rights",
+        "No monitoring",
+        "Shared passwords"
+      ],
+      "answer": 0,
+      "explain": "Same principles as any identity."
+    }
+  ]
+}

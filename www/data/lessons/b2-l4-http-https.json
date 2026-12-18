@@ -1,0 +1,175 @@
+{
+  "id": "b2-l4-http-https",
+  "title": "HTTP & HTTPS: How the Web Talks",
+  "level": "beginner",
+  "minutes": 10,
+  "objectives": [
+    "Describe an HTTP request and response",
+    "Explain methods, status codes, headers and cookies",
+    "Understand what HTTPS protects and what it does not",
+    "Recognize key security headers"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When you open a website, your browser sends an **HTTP request** and the server sends back a **response**. HTTP is the language of the web; **HTTPS** is the same language inside an encrypted TLS tunnel."
+    },
+    {
+      "type": "animation",
+      "id": "http-request",
+      "caption": "A request with method, path and headers goes out; a response with status code, headers and body comes back. With HTTPS, it is all encrypted."
+    },
+    {
+      "type": "code",
+      "lang": "http",
+      "code": "GET /account HTTP/1.1\nHost: shop.example\nCookie: session=8f3a...\nUser-Agent: Mozilla/5.0\n\nHTTP/1.1 200 OK\nContent-Type: text/html\nSet-Cookie: session=8f3a...; Secure; HttpOnly; SameSite=Lax\nStrict-Transport-Security: max-age=31536000"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Part",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Methods",
+          "GET (read), POST (submit), PUT/PATCH (update), DELETE"
+        ],
+        [
+          "Status codes",
+          "200 OK, 301 redirect, 401 unauthenticated, 403 forbidden, 404 not found, 500 server error"
+        ],
+        [
+          "Headers",
+          "Host, Cookie, Authorization, Content-Type"
+        ],
+        [
+          "Body",
+          "HTML, JSON, form data"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Cookies and sessions"
+    },
+    {
+      "type": "text",
+      "md": "HTTP is **stateless**, so websites use **cookies** to remember you. After login, a session cookie proves who you are. If an attacker steals it, they can become you — that is why cookie flags matter: `Secure` (HTTPS only), `HttpOnly` (JavaScript cannot read it), `SameSite` (limits cross-site sending)."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "HTTPS protects",
+        "items": [
+          "Contents from eavesdroppers on Wi-Fi",
+          "Data from being modified in transit",
+          "That you reached the real domain (certificate)"
+        ]
+      },
+      "right": {
+        "title": "HTTPS does NOT protect",
+        "items": [
+          "You from a phishing site that has its own valid certificate",
+          "Against bugs in the website itself",
+          "Against malware on your device"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "The padlock is not a trust badge",
+      "text": "Most phishing sites use HTTPS too. The padlock means the connection is encrypted, not that the site is honest. Always check the domain name."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Security headers to know",
+      "text": "`Strict-Transport-Security` (force HTTPS), `Content-Security-Policy` (limit scripts), `X-Content-Type-Options: nosniff`, `X-Frame-Options`/`frame-ancestors` (stop clickjacking)."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "HTTP",
+      "definition": "HyperText Transfer Protocol, used by browsers and servers."
+    },
+    {
+      "term": "HTTPS",
+      "definition": "HTTP over TLS encryption."
+    },
+    {
+      "term": "Status code",
+      "definition": "Three-digit number describing the result of a request."
+    },
+    {
+      "term": "Cookie",
+      "definition": "Small data stored by the browser and sent back to the site."
+    },
+    {
+      "term": "Session",
+      "definition": "Server-side memory of a logged-in user, linked by a token or cookie."
+    },
+    {
+      "term": "HSTS",
+      "definition": "Header telling browsers to always use HTTPS for a site."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which HTTP method is typically used to submit a login form?",
+      "options": [
+        "GET",
+        "DELETE",
+        "POST",
+        "HEAD"
+      ],
+      "answer": 2,
+      "explain": "POST sends data in the request body."
+    },
+    {
+      "q": "What does status code 403 mean?",
+      "options": [
+        "OK",
+        "Forbidden",
+        "Not found",
+        "Server error"
+      ],
+      "answer": 1,
+      "explain": "403 means you are known but not allowed."
+    },
+    {
+      "q": "The HttpOnly cookie flag…",
+      "options": [
+        "Encrypts the cookie",
+        "Makes it work only on HTTP",
+        "Deletes the cookie",
+        "Prevents JavaScript from reading the cookie"
+      ],
+      "answer": 3,
+      "explain": "HttpOnly reduces the impact of XSS stealing session cookies."
+    },
+    {
+      "q": "A site shows a padlock. What can you conclude?",
+      "options": [
+        "The connection is encrypted to that domain",
+        "The site is safe and honest",
+        "It has no vulnerabilities",
+        "It is a government site"
+      ],
+      "answer": 0,
+      "explain": "HTTPS only secures the connection; phishing sites have padlocks too."
+    },
+    {
+      "q": "Which header forces browsers to use HTTPS?",
+      "options": [
+        "Content-Type",
+        "Strict-Transport-Security",
+        "Cookie",
+        "User-Agent"
+      ],
+      "answer": 1,
+      "explain": "HSTS tells the browser to refuse plain HTTP for that site."
+    }
+  ]
+}

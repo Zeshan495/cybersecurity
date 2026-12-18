@@ -1,0 +1,153 @@
+{
+  "id": "e2-l5-threat-hunting",
+  "title": "Threat Hunting",
+  "level": "expert",
+  "minutes": 10,
+  "objectives": [
+    "Explain proactive, hypothesis-driven hunting",
+    "Use ATT&CK and intel to build hypotheses",
+    "Hunt with baselines and stacking",
+    "Turn hunt findings into detections"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Detections catch what you already know to look for. **Threat hunting** assumes an attacker may already be inside and proactively searches for evidence that automated tools missed."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Hypothesis",
+          "text": "E.g. \"An attacker is using scheduled tasks for persistence on servers\" (ATT&CK T1053)."
+        },
+        {
+          "title": "Data",
+          "text": "Identify required telemetry: process creation, task creation events."
+        },
+        {
+          "title": "Investigate",
+          "text": "Query, stack, visualize, pivot."
+        },
+        {
+          "title": "Findings",
+          "text": "Escalate true incidents to IR."
+        },
+        {
+          "title": "Improve",
+          "text": "Convert useful logic into automated detections; fix logging gaps."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Techniques"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Stacking / frequency analysis**: rare things are interesting (a process seen on only 2 of 5,000 hosts)",
+        "**Baselining**: compare to known-good behavior",
+        "**Pivoting**: from one suspicious host/user/IP to related activity",
+        "**Intel-driven**: search for TTPs of groups targeting your sector",
+        "**Beaconing analysis**: regular, periodic outbound connections"
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "sql",
+      "code": "-- Stack scheduled-task commands across the fleet; rare ones need review\nSELECT task_command, COUNT(DISTINCT host) AS hosts\nFROM scheduled_task_events\nWHERE ts > now() - INTERVAL '30 days'\nGROUP BY task_command\nORDER BY hosts ASC\nLIMIT 50;"
+    },
+    {
+      "type": "animation",
+      "id": "ai-threat-detection",
+      "caption": "Anomaly detection models can help hunters surface rare or unusual behavior for human review."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Measure hunting",
+      "text": "Track hypotheses tested, new detections created, telemetry gaps closed and incidents found — not just \"hours hunted\"."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Threat hunting",
+      "definition": "Proactive search for undetected threats."
+    },
+    {
+      "term": "Hypothesis",
+      "definition": "Testable assumption about attacker activity."
+    },
+    {
+      "term": "Stacking",
+      "definition": "Counting occurrences to find rare outliers."
+    },
+    {
+      "term": "Beaconing",
+      "definition": "Regular check-ins from malware to C2."
+    },
+    {
+      "term": "Pivoting",
+      "definition": "Following related evidence from one artifact to another."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Threat hunting assumes…",
+      "options": [
+        "Everything is safe",
+        "Only external scans matter",
+        "An attacker may already be present undetected",
+        "Alerts catch everything"
+      ],
+      "answer": 2,
+      "explain": "Assume breach."
+    },
+    {
+      "q": "Stacking helps find…",
+      "options": [
+        "Common benign activity",
+        "Rare outliers worth investigating",
+        "Passwords",
+        "CVEs"
+      ],
+      "answer": 1,
+      "explain": "Rarity is a signal."
+    },
+    {
+      "q": "Good hunts start with…",
+      "options": [
+        "A random query",
+        "Buying tools",
+        "Deleting logs",
+        "A clear hypothesis"
+      ],
+      "answer": 3,
+      "explain": "Hypothesis-driven approach."
+    },
+    {
+      "q": "A successful hunt should end with…",
+      "options": [
+        "New or improved automated detections",
+        "Nothing documented",
+        "Turning off EDR",
+        "A firewall reboot"
+      ],
+      "answer": 0,
+      "explain": "Operationalize findings."
+    },
+    {
+      "q": "Regular outbound connections every 60 seconds to a rare domain may indicate…",
+      "options": [
+        "DNS caching",
+        "Normal browsing",
+        "Printer jobs",
+        "Beaconing to C2"
+      ],
+      "answer": 3,
+      "explain": "Periodic beacons are classic C2."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "b2-l1-how-computers-work",
+  "title": "How Computers Work (for Security)",
+  "level": "beginner",
+  "minutes": 9,
+  "objectives": [
+    "Describe CPU, memory, storage and the operating system",
+    "Explain processes, users and permissions",
+    "Understand why updates and least privilege matter",
+    "Know the difference between kernel and user space"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Attackers target the way computers work, so understanding the basics helps you understand every attack later."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Component",
+        "Role",
+        "Security angle"
+      ],
+      "rows": [
+        [
+          "CPU",
+          "Executes instructions",
+          "Hardware flaws (e.g. Spectre/Meltdown) can leak data between programs"
+        ],
+        [
+          "RAM (memory)",
+          "Holds running programs and data",
+          "Passwords and keys may sit in memory; memory bugs allow code execution"
+        ],
+        [
+          "Storage (SSD/HDD)",
+          "Keeps files permanently",
+          "Encrypt it so a stolen laptop does not leak data"
+        ],
+        [
+          "Operating system",
+          "Manages hardware, users, processes",
+          "Its permission model is a key line of defense"
+        ],
+        [
+          "Firmware/BIOS/UEFI",
+          "Starts the machine",
+          "Secure Boot stops tampered boot code"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Processes and privileges"
+    },
+    {
+      "type": "text",
+      "md": "Every running program is a **process** that runs as some **user**. The OS decides what each user may touch. The all-powerful account is `root` on Linux/macOS and `Administrator`/`SYSTEM` on Windows. The **kernel** is the core of the OS with full hardware access; normal apps run in restricted **user space**."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Least privilege",
+      "text": "Use a standard account for daily work and elevate only when needed. If malware runs as a normal user, it can do far less damage than if it runs as admin."
+    },
+    {
+      "type": "heading",
+      "text": "Software, bugs and patches"
+    },
+    {
+      "type": "text",
+      "md": "Software is written by humans, so it has bugs. Some bugs are **vulnerabilities**. When vendors fix them they release **patches**. Attackers often reverse-engineer patches to target people who have not updated yet, so updating quickly is one of the most effective defenses there is."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Unpatched device",
+        "items": [
+          "Known public vulnerabilities",
+          "Automated attacks find it quickly",
+          "Old browser and plugins"
+        ]
+      },
+      "right": {
+        "title": "Patched device",
+        "items": [
+          "Known holes closed",
+          "Automatic updates on",
+          "Unsupported software removed"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Try it",
+      "text": "Open your OS settings and find (1) automatic updates, (2) your account type (standard or admin), (3) disk encryption: FileVault on macOS, BitLocker on Windows."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Operating system (OS)",
+      "definition": "Software that manages hardware, users and programs, e.g. macOS, Windows, Linux, Android."
+    },
+    {
+      "term": "Process",
+      "definition": "A running instance of a program."
+    },
+    {
+      "term": "Kernel",
+      "definition": "The core of the OS with full control over hardware."
+    },
+    {
+      "term": "Root / Administrator",
+      "definition": "The most privileged account on a system."
+    },
+    {
+      "term": "Patch",
+      "definition": "An update that fixes bugs or vulnerabilities."
+    },
+    {
+      "term": "Least privilege",
+      "definition": "Giving users and programs only the access they need, nothing more."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Why should you use a standard (non-admin) account day to day?",
+      "options": [
+        "It is faster",
+        "Admins cannot browse the web",
+        "Malware running as you can do less damage",
+        "It saves battery"
+      ],
+      "answer": 2,
+      "explain": "Least privilege limits the impact of a compromise."
+    },
+    {
+      "q": "What is a patch?",
+      "options": [
+        "An update that fixes bugs or vulnerabilities",
+        "A sticker on a laptop",
+        "A type of virus",
+        "A network cable"
+      ],
+      "answer": 0,
+      "explain": "Patches fix known problems, including security holes."
+    },
+    {
+      "q": "Which part of the OS has full hardware access?",
+      "options": [
+        "Kernel",
+        "User space",
+        "Browser",
+        "Shell"
+      ],
+      "answer": 0,
+      "explain": "The kernel runs with the highest privilege."
+    },
+    {
+      "q": "Full-disk encryption mainly protects against…",
+      "options": [
+        "Phishing",
+        "Weak Wi-Fi",
+        "DDoS",
+        "Data theft from a lost or stolen device"
+      ],
+      "answer": 3,
+      "explain": "If the device is stolen, the data stays unreadable without the key."
+    },
+    {
+      "q": "Why do attackers study newly released patches?",
+      "options": [
+        "To install them",
+        "They do not",
+        "To sell them",
+        "To learn the flaw and attack unpatched systems"
+      ],
+      "answer": 3,
+      "explain": "Patch diffing reveals the bug; unpatched systems become targets."
+    }
+  ]
+}

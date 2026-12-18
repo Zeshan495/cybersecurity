@@ -1,0 +1,174 @@
+{
+  "id": "e3-l1-red-blue-purple",
+  "title": "Red, Blue & Purple Teaming",
+  "level": "expert",
+  "minutes": 10,
+  "objectives": [
+    "Define red, blue and purple team roles",
+    "Explain adversary emulation vs penetration testing",
+    "Run a purple team exercise to improve detection",
+    "Measure outcomes"
+  ],
+  "blocks": [
+    {
+      "type": "table",
+      "headers": [
+        "Team",
+        "Mission"
+      ],
+      "rows": [
+        [
+          "Red",
+          "Emulate real adversaries with authorization to test people, process and technology"
+        ],
+        [
+          "Blue",
+          "Defend: prevent, detect, respond"
+        ],
+        [
+          "Purple",
+          "Red and blue collaborate openly to improve detection in real time"
+        ],
+        [
+          "White",
+          "Referees: rules of engagement, deconfliction, scoring"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Red team engagement",
+        "items": [
+          "Objective-based (e.g. reach payroll data)",
+          "Stealthy; blue team usually unaware",
+          "Tests detection and response end to end",
+          "Weeks to months"
+        ]
+      },
+      "right": {
+        "title": "Purple team exercise",
+        "items": [
+          "Technique-by-technique",
+          "Open collaboration",
+          "Immediate tuning of detections",
+          "Days"
+        ]
+      }
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Choose threat",
+          "text": "Pick an adversary relevant to your sector and its ATT&CK techniques."
+        },
+        {
+          "title": "Plan",
+          "text": "Define techniques, safe test procedures, success criteria, rules of engagement."
+        },
+        {
+          "title": "Execute",
+          "text": "Red runs each technique in a controlled way (e.g. Atomic Red Team in lab or approved hosts)."
+        },
+        {
+          "title": "Observe",
+          "text": "Blue checks: logged? alerted? blocked?"
+        },
+        {
+          "title": "Improve",
+          "text": "Tune or create detections, then re-run."
+        },
+        {
+          "title": "Report",
+          "text": "Coverage before vs after."
+        }
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "kill-chain",
+      "caption": "Purple teams walk each stage and technique, checking whether defenders can see and stop it."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Breach and attack simulation",
+      "text": "BAS tools continuously run safe simulations of attacker techniques to validate controls between human-led exercises."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Red team",
+      "definition": "Authorized adversary emulation team."
+    },
+    {
+      "term": "Blue team",
+      "definition": "Defensive security team."
+    },
+    {
+      "term": "Purple teaming",
+      "definition": "Collaborative exercise to improve detection and response."
+    },
+    {
+      "term": "Adversary emulation",
+      "definition": "Reproducing a specific threat actor’s TTPs."
+    },
+    {
+      "term": "BAS",
+      "definition": "Breach and Attack Simulation tools."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Purple teaming is best described as…",
+      "options": [
+        "Red and blue collaborating to improve defenses",
+        "A secret attack",
+        "A compliance audit",
+        "A firewall brand"
+      ],
+      "answer": 0,
+      "explain": "Collaboration is the point."
+    },
+    {
+      "q": "Red team engagements primarily test…",
+      "options": [
+        "Code style",
+        "Website design",
+        "Printer settings",
+        "Detection and response against realistic adversaries"
+      ],
+      "answer": 3,
+      "explain": "End-to-end defensive capability."
+    },
+    {
+      "q": "The white team’s role is to…",
+      "options": [
+        "Referee and manage rules of engagement",
+        "Attack",
+        "Write code",
+        "Sell products"
+      ],
+      "answer": 0,
+      "explain": "They deconflict and oversee."
+    },
+    {
+      "q": "A successful purple exercise outputs…",
+      "options": [
+        "Nothing",
+        "Deleted logs",
+        "More admin accounts",
+        "Improved detection coverage"
+      ],
+      "answer": 3,
+      "explain": "Measured coverage improvement."
+    }
+  ]
+}

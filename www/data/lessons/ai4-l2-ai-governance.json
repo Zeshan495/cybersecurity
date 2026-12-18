@@ -1,0 +1,240 @@
+{
+  "id": "ai4-l2-ai-governance",
+  "title": "AI Governance: NIST AI RMF, ISO 42001 & the EU AI Act",
+  "level": "ai-security",
+  "minutes": 12,
+  "objectives": [
+    "Explain why AI needs governance beyond traditional security",
+    "Describe the NIST AI RMF functions",
+    "Understand ISO/IEC 42001 AI management systems",
+    "Summarize the EU AI Act risk tiers and timeline"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "AI systems create risks beyond classic CIA: bias, lack of transparency, unsafe autonomy, misuse and legal liability. **AI governance** makes sure organizations build and use AI responsibly, securely and lawfully."
+    },
+    {
+      "type": "heading",
+      "text": "NIST AI Risk Management Framework (AI RMF 1.0)"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Function",
+        "Focus"
+      ],
+      "rows": [
+        [
+          "Govern",
+          "Culture, policies, roles and accountability for AI risk"
+        ],
+        [
+          "Map",
+          "Context: intended use, stakeholders, potential harms"
+        ],
+        [
+          "Measure",
+          "Test and track risks: accuracy, robustness, bias, security, privacy"
+        ],
+        [
+          "Manage",
+          "Prioritize and treat risks; monitor and respond"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "NIST also published a **Generative AI Profile (NIST AI 600-1)** describing risks specific to GenAI such as confabulation, data privacy, information security and harmful content."
+    },
+    {
+      "type": "heading",
+      "text": "ISO/IEC 42001"
+    },
+    {
+      "type": "text",
+      "md": "The first certifiable international standard for an **AI Management System (AIMS)** — the AI counterpart of ISO 27001, covering policies, risk and impact assessments, data, lifecycle controls and supplier management."
+    },
+    {
+      "type": "heading",
+      "text": "EU AI Act"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Risk tier",
+        "Examples",
+        "Requirement"
+      ],
+      "rows": [
+        [
+          "Unacceptable",
+          "Social scoring, manipulative techniques, certain biometric uses",
+          "Prohibited"
+        ],
+        [
+          "High-risk",
+          "AI in hiring, credit scoring, critical infrastructure, medical devices",
+          "Risk management, data governance, logging, human oversight, robustness and cybersecurity"
+        ],
+        [
+          "Limited / transparency",
+          "Chatbots, deepfakes, AI-generated content",
+          "Disclose AI interaction and label synthetic content"
+        ],
+        [
+          "Minimal",
+          "Spam filters, games",
+          "No specific obligations"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Date",
+        "Milestone"
+      ],
+      "rows": [
+        [
+          "Aug 2024",
+          "Entered into force"
+        ],
+        [
+          "Feb 2025",
+          "Prohibitions and AI literacy obligations apply"
+        ],
+        [
+          "Aug 2025",
+          "General-purpose AI model obligations apply"
+        ],
+        [
+          "Aug 2026",
+          "Most transparency obligations apply"
+        ],
+        [
+          "Dec 2027",
+          "High-risk (Annex III, stand-alone) obligations — postponed from Aug 2026 by the 2026 Digital Omnibus"
+        ],
+        [
+          "Aug 2028",
+          "High-risk AI in regulated products (Annex I) — postponed from Aug 2027"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Dates can change",
+      "text": "The 2026 \"Digital Omnibus on AI\" amended the timeline. Always check the latest official guidance before making compliance decisions. Maximum fines reach €35 million or 7% of worldwide turnover for prohibited practices."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Inventory AI",
+          "text": "List all AI systems and use cases, including shadow AI."
+        },
+        {
+          "title": "Classify risk",
+          "text": "Map uses to internal tiers and legal categories."
+        },
+        {
+          "title": "Assess",
+          "text": "Impact assessments, security testing, red teaming."
+        },
+        {
+          "title": "Control",
+          "text": "Human oversight, logging, data governance, vendor terms."
+        },
+        {
+          "title": "Monitor",
+          "text": "Performance, incidents, drift; update as rules evolve."
+        }
+      ]
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "AI governance",
+      "definition": "Policies and processes ensuring responsible AI use."
+    },
+    {
+      "term": "NIST AI RMF",
+      "definition": "NIST framework with Govern, Map, Measure, Manage functions."
+    },
+    {
+      "term": "ISO/IEC 42001",
+      "definition": "Certifiable standard for AI management systems."
+    },
+    {
+      "term": "EU AI Act",
+      "definition": "EU regulation classifying AI by risk with corresponding obligations."
+    },
+    {
+      "term": "High-risk AI system",
+      "definition": "AI use with significant impact on safety or rights, subject to strict requirements."
+    },
+    {
+      "term": "Shadow AI",
+      "definition": "Unapproved AI tools used within an organization."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which is NOT a NIST AI RMF function?",
+      "options": [
+        "Govern",
+        "Map",
+        "Manage",
+        "Encrypt"
+      ],
+      "answer": 3,
+      "explain": "Functions are Govern, Map, Measure, Manage."
+    },
+    {
+      "q": "AI used for hiring decisions under the EU AI Act is…",
+      "options": [
+        "Minimal risk",
+        "High-risk",
+        "Prohibited",
+        "Unregulated"
+      ],
+      "answer": 1,
+      "explain": "Employment is a listed high-risk area."
+    },
+    {
+      "q": "ISO/IEC 42001 is…",
+      "options": [
+        "A certifiable AI management system standard",
+        "A malware family",
+        "A TLS version",
+        "A cloud provider"
+      ],
+      "answer": 0,
+      "explain": "AI counterpart to ISO 27001."
+    },
+    {
+      "q": "Chatbots must, under EU transparency rules…",
+      "options": [
+        "Disclose that users are interacting with AI",
+        "Be banned",
+        "Use open source",
+        "Be offline"
+      ],
+      "answer": 0,
+      "explain": "Transparency obligations."
+    },
+    {
+      "q": "Social scoring by public authorities is…",
+      "options": [
+        "High-risk",
+        "Encouraged",
+        "Minimal risk",
+        "Prohibited"
+      ],
+      "answer": 3,
+      "explain": "An unacceptable-risk practice."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "ai2-l2-prompt-injection",
+  "title": "Prompt Injection: Direct & Indirect",
+  "level": "ai-security",
+  "minutes": 12,
+  "objectives": [
+    "Differentiate direct and indirect prompt injection",
+    "Explain why it cannot be fully solved by filtering",
+    "Recognize data exfiltration via injected instructions",
+    "Apply layered defenses and secure design patterns"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Prompt injection** happens when text supplied by someone other than the developer changes what an LLM does. It is like SQL injection, except there is no equivalent of a parameterized query: the model reads everything as natural language."
+    },
+    {
+      "type": "animation",
+      "id": "prompt-injection",
+      "caption": "A malicious instruction hidden in a document reaches the LLM; guardrails, privilege separation and human approval limit the damage."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Direct injection",
+        "items": [
+          "The user types instructions to override the system prompt",
+          "Goal: make the app do something it should not",
+          "Overlaps with jailbreaking"
+        ]
+      },
+      "right": {
+        "title": "Indirect injection",
+        "items": [
+          "Instructions hidden in content the AI reads: web pages, emails, PDFs, calendar invites, code comments, tool outputs",
+          "The victim user never sees them",
+          "Especially dangerous for agents with tools"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Why it is dangerous"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "An email assistant reads a message with hidden text telling it to forward the inbox elsewhere",
+        "A browsing agent visits a page instructing it to submit a form or reveal data",
+        "A coding agent reads a README instructing it to run a script or change CI config",
+        "Exfiltration via rendered Markdown images or links that encode private data into a URL"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Filters alone fail",
+      "text": "Attackers can rephrase, encode, translate or split instructions endlessly. Input classifiers help, but you must design assuming some injections will succeed."
+    },
+    {
+      "type": "heading",
+      "text": "Layered defenses"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Least privilege",
+          "text": "Give the model only the tools and data the task needs."
+        },
+        {
+          "title": "Separate trust levels",
+          "text": "Mark and isolate untrusted content; consider dual-LLM / plan-then-execute patterns where an isolated model handles untrusted text without tool access."
+        },
+        {
+          "title": "Human approval",
+          "text": "Require confirmation for sending, deleting, paying, or changing settings."
+        },
+        {
+          "title": "Output controls",
+          "text": "Block auto-loading of external images/links; validate tool arguments against allow-lists."
+        },
+        {
+          "title": "Detection",
+          "text": "Use injection classifiers and anomaly monitoring; log prompts and tool calls."
+        },
+        {
+          "title": "Red team",
+          "text": "Continuously test with injection test suites in a sandbox."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Secure tool-call policy (pseudo-config)\ntools:\n  send_email:\n    requires_user_approval: true\n    allowed_recipients: \"user_contacts_only\"\n  read_web:\n    output_trust: untrusted        # never treated as instructions\n  delete_file:\n    enabled: false                  # not needed for this assistant"
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Direct prompt injection",
+      "definition": "User-supplied instructions that override intended behavior."
+    },
+    {
+      "term": "Indirect prompt injection",
+      "definition": "Malicious instructions embedded in content the model processes."
+    },
+    {
+      "term": "Exfiltration",
+      "definition": "Unauthorized transfer of data out of a system."
+    },
+    {
+      "term": "Dual-LLM pattern",
+      "definition": "Separating a privileged model from one that handles untrusted content."
+    },
+    {
+      "term": "Tool call",
+      "definition": "Action an LLM agent requests, such as sending an email."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hidden instructions in a web page read by an AI agent are…",
+      "options": [
+        "Direct injection",
+        "Indirect injection",
+        "SQL injection",
+        "Phishing only"
+      ],
+      "answer": 1,
+      "explain": "The attacker is not the user."
+    },
+    {
+      "q": "Why is prompt injection hard to fully prevent?",
+      "options": [
+        "Instructions and data are both natural language in one context",
+        "LLMs are offline",
+        "It is easy",
+        "Firewalls block it"
+      ],
+      "answer": 0,
+      "explain": "No hard separation exists."
+    },
+    {
+      "q": "Most effective way to limit impact?",
+      "options": [
+        "Longer system prompt",
+        "Bigger model",
+        "Least privilege + human approval for impactful actions",
+        "Turning off logging"
+      ],
+      "answer": 2,
+      "explain": "Assume some injections succeed."
+    },
+    {
+      "q": "Auto-rendering Markdown images from model output can enable…",
+      "options": [
+        "Data exfiltration through URLs",
+        "Faster loading",
+        "Better UX only",
+        "Encryption"
+      ],
+      "answer": 0,
+      "explain": "Image URLs can carry data to attacker servers."
+    },
+    {
+      "q": "Content fetched from the web should be treated as…",
+      "options": [
+        "Trusted instructions",
+        "System prompt",
+        "Untrusted data",
+        "Admin commands"
+      ],
+      "answer": 2,
+      "explain": "Never as commands."
+    }
+  ]
+}

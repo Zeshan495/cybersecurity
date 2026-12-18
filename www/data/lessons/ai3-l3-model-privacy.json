@@ -1,0 +1,165 @@
+{
+  "id": "ai3-l3-model-privacy",
+  "title": "Model Privacy: Membership Inference, Extraction & Data Leakage",
+  "level": "ai-security",
+  "minutes": 10,
+  "objectives": [
+    "Explain membership inference and model inversion",
+    "Understand model extraction (stealing)",
+    "Recognize training-data memorization and leakage in LLMs",
+    "Apply privacy defenses such as differential privacy and access controls"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Models can leak information about the data they were trained on, and their behavior itself is valuable intellectual property. Privacy attacks target both."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Attack",
+        "Goal",
+        "Defense"
+      ],
+      "rows": [
+        [
+          "Membership inference",
+          "Determine whether a specific record was in the training set (e.g. a patient in a disease dataset)",
+          "Differential privacy, regularization, limit confidence scores"
+        ],
+        [
+          "Model inversion / attribute inference",
+          "Reconstruct sensitive features of training data",
+          "Limit output detail, DP"
+        ],
+        [
+          "Training data extraction",
+          "Make an LLM regurgitate memorized secrets or PII",
+          "Data deduplication and scrubbing, output filters"
+        ],
+        [
+          "Model extraction (stealing)",
+          "Clone a model’s functionality via many queries",
+          "Rate limits, query monitoring, watermarking, terms enforcement"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Differential privacy (DP)"
+    },
+    {
+      "type": "text",
+      "md": "DP adds carefully calibrated noise during training or querying so that the presence or absence of any single person barely changes results. The **privacy budget (epsilon)** controls the trade-off: smaller epsilon = more privacy, usually less accuracy."
+    },
+    {
+      "type": "heading",
+      "text": "Everyday LLM data leakage"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Employees pasting confidential code or customer data into public AI tools",
+        "Chat logs retained or used for training under some consumer terms",
+        "Secrets embedded in fine-tuning datasets",
+        "Shared links to AI conversations becoming public"
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Risky",
+        "items": [
+          "Training on raw production data with PII",
+          "Returning full probability scores to anyone",
+          "Unlimited API queries",
+          "Unapproved AI tools for confidential data"
+        ]
+      },
+      "right": {
+        "title": "Safer",
+        "items": [
+          "Minimize, anonymize and scrub training data",
+          "Return labels or rounded scores",
+          "Rate limits and anomaly detection on queries",
+          "Approved enterprise AI with data-retention controls"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Regulation link",
+      "text": "Under GDPR, personal data in training sets still needs a lawful basis and data subject rights apply. Privacy-by-design for ML is increasingly a legal expectation, not just good practice."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Membership inference",
+      "definition": "Determining whether a record was in a model’s training data."
+    },
+    {
+      "term": "Model inversion",
+      "definition": "Reconstructing training data features from model outputs."
+    },
+    {
+      "term": "Model extraction",
+      "definition": "Replicating a model via queries."
+    },
+    {
+      "term": "Differential privacy",
+      "definition": "Mathematical framework limiting what can be learned about any individual."
+    },
+    {
+      "term": "Memorization",
+      "definition": "Model reproducing exact training content."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Membership inference reveals…",
+      "options": [
+        "The model architecture",
+        "Whether a particular record was used in training",
+        "The GPU type",
+        "The API key"
+      ],
+      "answer": 1,
+      "explain": "A privacy leak about individuals."
+    },
+    {
+      "q": "Which helps defend against model extraction?",
+      "options": [
+        "Unlimited queries",
+        "Rate limiting and query monitoring",
+        "Publishing weights",
+        "Removing auth"
+      ],
+      "answer": 1,
+      "explain": "Make large-scale probing hard and visible."
+    },
+    {
+      "q": "Smaller epsilon in differential privacy means…",
+      "options": [
+        "More privacy, often less accuracy",
+        "Less privacy",
+        "Faster training",
+        "No noise"
+      ],
+      "answer": 0,
+      "explain": "Stronger privacy guarantee."
+    },
+    {
+      "q": "Biggest everyday AI data leak risk in companies?",
+      "options": [
+        "Quantum attacks",
+        "Long passwords",
+        "Solar flares",
+        "Staff pasting confidential data into unapproved AI tools"
+      ],
+      "answer": 3,
+      "explain": "Shadow AI usage."
+    }
+  ]
+}

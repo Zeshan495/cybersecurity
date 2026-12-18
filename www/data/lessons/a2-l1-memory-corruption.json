@@ -1,0 +1,199 @@
+{
+  "id": "a2-l1-memory-corruption",
+  "title": "Memory Corruption & Exploit Mitigations",
+  "level": "advanced",
+  "minutes": 13,
+  "objectives": [
+    "Explain stack and heap memory at a high level",
+    "Describe how a buffer overflow corrupts control data",
+    "Explain mitigations: stack canaries, DEP/NX, ASLR, CFI",
+    "Know why memory-safe languages matter"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Programs written in C and C++ manage memory manually. If a program writes more data into a buffer than it can hold, it overwrites neighboring memory. When that memory includes **control data** such as a saved return address, an attacker might redirect execution."
+    },
+    {
+      "type": "animation",
+      "id": "buffer-overflow",
+      "caption": "An oversized input spills past a buffer on the stack toward the saved return address; a canary, NX and ASLR stop the hijack."
+    },
+    {
+      "type": "heading",
+      "text": "Vulnerable vs secure (C)"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "/* VULNERABLE: no bounds check */\nvoid greet(const char *name) {\n    char buf[16];\n    strcpy(buf, name);          /* overflows if name > 15 chars */\n    printf(\"Hi %s\\n\", buf);\n}\n\n/* SAFER: bounded copy and length check */\nvoid greet(const char *name) {\n    char buf[16];\n    if (strlen(name) >= sizeof(buf)) return;   /* reject */\n    snprintf(buf, sizeof(buf), \"%s\", name);\n    printf(\"Hi %s\\n\", buf);\n}"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Bug class",
+        "Idea"
+      ],
+      "rows": [
+        [
+          "Stack buffer overflow",
+          "Overwrite local data and saved return address"
+        ],
+        [
+          "Heap overflow",
+          "Corrupt heap metadata or adjacent objects"
+        ],
+        [
+          "Use-after-free",
+          "Using memory after it was freed and reused"
+        ],
+        [
+          "Integer overflow",
+          "Size calculations wrap around, leading to small allocations"
+        ],
+        [
+          "Format string",
+          "User input used as a printf format"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Mitigations"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Mitigation",
+        "What it does"
+      ],
+      "rows": [
+        [
+          "Stack canary",
+          "Secret value before the return address; checked before returning"
+        ],
+        [
+          "DEP / NX",
+          "Marks stack and heap non-executable"
+        ],
+        [
+          "ASLR",
+          "Randomizes memory layout so addresses are unpredictable"
+        ],
+        [
+          "CFI / CET shadow stacks",
+          "Validates control-flow targets and return addresses in hardware"
+        ],
+        [
+          "PIE / RELRO / FORTIFY_SOURCE",
+          "Compiler and linker hardening"
+        ],
+        [
+          "Sandboxing",
+          "Limits what a compromised process can do"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Memory-safe languages",
+      "text": "Major vendors have reported that a large share (often around 70%) of their serious security bugs are memory-safety issues. Rust, Go, Swift, Java, C# and Kotlin eliminate most of these classes, which is why governments and industry now push memory-safe roadmaps."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "For developers",
+      "text": "Compile with modern hardening flags, fuzz your parsers (libFuzzer, AFL++), run sanitizers (ASan, UBSan) in CI, and prefer memory-safe languages for new code."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Buffer overflow",
+      "definition": "Writing beyond the bounds of a memory buffer."
+    },
+    {
+      "term": "Stack canary",
+      "definition": "Guard value detecting stack overwrites."
+    },
+    {
+      "term": "DEP/NX",
+      "definition": "Prevents code execution from data memory."
+    },
+    {
+      "term": "ASLR",
+      "definition": "Address Space Layout Randomization."
+    },
+    {
+      "term": "Use-after-free",
+      "definition": "Accessing memory after it has been freed."
+    },
+    {
+      "term": "Fuzzing",
+      "definition": "Automated testing with large amounts of malformed input."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does a stack canary detect?",
+      "options": [
+        "Phishing",
+        "Weak passwords",
+        "Overwrites of the stack before return",
+        "Network scans"
+      ],
+      "answer": 2,
+      "explain": "A changed canary aborts the program."
+    },
+    {
+      "q": "ASLR makes exploitation harder by…",
+      "options": [
+        "Encrypting memory",
+        "Blocking ports",
+        "Randomizing memory addresses",
+        "Hashing data"
+      ],
+      "answer": 2,
+      "explain": "Attackers cannot predict addresses."
+    },
+    {
+      "q": "DEP/NX prevents…",
+      "options": [
+        "Reading files",
+        "Running code from data regions like the stack",
+        "DNS lookups",
+        "Logging"
+      ],
+      "answer": 1,
+      "explain": "Injected data cannot execute directly."
+    },
+    {
+      "q": "Which language feature eliminates most overflow bugs?",
+      "options": [
+        "Manual memory management",
+        "Macros",
+        "Global variables",
+        "Memory safety (e.g. Rust)"
+      ],
+      "answer": 3,
+      "explain": "Bounds and lifetime checks prevent these bugs."
+    },
+    {
+      "q": "Fuzzing helps by…",
+      "options": [
+        "Finding crashes from unexpected inputs",
+        "Encrypting code",
+        "Writing documentation",
+        "Blocking attacks at runtime"
+      ],
+      "answer": 0,
+      "explain": "Crashes often reveal memory bugs."
+    }
+  ]
+}

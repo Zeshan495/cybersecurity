@@ -1,0 +1,186 @@
+{
+  "id": "ai1-l2-ml-threat-detection",
+  "title": "Machine Learning for Threat & Anomaly Detection",
+  "level": "ai-security",
+  "minutes": 11,
+  "objectives": [
+    "Explain where ML improves detection (email, endpoint, network, identity, fraud)",
+    "Understand anomaly detection, baselines and UEBA",
+    "Recognize ML limitations: false positives, drift, explainability, evasion",
+    "Combine ML with rules and human analysis"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Security generates far more data than humans can read. ML helps find needles in haystacks by learning what \"normal\" looks like and highlighting what does not fit."
+    },
+    {
+      "type": "animation",
+      "id": "ai-threat-detection",
+      "caption": "A model learns normal traffic patterns, then flags anomalous behavior for analysts."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Use case",
+        "What the model learns"
+      ],
+      "rows": [
+        [
+          "Email security",
+          "Language, sender behavior and link features of phishing/BEC"
+        ],
+        [
+          "Endpoint (EDR)",
+          "Malicious file features and process behavior sequences"
+        ],
+        [
+          "Network (NDR)",
+          "Beaconing, exfiltration volumes, unusual protocols"
+        ],
+        [
+          "Identity / UEBA",
+          "Normal login times, locations, devices per user"
+        ],
+        [
+          "Fraud",
+          "Abnormal transactions"
+        ],
+        [
+          "Vulnerability prioritization",
+          "Likelihood of exploitation (e.g. EPSS)"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# Toy anomaly detection on login features (for learning, using scikit-learn)\nfrom sklearn.ensemble import IsolationForest\nimport numpy as np\n\n# features: [hour_of_day, failed_attempts, new_device(0/1), distance_km]\nnormal = np.array([[9,0,0,5],[10,1,0,3],[14,0,0,8],[18,0,0,2],[11,0,0,4]])\nmodel = IsolationForest(contamination=0.1, random_state=42).fit(normal)\n\nsuspicious = np.array([[3,12,1,8000]])\nprint(model.predict(suspicious))   # -1 = anomaly, 1 = normal"
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Rules / signatures",
+        "items": [
+          "Precise for known threats",
+          "Easy to explain",
+          "Miss novel attacks",
+          "Manual maintenance"
+        ]
+      },
+      "right": {
+        "title": "Machine learning",
+        "items": [
+          "Finds unknown patterns",
+          "Scales to huge data",
+          "False positives and harder to explain",
+          "Can drift or be evaded"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "Limitations to respect"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Base-rate problem**: attacks are rare, so even a 1% false positive rate on millions of events floods analysts",
+        "**Concept drift**: new software, remote work and attacker changes shift normal behavior",
+        "**Explainability**: analysts need to know *why* something was flagged",
+        "**Adversarial evasion**: attackers can shape behavior to look normal (see Adversarial ML)",
+        "**Data quality**: garbage in, garbage out"
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Best practice",
+      "text": "Use ML as one layer alongside rules, threat intel and human expertise. Feed analyst verdicts back as labels, monitor model performance, and keep explainable features."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Anomaly detection",
+      "definition": "Finding data points that deviate from normal patterns."
+    },
+    {
+      "term": "UEBA",
+      "definition": "User and Entity Behavior Analytics."
+    },
+    {
+      "term": "NDR",
+      "definition": "Network Detection and Response."
+    },
+    {
+      "term": "Base-rate fallacy",
+      "definition": "Ignoring how rare true events are when judging alert accuracy."
+    },
+    {
+      "term": "Isolation Forest",
+      "definition": "Algorithm isolating anomalies via random partitioning."
+    },
+    {
+      "term": "Explainability",
+      "definition": "Ability to understand why a model made a decision."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "UEBA detects threats by…",
+      "options": [
+        "Signature matching only",
+        "Encrypting data",
+        "Blocking all logins",
+        "Learning normal user/entity behavior and spotting deviations"
+      ],
+      "answer": 3,
+      "explain": "Behavioral baselines."
+    },
+    {
+      "q": "Why can a 1% false positive rate still be a problem?",
+      "options": [
+        "It cannot",
+        "With millions of events it creates huge alert volumes",
+        "It is too accurate",
+        "Models ignore it"
+      ],
+      "answer": 1,
+      "explain": "Base-rate problem."
+    },
+    {
+      "q": "Concept drift means…",
+      "options": [
+        "Model theft",
+        "Data encryption",
+        "Faster inference",
+        "Normal behavior changes over time, degrading the model"
+      ],
+      "answer": 3,
+      "explain": "Monitor and retrain."
+    },
+    {
+      "q": "Best approach for detection?",
+      "options": [
+        "ML only",
+        "Combine ML, rules, intel and human analysts",
+        "Rules only",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explain": "Layered detection."
+    },
+    {
+      "q": "In the Isolation Forest example, a prediction of -1 means…",
+      "options": [
+        "Normal",
+        "Error",
+        "Anomaly",
+        "Unknown"
+      ],
+      "answer": 2,
+      "explain": "scikit-learn marks outliers as -1."
+    }
+  ]
+}

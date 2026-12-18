@@ -1,0 +1,216 @@
+{
+  "id": "i1-l1-osi-tcpip",
+  "title": "The OSI & TCP/IP Models",
+  "level": "intermediate",
+  "minutes": 11,
+  "objectives": [
+    "Name the 7 OSI layers and 4 TCP/IP layers",
+    "Explain encapsulation and decapsulation",
+    "Map protocols and devices to layers",
+    "Map attacks and defenses to layers"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Networking is complex, so we split it into **layers**. Each layer has one job and talks only to the layers above and below. The **OSI model** (7 layers) is used for teaching and troubleshooting; the **TCP/IP model** (4 layers) is what the internet actually runs on."
+    },
+    {
+      "type": "animation",
+      "id": "packet-journey",
+      "caption": "Watch data get wrapped with a header at each layer on the way down (encapsulation) and unwrapped on the way up."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "#",
+        "OSI layer",
+        "TCP/IP layer",
+        "Examples",
+        "Attacks / defenses"
+      ],
+      "rows": [
+        [
+          "7",
+          "Application",
+          "Application",
+          "HTTP, DNS, SMTP, SSH",
+          "SQLi, XSS / WAF, secure coding"
+        ],
+        [
+          "6",
+          "Presentation",
+          "Application",
+          "TLS encryption, encoding",
+          "Weak ciphers / modern TLS"
+        ],
+        [
+          "5",
+          "Session",
+          "Application",
+          "Session setup",
+          "Session hijacking / secure tokens"
+        ],
+        [
+          "4",
+          "Transport",
+          "Transport",
+          "TCP, UDP, ports",
+          "SYN flood / SYN cookies, firewalls"
+        ],
+        [
+          "3",
+          "Network",
+          "Internet",
+          "IP, ICMP, routers",
+          "IP spoofing / filtering, IPsec"
+        ],
+        [
+          "2",
+          "Data link",
+          "Link",
+          "Ethernet, MAC, switches, Wi-Fi",
+          "ARP spoofing, MAC flooding / port security, 802.1X"
+        ],
+        [
+          "1",
+          "Physical",
+          "Link",
+          "Cables, radio, fiber",
+          "Wiretapping, jamming / physical security"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Memory trick",
+      "text": "From layer 1 up: **P**lease **D**o **N**ot **T**hrow **S**ausage **P**izza **A**way."
+    },
+    {
+      "type": "heading",
+      "text": "Encapsulation names"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Layer",
+        "Data unit (PDU)"
+      ],
+      "rows": [
+        [
+          "Application",
+          "Data / message"
+        ],
+        [
+          "Transport",
+          "Segment (TCP) / datagram (UDP)"
+        ],
+        [
+          "Network",
+          "Packet"
+        ],
+        [
+          "Data link",
+          "Frame"
+        ],
+        [
+          "Physical",
+          "Bits"
+        ]
+      ]
+    },
+    {
+      "type": "text",
+      "md": "Knowing the layer of a problem tells you which tool to use: a **firewall** mostly works at layers 3–4, a **web application firewall** at layer 7, and **802.1X** network access control at layer 2."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Why defenders care",
+      "text": "Attacks at lower layers (like ARP spoofing on a LAN) can undermine everything above. Defense in depth means protecting multiple layers so one failure is not fatal."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "OSI model",
+      "definition": "Seven-layer conceptual model of network communication."
+    },
+    {
+      "term": "TCP/IP model",
+      "definition": "Four-layer practical model used by the internet."
+    },
+    {
+      "term": "Encapsulation",
+      "definition": "Adding headers as data moves down the layers."
+    },
+    {
+      "term": "PDU",
+      "definition": "Protocol Data Unit: the name for data at a given layer."
+    },
+    {
+      "term": "ARP spoofing",
+      "definition": "Faking ARP replies to redirect local traffic."
+    },
+    {
+      "term": "WAF",
+      "definition": "Web Application Firewall operating at layer 7."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "At which OSI layer do routers and IP operate?",
+      "options": [
+        "2",
+        "4",
+        "3",
+        "7"
+      ],
+      "answer": 2,
+      "explain": "Layer 3 = Network."
+    },
+    {
+      "q": "SQL injection is an attack at which layer?",
+      "options": [
+        "Physical",
+        "Data link",
+        "Application",
+        "Transport"
+      ],
+      "answer": 2,
+      "explain": "It targets application logic at layer 7."
+    },
+    {
+      "q": "What is the PDU name at the transport layer for TCP?",
+      "options": [
+        "Frame",
+        "Bit",
+        "Segment",
+        "Packet"
+      ],
+      "answer": 2,
+      "explain": "TCP units are segments."
+    },
+    {
+      "q": "ARP spoofing happens at which layer?",
+      "options": [
+        "Network (3)",
+        "Data link (2)",
+        "Session (5)",
+        "Application (7)"
+      ],
+      "answer": 1,
+      "explain": "ARP maps IPs to MACs on the local link."
+    },
+    {
+      "q": "Encapsulation means…",
+      "options": [
+        "Adding headers as data moves down the stack",
+        "Removing headers",
+        "Encrypting all data",
+        "Compressing packets"
+      ],
+      "answer": 0,
+      "explain": "Each layer wraps the data with its own header."
+    }
+  ]
+}

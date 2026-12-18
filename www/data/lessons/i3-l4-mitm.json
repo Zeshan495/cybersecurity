@@ -1,0 +1,174 @@
+{
+  "id": "i3-l4-mitm",
+  "title": "Man-in-the-Middle Attacks",
+  "level": "intermediate",
+  "minutes": 10,
+  "objectives": [
+    "Explain how MITM attacks intercept traffic",
+    "Describe ARP spoofing, evil twin, DNS spoofing and SSL stripping conceptually",
+    "Explain why TLS with validation defeats MITM",
+    "Apply network and application defenses"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In a **man-in-the-middle (MITM)** or **adversary-in-the-middle (AiTM)** attack, the attacker secretly sits between two parties, reading or altering what they exchange."
+    },
+    {
+      "type": "animation",
+      "id": "mitm-attack",
+      "caption": "The attacker relays traffic between victim and server. With properly validated TLS, the attacker sees only encrypted data and certificate warnings."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Technique",
+        "How the attacker gets in the middle",
+        "Defense"
+      ],
+      "rows": [
+        [
+          "ARP spoofing",
+          "Fake ARP replies on the LAN claim to be the gateway",
+          "Dynamic ARP Inspection, 802.1X, encryption"
+        ],
+        [
+          "Evil twin Wi-Fi",
+          "Rogue hotspot with a familiar name",
+          "WPA3-Enterprise, VPN, avoid open networks"
+        ],
+        [
+          "DNS spoofing",
+          "Forged DNS answers",
+          "DNSSEC, DoH/DoT"
+        ],
+        [
+          "SSL stripping",
+          "Downgrading HTTPS to HTTP",
+          "HSTS + preload"
+        ],
+        [
+          "AiTM phishing proxy",
+          "Fake site relays login to real site and steals the session cookie",
+          "Phishing-resistant MFA (FIDO2), token binding, conditional access"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Certificate warnings matter",
+      "text": "If a browser or app shows a certificate error on a familiar site, especially on public Wi-Fi, do NOT click through. That warning is exactly what stops MITM."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Vulnerable app",
+        "items": [
+          "Accepts any certificate (validation disabled)",
+          "Sends tokens over HTTP",
+          "No HSTS"
+        ]
+      },
+      "right": {
+        "title": "Secure app",
+        "items": [
+          "Full certificate and hostname validation",
+          "TLS everywhere",
+          "HSTS preload",
+          "Optional pinning for high-risk mobile apps"
+        ]
+      }
+    },
+    {
+      "type": "code",
+      "lang": "python",
+      "code": "# Vulnerable: disabling verification (never in production)\nrequests.get(\"https://api.example\", verify=False)\n\n# Secure: default verification (and optionally a custom CA bundle)\nrequests.get(\"https://api.example\", timeout=10)"
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "MITM / AiTM",
+      "definition": "Attacker intercepting and possibly modifying communications."
+    },
+    {
+      "term": "ARP spoofing",
+      "definition": "Poisoning ARP caches to redirect LAN traffic."
+    },
+    {
+      "term": "SSL stripping",
+      "definition": "Downgrading a connection from HTTPS to HTTP."
+    },
+    {
+      "term": "HSTS preload",
+      "definition": "Built-in browser list of HTTPS-only sites."
+    },
+    {
+      "term": "Certificate pinning",
+      "definition": "App only accepts specific certificates or keys."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What makes MITM fail against HTTPS?",
+      "options": [
+        "Fast Wi-Fi",
+        "Certificate validation proves the server identity",
+        "Cookies",
+        "Long URLs"
+      ],
+      "answer": 1,
+      "explain": "Without the server’s private key the attacker cannot present a valid certificate."
+    },
+    {
+      "q": "HSTS defends mainly against…",
+      "options": [
+        "SQL injection",
+        "Ransomware",
+        "SSL stripping",
+        "Brute force"
+      ],
+      "answer": 2,
+      "explain": "HSTS forces HTTPS so downgrade fails."
+    },
+    {
+      "q": "AiTM phishing kits can bypass which MFA?",
+      "options": [
+        "SMS and TOTP codes",
+        "FIDO2 hardware keys",
+        "Passkeys",
+        "None"
+      ],
+      "answer": 0,
+      "explain": "Codes can be relayed; FIDO2 is origin-bound."
+    },
+    {
+      "q": "`verify=False` in a client means…",
+      "options": [
+        "Faster TLS",
+        "Stronger encryption",
+        "Certificate validation is disabled — MITM becomes possible",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explain": "Never disable verification in production."
+    },
+    {
+      "q": "ARP spoofing works on…",
+      "options": [
+        "Only IPv6",
+        "Any website worldwide",
+        "Only DNS servers",
+        "The local network segment"
+      ],
+      "answer": 3,
+      "explain": "ARP is local to the broadcast domain."
+    }
+  ]
+}

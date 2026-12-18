@@ -1,0 +1,187 @@
+{
+  "id": "a4-l3-mobile-security",
+  "title": "Mobile App Security (Android & iOS)",
+  "level": "advanced",
+  "minutes": 11,
+  "objectives": [
+    "Understand Android and iOS security models (sandboxing, permissions, signing)",
+    "Know the OWASP Mobile Top 10 themes",
+    "Store data and secrets securely on devices",
+    "Protect network traffic and backend APIs"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Mobile apps — including Capacitor/Cordova hybrid apps like this one — run on devices you do not control. Assume attackers can install your app on a rooted/jailbroken device and inspect everything inside it."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Platform feature",
+        "Android",
+        "iOS"
+      ],
+      "rows": [
+        [
+          "App sandbox",
+          "Linux UID per app + SELinux",
+          "Sandbox containers"
+        ],
+        [
+          "Code signing",
+          "APK/AAB signing; Play Integrity",
+          "Mandatory Apple signing"
+        ],
+        [
+          "Secure key storage",
+          "Android Keystore / StrongBox",
+          "Keychain / Secure Enclave"
+        ],
+        [
+          "Permissions",
+          "Runtime permissions",
+          "Runtime permissions + privacy manifests"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "OWASP Mobile Top 10 (2024) themes"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Improper credential usage (hardcoded keys)",
+        "Inadequate supply chain security (risky SDKs)",
+        "Insecure authentication/authorization",
+        "Insufficient input/output validation",
+        "Insecure communication",
+        "Inadequate privacy controls",
+        "Insufficient binary protections",
+        "Security misconfiguration",
+        "Insecure data storage",
+        "Insufficient cryptography"
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "mitm-attack",
+      "caption": "Apps that skip certificate validation let anyone on the network intercept traffic."
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Insecure",
+        "items": [
+          "Tokens in SharedPreferences / localStorage in plain text",
+          "API keys hardcoded in the APK",
+          "Accepting any TLS certificate",
+          "Exported Android components without permission checks",
+          "Debuggable release build"
+        ]
+      },
+      "right": {
+        "title": "Secure",
+        "items": [
+          "Tokens in Keystore/Keychain",
+          "Backend issues per-user, short-lived tokens",
+          "Strict TLS (optionally pinning)",
+          "android:exported=\"false\" unless needed",
+          "Release builds signed, minified, not debuggable"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Hybrid apps (WebView)",
+      "text": "Lock down navigation to your own origin, disable remote debugging in release, apply a strict CSP, avoid loading remote code, and treat JavaScript bridges as an attack surface."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Testing",
+      "text": "Use the OWASP MASVS (requirements) and MASTG (testing guide). Static analysis tools like MobSF can scan your own APK/IPA for common issues."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "App sandbox",
+      "definition": "Isolation preventing apps from accessing each other’s data."
+    },
+    {
+      "term": "Keystore / Keychain",
+      "definition": "Secure OS storage for keys and secrets."
+    },
+    {
+      "term": "Rooting / jailbreaking",
+      "definition": "Removing platform restrictions to gain full control."
+    },
+    {
+      "term": "MASVS",
+      "definition": "OWASP Mobile Application Security Verification Standard."
+    },
+    {
+      "term": "Exported component",
+      "definition": "Android component accessible to other apps."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where should a mobile app store auth tokens?",
+      "options": [
+        "Plain text file",
+        "In the app icon",
+        "Keystore / Keychain",
+        "Public storage"
+      ],
+      "answer": 2,
+      "explain": "Hardware-backed secure storage."
+    },
+    {
+      "q": "Hardcoding an admin API key in an APK is risky because…",
+      "options": [
+        "Anyone can extract it from the binary",
+        "APKs are signed",
+        "Keys expire",
+        "Android blocks it"
+      ],
+      "answer": 0,
+      "explain": "Assume the binary is public."
+    },
+    {
+      "q": "In hybrid WebView apps you should…",
+      "options": [
+        "Restrict navigation and apply a strict CSP",
+        "Load any remote site",
+        "Enable remote debugging in release",
+        "Disable TLS"
+      ],
+      "answer": 0,
+      "explain": "The WebView is a browser inside your app."
+    },
+    {
+      "q": "What is MASTG?",
+      "options": [
+        "A malware family",
+        "A firewall",
+        "An Android API",
+        "OWASP Mobile Application Security Testing Guide"
+      ],
+      "answer": 3,
+      "explain": "Companion testing guide to MASVS."
+    },
+    {
+      "q": "An exported Android activity without checks may allow…",
+      "options": [
+        "Nothing",
+        "Faster startup",
+        "Better UI",
+        "Other apps to invoke it unexpectedly"
+      ],
+      "answer": 3,
+      "explain": "Restrict exported components."
+    }
+  ]
+}

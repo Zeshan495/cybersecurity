@@ -1,0 +1,197 @@
+{
+  "id": "b3-l6-device-phone-security",
+  "title": "Device & Phone Security",
+  "level": "beginner",
+  "minutes": 9,
+  "objectives": [
+    "Secure laptops and phones with locks, encryption and updates",
+    "Manage app permissions",
+    "Handle lost or stolen devices",
+    "Understand IoT risks"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Your phone holds your email, banking, photos and MFA. Protecting the device protects everything else."
+    },
+    {
+      "type": "heading",
+      "text": "Baseline checklist"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Strong screen lock (6+ digit PIN or passphrase) plus biometrics",
+        "Automatic OS and app updates",
+        "Full-disk encryption (on by default on modern iPhone/Android; turn on FileVault/BitLocker on computers)",
+        "Find My / Find My Device enabled with remote wipe",
+        "Apps only from official stores",
+        "Review app permissions: location, microphone, camera, contacts, accessibility",
+        "Lock screen notifications hidden for sensitive apps"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Permission",
+        "Why to be careful"
+      ],
+      "rows": [
+        [
+          "Accessibility (Android)",
+          "Can read the screen and tap for you — abused by banking trojans"
+        ],
+        [
+          "Device admin / profiles",
+          "Can control or monitor the device"
+        ],
+        [
+          "SMS access",
+          "Can read one-time codes"
+        ],
+        [
+          "Location \"always\"",
+          "Constant tracking"
+        ],
+        [
+          "Microphone/camera",
+          "Surveillance"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Lost or stolen device"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Locate",
+          "text": "Use Find My / Find My Device."
+        },
+        {
+          "title": "Lock and display message",
+          "text": "Mark as lost."
+        },
+        {
+          "title": "Wipe if needed",
+          "text": "Remote erase protects your data."
+        },
+        {
+          "title": "Revoke sessions",
+          "text": "Sign out of email and cloud accounts from another device; change passwords."
+        },
+        {
+          "title": "Call your carrier",
+          "text": "Prevent SIM misuse."
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Smart (IoT) devices"
+    },
+    {
+      "type": "animation",
+      "id": "ddos-attack",
+      "caption": "Hijacked IoT devices with default passwords become botnets that flood websites."
+    },
+    {
+      "type": "text",
+      "md": "Cameras, doorbells, TVs and plugs often ship with weak defaults and stop getting updates. Botnets like Mirai built huge armies from IoT devices with default passwords."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "IoT hygiene",
+      "text": "Change defaults, update firmware, put IoT on a separate guest network, and disable features you do not use (remote access, UPnP)."
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Sideloading",
+      "text": "Installing apps from outside the official store (APK files from random sites) is a top cause of Android malware. Stick to trusted stores unless you know exactly what you are installing."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Remote wipe",
+      "definition": "Erasing a lost device’s data over the internet."
+    },
+    {
+      "term": "Sideloading",
+      "definition": "Installing apps outside the official store."
+    },
+    {
+      "term": "IoT",
+      "definition": "Internet of Things: connected everyday devices."
+    },
+    {
+      "term": "Botnet",
+      "definition": "A network of hijacked devices controlled by an attacker."
+    },
+    {
+      "term": "App permissions",
+      "definition": "Access rights an app requests to device features and data."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which Android permission is especially abused by banking trojans?",
+      "options": [
+        "Flashlight",
+        "Accessibility service",
+        "Vibration",
+        "Wallpaper"
+      ],
+      "answer": 1,
+      "explain": "Accessibility can read the screen and perform taps."
+    },
+    {
+      "q": "First step after losing your phone?",
+      "options": [
+        "Locate and lock it remotely",
+        "Buy a new one",
+        "Post on social media",
+        "Wait a week"
+      ],
+      "answer": 0,
+      "explain": "Locate and lock, then wipe if needed."
+    },
+    {
+      "q": "Mirai botnet mainly spread through…",
+      "options": [
+        "IoT devices with default passwords",
+        "Phishing",
+        "USB drives",
+        "Fake apps"
+      ],
+      "answer": 0,
+      "explain": "Default credentials on IoT devices."
+    },
+    {
+      "q": "Why put IoT devices on a guest network?",
+      "options": [
+        "Faster streaming",
+        "It saves power",
+        "Required by law",
+        "To isolate them from your computers"
+      ],
+      "answer": 3,
+      "explain": "Segmentation limits what a compromised device can reach."
+    },
+    {
+      "q": "Sideloading APKs from random websites is risky because…",
+      "options": [
+        "They are always bigger",
+        "They bypass store security checks and are a common malware source",
+        "They cannot run",
+        "They require root"
+      ],
+      "answer": 1,
+      "explain": "Official stores scan apps; random sites do not."
+    }
+  ]
+}

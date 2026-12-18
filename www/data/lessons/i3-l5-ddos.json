@@ -1,0 +1,172 @@
+{
+  "id": "i3-l5-ddos",
+  "title": "DoS & DDoS Attacks",
+  "level": "intermediate",
+  "minutes": 9,
+  "objectives": [
+    "Differentiate DoS and DDoS",
+    "Classify volumetric, protocol and application-layer attacks",
+    "Explain amplification and botnets",
+    "Describe mitigation strategies"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A **Denial-of-Service (DoS)** attack makes a service unavailable. A **Distributed DoS (DDoS)** uses thousands or millions of devices — usually a **botnet** of hijacked computers and IoT devices."
+    },
+    {
+      "type": "animation",
+      "id": "ddos-attack",
+      "caption": "A botnet floods the target; a CDN/scrubbing network absorbs and filters the attack so real users still get through."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Category",
+        "Target",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Volumetric",
+          "Bandwidth",
+          "UDP floods, DNS/NTP/memcached amplification"
+        ],
+        [
+          "Protocol",
+          "Server/network state",
+          "SYN flood"
+        ],
+        [
+          "Application (L7)",
+          "App resources",
+          "HTTP floods hitting expensive pages, HTTP/2 rapid reset"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Amplification"
+    },
+    {
+      "type": "text",
+      "md": "Attackers send small requests with the victim’s spoofed IP to open servers (DNS, NTP, memcached) that send much larger responses to the victim. A tiny request can produce a reply tens to thousands of times bigger."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Prepare",
+          "text": "Know your normal traffic, have a DDoS response plan and provider contacts."
+        },
+        {
+          "title": "Absorb",
+          "text": "Use CDN / anycast / cloud scrubbing services."
+        },
+        {
+          "title": "Filter",
+          "text": "Rate limiting, geo/IP reputation, WAF rules, challenge suspicious clients."
+        },
+        {
+          "title": "Scale",
+          "text": "Autoscaling and caching reduce load on origins."
+        },
+        {
+          "title": "Hide origin",
+          "text": "Do not expose origin IPs; allow traffic only from the CDN."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Be a good internet citizen",
+      "text": "Close open resolvers, enforce source-address validation (BCP 38) and secure IoT devices so your infrastructure is not used to attack others."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "Ransom DDoS",
+      "text": "Some groups threaten a DDoS unless paid. Report to authorities and engage your DDoS provider rather than paying."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "DoS / DDoS",
+      "definition": "(Distributed) Denial of Service attack on availability."
+    },
+    {
+      "term": "Botnet",
+      "definition": "Network of compromised devices under attacker control."
+    },
+    {
+      "term": "Amplification",
+      "definition": "Using third-party servers to multiply attack traffic."
+    },
+    {
+      "term": "Scrubbing",
+      "definition": "Filtering attack traffic in a provider’s network."
+    },
+    {
+      "term": "Anycast",
+      "definition": "Routing technique spreading traffic across many locations."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "DDoS mainly attacks…",
+      "options": [
+        "Confidentiality",
+        "Availability",
+        "Integrity",
+        "Authenticity"
+      ],
+      "answer": 1,
+      "explain": "The goal is to make services unavailable."
+    },
+    {
+      "q": "In an amplification attack, the attacker spoofs…",
+      "options": [
+        "A certificate",
+        "Their own MAC",
+        "The victim’s IP address",
+        "A password"
+      ],
+      "answer": 2,
+      "explain": "Responses are sent to the spoofed victim IP."
+    },
+    {
+      "q": "An HTTP flood is which category?",
+      "options": [
+        "Volumetric",
+        "Protocol",
+        "Physical",
+        "Application layer"
+      ],
+      "answer": 3,
+      "explain": "It targets application resources."
+    },
+    {
+      "q": "Why hide the origin server IP behind a CDN?",
+      "options": [
+        "To look nice",
+        "To speed DNS",
+        "So attackers cannot bypass the CDN protection",
+        "It is required by TLS"
+      ],
+      "answer": 2,
+      "explain": "Attackers otherwise hit the origin directly."
+    },
+    {
+      "q": "BCP 38 refers to…",
+      "options": [
+        "Filtering spoofed source addresses at network edges",
+        "A password policy",
+        "A TLS version",
+        "A malware family"
+      ],
+      "answer": 0,
+      "explain": "Source address validation limits spoofing."
+    }
+  ]
+}

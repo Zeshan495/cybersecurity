@@ -1,0 +1,207 @@
+{
+  "id": "a1-l7-api-security",
+  "title": "API Security",
+  "level": "advanced",
+  "minutes": 11,
+  "objectives": [
+    "Know the OWASP API Security Top 10 (2023) themes",
+    "Explain BOLA, broken function-level auth and excessive data exposure",
+    "Apply authentication, rate limiting and schema validation",
+    "Secure GraphQL and webhooks"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Modern apps — including mobile apps like this one — talk to backends through **APIs**. APIs expose business logic directly, so authorization bugs are even more common than in classic web pages."
+    },
+    {
+      "type": "animation",
+      "id": "http-request",
+      "caption": "Every API call is an HTTP request; authenticate and authorize each one on the server."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "OWASP API Top 10 2023 (selected)",
+        "Meaning"
+      ],
+      "rows": [
+        [
+          "API1 BOLA",
+          "Broken Object Level Authorization — IDOR on API objects"
+        ],
+        [
+          "API2 Broken Authentication",
+          "Weak token handling, no rate limits"
+        ],
+        [
+          "API3 BOPLA",
+          "Broken Object Property Level Authorization — excessive data exposure / mass assignment"
+        ],
+        [
+          "API4 Unrestricted Resource Consumption",
+          "No limits → DoS and cost explosions"
+        ],
+        [
+          "API5 BFLA",
+          "Broken Function Level Authorization — user calls admin endpoints"
+        ],
+        [
+          "API6 Unrestricted Access to Sensitive Business Flows",
+          "Automated abuse (scalping, spam)"
+        ],
+        [
+          "API7 SSRF",
+          "Server-side request forgery"
+        ],
+        [
+          "API8 Security Misconfiguration",
+          "CORS, verbose errors, missing TLS"
+        ],
+        [
+          "API9 Improper Inventory Management",
+          "Forgotten old API versions"
+        ],
+        [
+          "API10 Unsafe Consumption of APIs",
+          "Blindly trusting third-party APIs"
+        ]
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "js",
+      "code": "// VULNERABLE: returns the whole DB object (password hash, role, internal flags)\nres.json(user);\n\n// SECURE: explicit response shape (allow-list of fields)\nres.json({ id: user.id, displayName: user.displayName, avatar: user.avatarUrl });"
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Authenticate",
+          "text": "OAuth 2.0/OIDC tokens, short-lived, validated on every call."
+        },
+        {
+          "title": "Authorize per object & function",
+          "text": "Check ownership and role on the server."
+        },
+        {
+          "title": "Validate",
+          "text": "Strict schemas (OpenAPI/JSON Schema), reject unknown fields."
+        },
+        {
+          "title": "Limit",
+          "text": "Rate limits, quotas, pagination caps, payload size limits."
+        },
+        {
+          "title": "Inventory",
+          "text": "Document every API and version; retire old ones."
+        },
+        {
+          "title": "Monitor",
+          "text": "Log and alert on abuse patterns."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "GraphQL",
+      "text": "Disable introspection in production if not needed, limit query depth and complexity, and enforce authorization in resolvers."
+    },
+    {
+      "type": "callout",
+      "variant": "defense",
+      "title": "Webhooks",
+      "text": "Verify webhook signatures (HMAC) and timestamps to prevent spoofed or replayed calls."
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Secrets in mobile apps",
+      "text": "Anything shipped in an app binary can be extracted. Never embed admin API keys in mobile or desktop apps; use per-user tokens issued by your backend."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "API",
+      "definition": "Application Programming Interface used by programs to communicate."
+    },
+    {
+      "term": "BOLA",
+      "definition": "Broken Object Level Authorization."
+    },
+    {
+      "term": "BFLA",
+      "definition": "Broken Function Level Authorization."
+    },
+    {
+      "term": "Rate limiting",
+      "definition": "Restricting the number of requests per client over time."
+    },
+    {
+      "term": "OpenAPI",
+      "definition": "Specification describing REST APIs, useful for validation."
+    },
+    {
+      "term": "HMAC",
+      "definition": "Keyed hash used to verify message authenticity."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "BOLA is essentially…",
+      "options": [
+        "XSS in APIs",
+        "Weak TLS",
+        "DDoS",
+        "IDOR for API objects"
+      ],
+      "answer": 3,
+      "explain": "Object-level authorization missing."
+    },
+    {
+      "q": "Returning entire database objects in API responses risks…",
+      "options": [
+        "Faster apps",
+        "Excessive data exposure",
+        "CSRF",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explain": "Return only needed fields."
+    },
+    {
+      "q": "Forgotten /v1 endpoints still running are an example of…",
+      "options": [
+        "Strong security",
+        "Improper inventory management",
+        "Rate limiting",
+        "Encryption"
+      ],
+      "answer": 1,
+      "explain": "Old versions often lack new protections."
+    },
+    {
+      "q": "How should webhook receivers verify senders?",
+      "options": [
+        "Trust the IP only",
+        "Ignore it",
+        "Verify an HMAC signature and timestamp",
+        "Use GET"
+      ],
+      "answer": 2,
+      "explain": "Prevents spoofing and replay."
+    },
+    {
+      "q": "Should you embed admin API keys in a mobile app?",
+      "options": [
+        "Yes, if obfuscated",
+        "Only on Android",
+        "No — app binaries can be extracted",
+        "Only on iOS"
+      ],
+      "answer": 2,
+      "explain": "Assume the binary is public."
+    }
+  ]
+}

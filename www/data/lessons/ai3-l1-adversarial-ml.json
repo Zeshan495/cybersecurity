@@ -1,0 +1,198 @@
+{
+  "id": "ai3-l1-adversarial-ml",
+  "title": "Adversarial Machine Learning & Evasion",
+  "level": "ai-security",
+  "minutes": 11,
+  "objectives": [
+    "Explain adversarial examples and evasion attacks",
+    "Differentiate white-box and black-box attacks",
+    "Know how attackers evade ML-based security tools conceptually",
+    "Apply defenses: adversarial training, ensembles, monitoring"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "ML models can be fooled by inputs crafted to exploit how they learned. An **adversarial example** is an input with small, often invisible changes that causes a confident wrong prediction."
+    },
+    {
+      "type": "animation",
+      "id": "adversarial-ml",
+      "caption": "A tiny perturbation, invisible to humans, flips the classifier’s decision."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Attack type",
+        "When",
+        "Example"
+      ],
+      "rows": [
+        [
+          "Evasion",
+          "At inference time",
+          "Malware modified to be classified as benign; sticker on a stop sign"
+        ],
+        [
+          "Poisoning",
+          "At training time",
+          "Corrupting training data (next lesson)"
+        ],
+        [
+          "Extraction",
+          "Via queries",
+          "Copying a model’s behavior"
+        ],
+        [
+          "Inference",
+          "Via outputs",
+          "Learning about training data (privacy)"
+        ]
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "White-box",
+        "items": [
+          "Attacker knows model architecture and weights",
+          "Uses gradients to craft inputs efficiently",
+          "Strongest attacks"
+        ]
+      },
+      "right": {
+        "title": "Black-box",
+        "items": [
+          "Only query access",
+          "Uses transferability or many queries",
+          "Realistic for public APIs and security products"
+        ]
+      }
+    },
+    {
+      "type": "heading",
+      "text": "In security products"
+    },
+    {
+      "type": "text",
+      "md": "Attackers test their malware or phishing content against ML-based detectors and adjust features (adding benign-looking content, changing structure, mimicking normal behavior) until it passes. This is why detection should not rely on a single model."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Adversarial training",
+          "text": "Include adversarial examples in training data."
+        },
+        {
+          "title": "Ensembles & diverse features",
+          "text": "Harder to fool several different models at once."
+        },
+        {
+          "title": "Input preprocessing",
+          "text": "Normalize or transform inputs to remove perturbations."
+        },
+        {
+          "title": "Rate limiting & query monitoring",
+          "text": "Detect probing of public models."
+        },
+        {
+          "title": "Robustness testing",
+          "text": "Evaluate with tools like IBM Adversarial Robustness Toolbox in your lab."
+        },
+        {
+          "title": "Defense in depth",
+          "text": "Combine ML with rules, sandboxing and human review."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "MITRE ATLAS",
+      "text": "MITRE ATLAS catalogs real-world tactics and techniques against AI systems, similar to ATT&CK, and is a great map for threat modeling ML systems."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Adversarial example",
+      "definition": "Input crafted to cause a model to err."
+    },
+    {
+      "term": "Evasion attack",
+      "definition": "Modifying inputs at inference time to avoid detection."
+    },
+    {
+      "term": "Perturbation",
+      "definition": "Small change applied to an input."
+    },
+    {
+      "term": "Transferability",
+      "definition": "Adversarial examples crafted on one model often fool others."
+    },
+    {
+      "term": "Adversarial training",
+      "definition": "Training with adversarial examples to improve robustness."
+    },
+    {
+      "term": "MITRE ATLAS",
+      "definition": "Knowledge base of adversary techniques against AI systems."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "An evasion attack happens…",
+      "options": [
+        "During training",
+        "Never",
+        "Only in hardware",
+        "At inference time"
+      ],
+      "answer": 3,
+      "explain": "Inputs are modified when the model is used."
+    },
+    {
+      "q": "Black-box attackers have…",
+      "options": [
+        "Full model weights",
+        "Only query access",
+        "Training data",
+        "Source code"
+      ],
+      "answer": 1,
+      "explain": "They interact via outputs."
+    },
+    {
+      "q": "Why do ensembles help?",
+      "options": [
+        "They are cheaper",
+        "They encrypt inputs",
+        "They remove the need for data",
+        "Fooling several diverse models at once is harder"
+      ],
+      "answer": 3,
+      "explain": "Diversity increases robustness."
+    },
+    {
+      "q": "Which framework maps attacks on AI systems?",
+      "options": [
+        "STRIDE only",
+        "OSI",
+        "PCI DSS",
+        "MITRE ATLAS"
+      ],
+      "answer": 3,
+      "explain": "ATLAS extends ATT&CK concepts to AI."
+    },
+    {
+      "q": "Transferability means…",
+      "options": [
+        "Models can be copied",
+        "Adversarial inputs crafted for one model often fool others",
+        "Data moves between clouds",
+        "Weights are encrypted"
+      ],
+      "answer": 1,
+      "explain": "Enables black-box attacks via surrogate models."
+    }
+  ]
+}

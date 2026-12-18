@@ -1,0 +1,75 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tag to release (e.g. v1.0.0)
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.v.outputs.tag }}
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - id: v
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+
+  mac:
+    needs: meta
+    uses: ./.github/workflows/build-mac.yml
+    with:
+      version: ${{ needs.meta.outputs.version }}
+
+  android:
+    needs: meta
+    uses: ./.github/workflows/build-android.yml
+    with:
+      version: ${{ needs.meta.outputs.version }}
+    secrets: inherit
+
+  publish:
+    name: Publish GitHub Release
+    needs: [meta, mac, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - run: ls -la release
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.meta.outputs.tag }}
+          name: Cybersecurity ${{ needs.meta.outputs.tag }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: |
+            release/*.dmg
+            release/*.zip
+            release/*.apk
+          body: |
+            ## Downloads
+            | Platform | File |
+            |---|---|
+            | macOS (Apple Silicon + Intel) | `Cybersecurity-${{ needs.meta.outputs.version }}-mac-universal.dmg` |
+            | Android | `Cybersecurity-${{ needs.meta.outputs.version }}*.apk` |
+
+            **macOS:** the app is not notarized. After dragging it to Applications, right-click it and choose **Open** once
+            (or run `xattr -cr /Applications/Cybersecurity.app`).
+            **Android:** enable "Install unknown apps" for your browser/file manager, then open the APK.

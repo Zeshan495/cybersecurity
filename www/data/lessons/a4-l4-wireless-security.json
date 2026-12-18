@@ -1,0 +1,188 @@
+{
+  "id": "a4-l4-wireless-security",
+  "title": "Wireless Security: Wi‑Fi, Bluetooth & RF",
+  "level": "advanced",
+  "minutes": 10,
+  "objectives": [
+    "Compare WEP, WPA2 and WPA3",
+    "Understand WPA2-Personal handshake capture risk and WPA3 SAE",
+    "Explain enterprise Wi-Fi with 802.1X/EAP",
+    "Recognize rogue AP, deauthentication and Bluetooth risks"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Wireless signals travel through walls and into parking lots. Anyone nearby can listen, so wireless security depends heavily on strong encryption and authentication."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Standard",
+        "Status",
+        "Notes"
+      ],
+      "rows": [
+        [
+          "WEP",
+          "Broken",
+          "Crackable in minutes"
+        ],
+        [
+          "WPA (TKIP)",
+          "Deprecated",
+          "Do not use"
+        ],
+        [
+          "WPA2-Personal (PSK, AES)",
+          "Acceptable with long passphrase",
+          "Captured handshakes allow offline guessing of weak passphrases"
+        ],
+        [
+          "WPA3-Personal (SAE)",
+          "Recommended",
+          "Resists offline dictionary attacks; forward secrecy"
+        ],
+        [
+          "WPA2/3-Enterprise (802.1X)",
+          "Best for organizations",
+          "Per-user credentials or certificates via RADIUS"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Common wireless threats"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Rogue access points** plugged into the corporate network",
+        "**Evil twin** APs imitating a corporate SSID to harvest credentials",
+        "**Deauthentication** frames forcing clients to disconnect (mitigated by Protected Management Frames, mandatory in WPA3)",
+        "**Weak PSKs** shared widely and never rotated",
+        "**Bluetooth** flaws and unwanted pairing; tracking via BLE",
+        "**RFID/NFC badge cloning** for physical access"
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "mitm-attack",
+      "caption": "Evil twin and rogue AP attacks are a wireless form of man-in-the-middle."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Use WPA3 or WPA2/3-Enterprise",
+          "text": "Per-user auth with EAP-TLS certificates is strongest."
+        },
+        {
+          "title": "Validate server certificates",
+          "text": "Configure clients to trust only your RADIUS certificate to stop evil twins."
+        },
+        {
+          "title": "Enable PMF",
+          "text": "Protected Management Frames block deauth spoofing."
+        },
+        {
+          "title": "Wireless IDS",
+          "text": "Detect rogue and evil-twin APs."
+        },
+        {
+          "title": "Segment",
+          "text": "Separate guest and IoT SSIDs from corporate networks."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Stay legal and ethical",
+      "text": "Only test systems you own or have explicit written permission to test. Practice in legal labs such as TryHackMe, Hack The Box, OWASP Juice Shop and PortSwigger Web Security Academy."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "WPA3",
+      "definition": "Current Wi-Fi security protocol using SAE."
+    },
+    {
+      "term": "SAE",
+      "definition": "Simultaneous Authentication of Equals, WPA3’s handshake."
+    },
+    {
+      "term": "802.1X",
+      "definition": "Port-based network access control used in enterprise Wi-Fi."
+    },
+    {
+      "term": "Rogue AP",
+      "definition": "Unauthorized access point connected to a network."
+    },
+    {
+      "term": "PMF",
+      "definition": "Protected Management Frames (802.11w)."
+    },
+    {
+      "term": "EAP-TLS",
+      "definition": "Certificate-based enterprise authentication."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which Wi-Fi protection is broken?",
+      "options": [
+        "WPA3",
+        "WPA2-Enterprise",
+        "WEP",
+        "EAP-TLS"
+      ],
+      "answer": 2,
+      "explain": "WEP is trivially crackable."
+    },
+    {
+      "q": "WPA3-Personal improves on WPA2-PSK by…",
+      "options": [
+        "Using WEP",
+        "Removing passwords",
+        "Resisting offline dictionary attacks with SAE",
+        "Using TKIP"
+      ],
+      "answer": 2,
+      "explain": "SAE prevents offline guessing from captured handshakes."
+    },
+    {
+      "q": "Best Wi-Fi option for a company?",
+      "options": [
+        "Shared PSK on a sticky note",
+        "WPA2/3-Enterprise with 802.1X",
+        "Open network",
+        "WEP"
+      ],
+      "answer": 1,
+      "explain": "Per-user credentials and revocation."
+    },
+    {
+      "q": "Protected Management Frames help against…",
+      "options": [
+        "SQL injection",
+        "Deauthentication spoofing",
+        "Phishing",
+        "Ransomware"
+      ],
+      "answer": 1,
+      "explain": "PMF authenticates management frames."
+    },
+    {
+      "q": "Why should clients validate the RADIUS server certificate?",
+      "options": [
+        "Speed",
+        "To save battery",
+        "Required by DNS",
+        "To avoid sending credentials to an evil twin"
+      ],
+      "answer": 3,
+      "explain": "Prevents credential harvesting by fake APs."
+    }
+  ]
+}

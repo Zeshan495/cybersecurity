@@ -1,0 +1,221 @@
+{
+  "id": "e2-l3-digital-forensics",
+  "title": "Digital Forensics Fundamentals",
+  "level": "expert",
+  "minutes": 11,
+  "objectives": [
+    "Explain forensic principles: integrity, chain of custody, order of volatility",
+    "Describe disk, memory, network and cloud forensics",
+    "Build an investigation timeline",
+    "Know common forensic artifacts and tools"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "**Digital forensics** is collecting and analyzing digital evidence in a way that is reliable and, if needed, admissible in court. In incident response it answers: *what happened, when, how, and what was affected?*"
+    },
+    {
+      "type": "animation",
+      "id": "incident-response",
+      "caption": "Forensics feeds detection & analysis, scoping, eradication and lessons learned."
+    },
+    {
+      "type": "heading",
+      "text": "Core principles"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "**Integrity**: work on verified copies; hash evidence (SHA-256) at acquisition and before analysis",
+        "**Chain of custody**: document who handled evidence, when and why",
+        "**Order of volatility**: collect the most short-lived data first",
+        "**Documentation**: every action recorded so others can reproduce findings"
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Order of volatility (most → least)",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "CPU registers, cache",
+          "Rarely collected in practice"
+        ],
+        [
+          "Memory (RAM)",
+          "Running processes, network connections, decrypted keys"
+        ],
+        [
+          "Network state",
+          "Active connections, ARP cache"
+        ],
+        [
+          "Disk",
+          "Files, logs, registry"
+        ],
+        [
+          "Remote logs & backups",
+          "SIEM, cloud audit logs"
+        ],
+        [
+          "Archives",
+          "Tape, offline media"
+        ]
+      ]
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Area",
+        "Typical artifacts / tools"
+      ],
+      "rows": [
+        [
+          "Windows",
+          "Event logs, Prefetch, Amcache, ShimCache, registry, $MFT, browser history"
+        ],
+        [
+          "Linux/macOS",
+          "auth logs, shell history, cron, launchd, unified logs"
+        ],
+        [
+          "Memory",
+          "Volatility 3 for processes, injected code, network sockets"
+        ],
+        [
+          "Disk",
+          "Write blockers, FTK Imager, Autopsy/Sleuth Kit"
+        ],
+        [
+          "Network",
+          "PCAPs, Zeek logs, NetFlow"
+        ],
+        [
+          "Cloud",
+          "CloudTrail/Activity logs, snapshot acquisition, identity provider logs"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Acquire",
+          "text": "Image memory and disk with verified hashes."
+        },
+        {
+          "title": "Preserve",
+          "text": "Store originals read-only; analyze copies."
+        },
+        {
+          "title": "Extract",
+          "text": "Parse artifacts with tools like Plaso (log2timeline)."
+        },
+        {
+          "title": "Timeline",
+          "text": "Merge events into a super-timeline around key timestamps."
+        },
+        {
+          "title": "Correlate",
+          "text": "Combine host, network and identity evidence."
+        },
+        {
+          "title": "Report",
+          "text": "Facts, confidence levels and methodology."
+        }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Do not \"just reboot\"",
+      "text": "Rebooting or running antivirus scans on a compromised machine can destroy memory evidence and change timestamps. Isolate it from the network instead and follow the playbook."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Chain of custody",
+      "definition": "Documentation of evidence handling from collection to court."
+    },
+    {
+      "term": "Order of volatility",
+      "definition": "Collecting the most volatile evidence first."
+    },
+    {
+      "term": "Forensic image",
+      "definition": "Bit-for-bit copy of storage media."
+    },
+    {
+      "term": "Write blocker",
+      "definition": "Device preventing changes to evidence drives."
+    },
+    {
+      "term": "Super-timeline",
+      "definition": "Combined timeline of events from many artifacts."
+    },
+    {
+      "term": "Volatility",
+      "definition": "Open-source memory forensics framework."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which should be collected first?",
+      "options": [
+        "Archived backups",
+        "RAM contents",
+        "Printed reports",
+        "Disk images of old laptops"
+      ],
+      "answer": 1,
+      "explain": "Memory is lost on power-off."
+    },
+    {
+      "q": "Why hash evidence?",
+      "options": [
+        "Compress it",
+        "Encrypt it",
+        "Prove it has not changed",
+        "Speed up analysis"
+      ],
+      "answer": 2,
+      "explain": "Matching hashes prove integrity."
+    },
+    {
+      "q": "Chain of custody records…",
+      "options": [
+        "Network routes",
+        "Who handled evidence and when",
+        "Passwords",
+        "Malware names"
+      ],
+      "answer": 1,
+      "explain": "Needed for admissibility."
+    },
+    {
+      "q": "Best first action on a suspected compromised server (per playbook)?",
+      "options": [
+        "Reboot it",
+        "Reinstall OS",
+        "Delete suspicious files",
+        "Isolate it from the network while preserving state"
+      ],
+      "answer": 3,
+      "explain": "Preserve evidence, stop spread."
+    },
+    {
+      "q": "Volatility is used for…",
+      "options": [
+        "Disk encryption",
+        "Memory forensics",
+        "Port scanning",
+        "Phishing"
+      ],
+      "answer": 1,
+      "explain": "Analyzes RAM images."
+    }
+  ]
+}

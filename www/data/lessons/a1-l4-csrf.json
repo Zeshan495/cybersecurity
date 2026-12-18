@@ -1,0 +1,176 @@
+{
+  "id": "a1-l4-csrf",
+  "title": "Cross-Site Request Forgery (CSRF) & Clickjacking",
+  "level": "advanced",
+  "minutes": 9,
+  "objectives": [
+    "Explain how CSRF abuses automatic cookie sending",
+    "Apply CSRF tokens and SameSite cookies",
+    "Understand clickjacking and frame protections",
+    "Know when CSRF does not apply (token-based APIs)"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In **CSRF**, a malicious site makes your browser send a request to a site where you are logged in. Because the browser automatically attaches your cookies, the target site thinks *you* made the request."
+    },
+    {
+      "type": "animation",
+      "id": "csrf-attack",
+      "caption": "A forged request rides the victim’s session; a CSRF token or SameSite cookie stops it."
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Victim logs in",
+          "text": "Bank sets a session cookie."
+        },
+        {
+          "title": "Victim visits attacker page",
+          "text": "In another tab, perhaps via a link."
+        },
+        {
+          "title": "Hidden form auto-submits",
+          "text": "It targets the bank’s \"transfer\" endpoint."
+        },
+        {
+          "title": "Browser attaches cookie",
+          "text": "Bank sees a valid session and processes the request — unless defended."
+        }
+      ]
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "<!-- SECURE: server-generated per-session token in forms -->\n<form method=\"POST\" action=\"/transfer\">\n  <input type=\"hidden\" name=\"csrf_token\" value=\"{{ csrf_token }}\">\n  ...\n</form>"
+    },
+    {
+      "type": "code",
+      "lang": "http",
+      "code": "Set-Cookie: session=abc123; Secure; HttpOnly; SameSite=Lax"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Defense",
+        "How it helps"
+      ],
+      "rows": [
+        [
+          "Synchronizer / double-submit token",
+          "Attacker cannot read or guess the token"
+        ],
+        [
+          "SameSite=Lax/Strict cookies",
+          "Browser does not send the cookie on cross-site POSTs"
+        ],
+        [
+          "Re-authentication for critical actions",
+          "Password/MFA before transfers"
+        ],
+        [
+          "Check Origin/Referer headers",
+          "Reject cross-origin state changes"
+        ],
+        [
+          "Never change state with GET",
+          "GET should be safe and idempotent"
+        ]
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Clickjacking"
+    },
+    {
+      "type": "text",
+      "md": "The attacker loads your site in an invisible frame and tricks the user into clicking buttons. Defend with `Content-Security-Policy: frame-ancestors 'self'` (or `X-Frame-Options: DENY`)."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "APIs with bearer tokens",
+      "text": "If an API authenticates with an `Authorization: Bearer` header the browser does not attach automatically, classic CSRF does not apply — but you must protect the token from XSS."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "CSRF",
+      "definition": "Cross-Site Request Forgery: forcing a logged-in browser to send unwanted requests."
+    },
+    {
+      "term": "CSRF token",
+      "definition": "Unpredictable value required in state-changing requests."
+    },
+    {
+      "term": "SameSite",
+      "definition": "Cookie attribute controlling cross-site sending."
+    },
+    {
+      "term": "Clickjacking",
+      "definition": "Tricking users into clicking hidden framed content."
+    },
+    {
+      "term": "frame-ancestors",
+      "definition": "CSP directive controlling who may frame a page."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "CSRF works because…",
+      "options": [
+        "HTTPS is broken",
+        "Passwords are weak",
+        "Browsers automatically send cookies with requests to the site",
+        "JavaScript is disabled"
+      ],
+      "answer": 2,
+      "explain": "Ambient credentials ride along."
+    },
+    {
+      "q": "Which cookie attribute helps prevent CSRF?",
+      "options": [
+        "SameSite",
+        "HttpOnly",
+        "Path",
+        "Domain"
+      ],
+      "answer": 0,
+      "explain": "SameSite limits cross-site sending."
+    },
+    {
+      "q": "Why must state-changing actions not use GET?",
+      "options": [
+        "GET is slow",
+        "GET is encrypted",
+        "GET requests are easily triggered by links/images and should be safe",
+        "Browsers block GET"
+      ],
+      "answer": 2,
+      "explain": "Keep GET side-effect free."
+    },
+    {
+      "q": "Best protection against clickjacking?",
+      "options": [
+        "Rate limiting",
+        "Long passwords",
+        "CSP frame-ancestors / X-Frame-Options",
+        "Antivirus"
+      ],
+      "answer": 2,
+      "explain": "Prevents your pages being framed by others."
+    },
+    {
+      "q": "An attacker cannot forge a valid CSRF token because…",
+      "options": [
+        "It is in the URL",
+        "It is public",
+        "It is unpredictable and tied to the user’s session",
+        "It never changes"
+      ],
+      "answer": 2,
+      "explain": "Same-origin policy prevents reading it."
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "a4-l2-containers-kubernetes",
+  "title": "Container & Kubernetes Security",
+  "level": "advanced",
+  "minutes": 12,
+  "objectives": [
+    "Explain container isolation and its limits",
+    "Build secure container images",
+    "Harden Kubernetes: RBAC, pod security, network policies, secrets",
+    "Know the 4C model and runtime detection"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Containers package an app with its dependencies and share the host kernel. They are lightweight and fast — but they are **not** a full security boundary like a VM."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "4C layer",
+        "Examples"
+      ],
+      "rows": [
+        [
+          "Cloud",
+          "Account IAM, network, managed control plane"
+        ],
+        [
+          "Cluster",
+          "RBAC, admission control, audit logs, API server access"
+        ],
+        [
+          "Container",
+          "Images, runtime privileges, capabilities"
+        ],
+        [
+          "Code",
+          "Dependencies, secrets, app vulnerabilities"
+        ]
+      ]
+    },
+    {
+      "type": "animation",
+      "id": "defense-in-depth",
+      "caption": "Each layer (cloud, cluster, container, code) adds its own controls."
+    },
+    {
+      "type": "heading",
+      "text": "Secure images"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Dockerfile: hardened pattern\nFROM gcr.io/distroless/python3-debian12   # minimal base, no shell\nCOPY --chown=10001:10001 app/ /app\nUSER 10001                                 # non-root\nENTRYPOINT [\"python3\", \"/app/main.py\"]"
+    },
+    {
+      "type": "list",
+      "ordered": false,
+      "items": [
+        "Use minimal, trusted, pinned base images (by digest)",
+        "Scan images (Trivy, Grype) and sign them (Sigstore cosign)",
+        "Never bake secrets into images",
+        "Run as non-root with a read-only filesystem"
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Kubernetes hardening"
+    },
+    {
+      "type": "code",
+      "lang": "text",
+      "code": "# Pod securityContext excerpt\nsecurityContext:\n  runAsNonRoot: true\n  allowPrivilegeEscalation: false\n  readOnlyRootFilesystem: true\n  capabilities:\n    drop: [\"ALL\"]\n  seccompProfile:\n    type: RuntimeDefault"
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Control",
+        "Purpose"
+      ],
+      "rows": [
+        [
+          "RBAC least privilege",
+          "Limit who/what can call the API"
+        ],
+        [
+          "Pod Security Admission (restricted)",
+          "Block privileged pods, host mounts"
+        ],
+        [
+          "NetworkPolicies",
+          "Default-deny pod-to-pod traffic"
+        ],
+        [
+          "Secrets management",
+          "Encrypt etcd, use external vaults"
+        ],
+        [
+          "Admission policies (Kyverno/OPA Gatekeeper)",
+          "Enforce signed images and settings"
+        ],
+        [
+          "Runtime detection (Falco)",
+          "Alert on shells in containers, unexpected syscalls"
+        ]
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "warning",
+      "title": "Privileged containers",
+      "text": "A privileged container or one with the host filesystem or Docker socket mounted can usually take over the node. Treat these as critical findings."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Container",
+      "definition": "Isolated process environment sharing the host kernel."
+    },
+    {
+      "term": "Image",
+      "definition": "Template from which containers are created."
+    },
+    {
+      "term": "Kubernetes RBAC",
+      "definition": "Role-based permissions for the Kubernetes API."
+    },
+    {
+      "term": "NetworkPolicy",
+      "definition": "Kubernetes rules controlling pod traffic."
+    },
+    {
+      "term": "Pod Security Admission",
+      "definition": "Built-in enforcement of pod security standards."
+    },
+    {
+      "term": "Falco",
+      "definition": "Open-source runtime threat detection for containers."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Containers differ from VMs because they…",
+      "options": [
+        "Have their own kernel",
+        "Cannot run Linux",
+        "Share the host kernel",
+        "Are always secure"
+      ],
+      "answer": 2,
+      "explain": "Kernel sharing weakens isolation."
+    },
+    {
+      "q": "Why run containers as non-root?",
+      "options": [
+        "Limits impact of a container compromise",
+        "Speed",
+        "Required by Docker",
+        "Smaller images"
+      ],
+      "answer": 0,
+      "explain": "Least privilege inside containers."
+    },
+    {
+      "q": "Default-deny pod traffic is achieved with…",
+      "options": [
+        "Ingress only",
+        "ConfigMaps",
+        "Labels",
+        "NetworkPolicies"
+      ],
+      "answer": 3,
+      "explain": "NetworkPolicies control pod communication."
+    },
+    {
+      "q": "Mounting the Docker socket into a container…",
+      "options": [
+        "Is harmless",
+        "Often allows host takeover",
+        "Improves logging",
+        "Is required"
+      ],
+      "answer": 1,
+      "explain": "It grants control of the container runtime."
+    },
+    {
+      "q": "Tool for signing container images?",
+      "options": [
+        "Nmap",
+        "Wireshark",
+        "cosign (Sigstore)",
+        "Hashcat"
+      ],
+      "answer": 2,
+      "explain": "Signing enables verification at admission."
+    }
+  ]
+}

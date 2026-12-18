@@ -1,0 +1,82 @@
+/* ==========================================================================
+   Animation player (js/animations/_lib.js)
+   ========================================================================== */
+.ax { border-radius: var(--radius-l); border: 1px solid var(--border-strong); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); position: relative; }
+.ax-head { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+.ax-head .live { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+.ax.paused .ax-head .live { background: var(--text-3); box-shadow: none; }
+.ax-head .ax-fs { width: 36px; height: 36px; margin: -8px -8px -8px 0; }
+.ax-head .ax-fs svg { width: 16px; height: 16px; }
+.ax:fullscreen { display: flex; flex-direction: column; justify-content: center; background: var(--bg); border-radius: 0; border: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.ax:fullscreen .ax-stage { flex: 1; aspect-ratio: auto; min-height: 0; }
+.ax:fullscreen .ax-stage text { font-size: 16px; } .ax:fullscreen .ax-stage text.sm { font-size: 13.5px; } .ax:fullscreen .ax-stage text.xs { font-size: 12px; }
+.ax-head .ax-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-2); }
+.ax-stage {
+  position: relative; aspect-ratio: var(--ax-ratio, 14 / 9);
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cyan) 6%, transparent), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    color-mix(in srgb, var(--bg) 55%, transparent);
+}
+.ax-stage > svg, .ax-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ax-stage svg { overflow: visible; font-family: var(--font-sans); }
+.ax-foot { padding: 12px 14px 14px; border-top: 1px solid var(--border); }
+.ax-caption { display: flex; gap: 12px; align-items: flex-start; min-height: 3.2em; }
+.ax-caption .n { flex: none; font-family: var(--font-mono); font-size: .74rem; font-weight: 700; padding: 3px 8px; border-radius: 7px; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); margin-top: 2px; }
+.ax-caption p { font-size: .93rem; line-height: 1.5; color: var(--text); animation: capIn .45s var(--ease) both; }
+@keyframes capIn { from { opacity: 0; transform: translateY(6px); } }
+.ax-controls { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.ax-controls .icon-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); }
+.ax-controls .icon-btn svg { width: 18px; height: 18px; }
+.ax-controls .ax-play { background: var(--accent); color: var(--on-accent); border-color: transparent; box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--accent) 70%, transparent); }
+.ax-controls .ax-play:hover { background: var(--accent); color: var(--on-accent); filter: brightness(1.1); }
+.ax-segs { flex: 1; display: flex; gap: 4px; margin-left: 8px; min-width: 0; }
+.ax-segs button { flex: 1; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer; position: relative; min-width: 8px; }
+.ax-segs button::before { content: ""; position: absolute; left: 0; right: 0; top: 12px; height: 4px; border-radius: 4px; background: color-mix(in srgb, var(--text-3) 25%, transparent); }
+.ax-segs button i { position: absolute; left: 0; top: 12px; height: 4px; border-radius: 4px; width: 0; background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+.ax-segs button.done i { width: 100%; }
+.ax-segs button.cur i { width: var(--fill, 0%); }
+.ax-caption-full { font-size: .82rem; color: var(--text-3); margin-top: 10px; font-style: italic; }
+.ax-error { display: grid; place-items: center; padding: 30px; color: var(--text-3); font-size: .9rem; text-align: center; }
+
+/* SVG primitives */
+.ax-stage svg * { transition: opacity .6s var(--ease), transform .9s var(--ease), fill .45s ease, stroke .45s ease, stroke-dashoffset .9s var(--ease), filter .45s ease; }
+.ax-stage svg.instant *, .ax-stage svg.instant { transition: none !important; }
+.ax-stage text { fill: var(--text); font-size: 16px; font-weight: 600; dominant-baseline: middle; text-anchor: middle; paint-order: stroke; white-space: pre; }
+.ax-stage text.sm { font-size: 13.5px; font-weight: 500; fill: var(--text-2); }
+.ax-stage text.xs { font-size: 12px; font-weight: 500; fill: var(--text-3); }
+.ax-stage text.mono { font-family: var(--font-mono); }
+.ax-stage text.lg { font-size: 20px; font-weight: 750; }
+text.halo { stroke: var(--surface-solid); stroke-width: 4px; stroke-linejoin: round; }
+.ax-stage text.start { text-anchor: start; }
+.ax-stage text.end { text-anchor: end; }
+.ax-node-bg { fill: var(--surface-solid); stroke: var(--border-strong); stroke-width: 1.5; }
+.ax-hl .ax-node-bg, .ax-node-bg.hl { stroke: var(--hc, var(--cyan)); stroke-width: 2.5; filter: drop-shadow(0 0 8px var(--hc, var(--cyan))); }
+.ax-line { stroke: var(--border-strong); stroke-width: 2; fill: none; }
+.ax-flow { stroke-dasharray: 6 7; animation: axDash 1s linear infinite; }
+@keyframes axDash { to { stroke-dashoffset: -26; } }
+.ax-glow { filter: drop-shadow(0 0 6px currentColor); }
+.ax-pulse { animation: axPulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes axPulse { 50% { opacity: .55; transform: scale(1.08); } }
+.ax-spin { animation: spin 3s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ax-blink { animation: blink 1s steps(2) infinite; }
+.ax-shake { animation: axShake .5s ease infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes axShake { 25% { transform: translateX(-2px) rotate(-2deg); } 75% { transform: translateX(2px) rotate(2deg); } }
+.ax-hide { opacity: 0 !important; pointer-events: none; }
+.ax.paused .ax-flow, .ax.paused .ax-pulse, .ax.paused .ax-spin, .ax.paused .ax-blink, .ax.paused .ax-shake { animation-play-state: paused; }
+html.reduce-motion .ax-stage svg *, html.reduce-motion .ax-stage svg { transition-duration: .001ms !important; }
+@media (prefers-reduced-motion: reduce) { .ax-stage svg * { transition-duration: .001ms !important; } }
+
+@media (max-width: 520px) {
+  .ax-controls .icon-btn.ax-restart { display: none; }
+  .ax-caption p { font-size: .9rem; }
+}
+
+/* Phones: the stage scales down ~0.65x, so bump SVG text sizes for legibility. */
+@media (max-width: 520px) {
+  .ax-stage text { font-size: 17px; }
+  .ax-stage text.sm { font-size: 14.5px; }
+  .ax-stage text.xs { font-size: 13px; }
+  .ax-stage text.lg { font-size: 21px; }
+}

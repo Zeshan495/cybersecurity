@@ -1,0 +1,181 @@
+{
+  "id": "e4-l2-careers-certifications",
+  "title": "Career Roadmap & Certifications",
+  "level": "expert",
+  "minutes": 10,
+  "objectives": [
+    "Map career paths from entry level to leadership",
+    "Choose certifications for your goals",
+    "Build a portfolio that proves skills",
+    "Plan continuous learning"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Cybersecurity has many paths. Certifications open doors, but employers value **demonstrated skills**: labs, write-ups, projects and curiosity."
+    },
+    {
+      "type": "table",
+      "headers": [
+        "Stage",
+        "Typical roles",
+        "Useful certifications"
+      ],
+      "rows": [
+        [
+          "Foundation",
+          "Help desk, junior analyst, IT support",
+          "CompTIA A+/Network+, ISC2 CC, Google Cybersecurity Certificate"
+        ],
+        [
+          "Entry security",
+          "SOC analyst, junior security engineer",
+          "CompTIA Security+, CySA+, Blue Team Level 1, Microsoft SC-200"
+        ],
+        [
+          "Offensive",
+          "Pentester, red teamer",
+          "eJPT, PNPT, CEH, OSCP, CPTS (Hack The Box)"
+        ],
+        [
+          "Specialist",
+          "Cloud, AppSec, forensics, AI security",
+          "AWS/Azure/GCP security certs, CCSP, GIAC (GCIH, GCFA, GWAPT), OSWE"
+        ],
+        [
+          "Senior / leadership",
+          "Architect, manager, CISO",
+          "CISSP, CISM, CISA, CRISC, SABSA"
+        ]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        {
+          "title": "Learn fundamentals",
+          "text": "Networking, Linux, Windows, scripting (Python, Bash, PowerShell)."
+        },
+        {
+          "title": "Practice in labs",
+          "text": "TryHackMe, Hack The Box, PortSwigger Academy, CTFs, blue-team labs."
+        },
+        {
+          "title": "Build a portfolio",
+          "text": "GitHub projects, home-lab write-ups, detection rules, blog posts."
+        },
+        {
+          "title": "Get certified strategically",
+          "text": "Match certs to job postings you want."
+        },
+        {
+          "title": "Network",
+          "text": "Local meetups, OWASP chapters, BSides conferences, online communities."
+        },
+        {
+          "title": "Keep learning",
+          "text": "Follow advisories, vendor research, and AI security developments."
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "left": {
+        "title": "Weak résumé",
+        "items": [
+          "List of tools with no evidence",
+          "Certificates only",
+          "Generic objective"
+        ]
+      },
+      "right": {
+        "title": "Strong résumé",
+        "items": [
+          "Links to lab write-ups and GitHub",
+          "Measurable outcomes",
+          "Clear specialization and continuous learning"
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "tip",
+      "title": "Soft skills matter",
+      "text": "Clear writing, explaining risk to non-experts, teamwork under pressure and ethics are as important as technical skills."
+    },
+    {
+      "type": "callout",
+      "variant": "info",
+      "title": "AI is changing roles",
+      "text": "Analysts increasingly supervise AI assistants for triage and investigations. Learning AI security (next level!) is a strong differentiator."
+    }
+  ],
+  "keyTerms": [
+    {
+      "term": "Security+",
+      "definition": "CompTIA entry-level security certification."
+    },
+    {
+      "term": "OSCP",
+      "definition": "Hands-on offensive certification from OffSec."
+    },
+    {
+      "term": "CISSP",
+      "definition": "ISC2 certification for experienced security professionals."
+    },
+    {
+      "term": "CISM",
+      "definition": "ISACA certification for security management."
+    },
+    {
+      "term": "Portfolio",
+      "definition": "Public evidence of skills: projects, write-ups, code."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which cert is a common entry-level security baseline?",
+      "options": [
+        "CISSP",
+        "CISM",
+        "CompTIA Security+",
+        "OSWE"
+      ],
+      "answer": 2,
+      "explain": "Security+ is widely requested for entry roles."
+    },
+    {
+      "q": "OSCP is known for…",
+      "options": [
+        "Multiple-choice theory only",
+        "A hands-on practical exam",
+        "Management topics",
+        "Cloud billing"
+      ],
+      "answer": 1,
+      "explain": "Practical penetration testing exam."
+    },
+    {
+      "q": "CISSP targets…",
+      "options": [
+        "Absolute beginners",
+        "Only developers",
+        "Experienced professionals and leaders",
+        "Only students"
+      ],
+      "answer": 2,
+      "explain": "Requires years of experience."
+    },
+    {
+      "q": "Best way to prove skills without job experience?",
+      "options": [
+        "Portfolio of labs, write-ups and projects",
+        "Only list tools",
+        "Lie on résumé",
+        "Wait"
+      ],
+      "answer": 0,
+      "explain": "Demonstrated evidence stands out."
+    }
+  ]
+}
